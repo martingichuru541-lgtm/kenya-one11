@@ -1,0 +1,1209 @@
+# KENYAONE TRAVEL & TOURISM
+# COMPLETE NATIONAL AND INTERNATIONAL TOURISM PLATFORM
+## MANDATORY FEATURE EXPANSION — IMPLEMENT EVERYTHING
+
+**THIS IS A DIRECT IMPLEMENTATION ORDER. DO NOT GIVE ME ANOTHER TOURISM HOMEPAGE WITH A FEW DESTINATION CARDS. BUILD THE COMPLETE TOURISM PLATFORM DESCRIBED BELOW.**
+
+KenyaOne Travel & Tourism must become a major digital gateway through which international tourists, Kenyan residents and the Kenyan diaspora can discover Kenya, plan journeys, find tourism businesses, compare services, book accommodation, arrange safaris, organise transport, experience Kenyan culture and manage their entire visit.
+
+The platform must be commercially viable, internationally attractive, comprehensive and capable of supporting thousands of tourism providers and millions of visitors.
+
+It must compete with the experience offered by international travel marketplaces while maintaining a distinct Kenyan identity.
+
+**CORE POSITIONING: DISCOVER KENYA. EXPERIENCE KENYA. BOOK KENYA.**
+
+---
+
+# 1. FIRST: INSPECT AND EXPAND THE EXISTING KENYAONE APPLICATION
+
+Inspect the existing KenyaOne application, its routes, modules, components, authentication, backend, databases, APIs and design system.
+
+Do not create another independent tourism website.
+
+Do not replace the existing Travel module.
+
+Do not destroy existing KenyaOne navigation or functionality.
+
+Do not make changes to unrelated modules.
+
+Implement Travel & Tourism as a comprehensive, fully integrated KenyaOne module.
+
+Preserve existing branding and navigation architecture.
+
+Build actual functional pages, backend services, booking workflows, provider dashboards, customer dashboards and integrations.
+
+Do not stop at creating menu items or decorative cards.
+
+# 2. DEDICATED TRAVEL & TOURISM SECONDARY HEADER
+
+Keep the existing KenyaOne primary header.
+
+Immediately below it, create a dedicated Travel & Tourism secondary header that appears consistently throughout the tourism module.
+
+Include:
+
+- Discover Kenya
+- Tourism Destinations
+- Tour Guides & Companies
+- Hotels & Accommodation
+- Safaris
+- Flights
+- Transport & Car Hire
+- Experiences & Activities
+- Events & Festivals
+- Travel Planner
+- Travel AI
+- Travel Deals
+- My Travel
+
+Include a prominent **Plan Your Trip** and **Book Now** action.
+
+Implement functional dropdowns, active-route indicators, responsive mobile navigation and proper routing.
+
+The header must work on desktop, tablet and mobile.
+
+Do not expose administrator functions in public navigation.
+
+# 3. INTERNATIONAL TOURISM HOMEPAGE
+
+Build a powerful international-facing tourism homepage.
+
+The homepage must make a foreign visitor immediately understand why they should visit Kenya.
+
+Use premium destination photography, immersive landscapes, elegant typography, rich imagery and an attractive travel-search experience.
+
+Include:
+
+- Discover Magical Kenya.
+- Explore all 47 counties.
+- Iconic wildlife destinations.
+- Beaches and coastal holidays.
+- Mountains and adventure.
+- Luxury safaris.
+- Affordable holidays.
+- Hotels and resorts.
+- Cultural experiences.
+- Food and culinary tourism.
+- Adventure activities.
+- Upcoming events.
+- Featured tour operators.
+- Special travel offers.
+- Recommended itineraries.
+- Flight and transport discovery.
+- Travel information.
+- Visitor assistance.
+
+Add a prominent search experience where visitors can search by destination, dates, number of travellers, accommodation, activities and travel interests.
+
+Create landing-page experiences for different visitor intentions:
+
+- First-time visitor to Kenya.
+- Safari holiday.
+- Beach holiday.
+- Luxury holiday.
+- Family holiday.
+- Honeymoon.
+- Adventure holiday.
+- Cultural holiday.
+- Business visitor.
+- Conference visitor.
+- Diaspora visit.
+- Budget traveller.
+- Long-stay visitor.
+
+The homepage must be image-rich. Actual destination photography is mandatory.
+
+Do not use empty image placeholders or unrelated stock imagery.
+
+# 4. MAGICAL KENYA — SIGNATURE DESTINATION EXPERIENCE
+
+Build a dedicated Magical Kenya experience within KenyaOne.
+
+Showcase Kenya as a destination with exceptional diversity.
+
+Include:
+
+- Wildlife and safaris.
+- Great Rift Valley.
+- Indian Ocean coastline.
+- Beaches and islands.
+- Mountains.
+- Lakes.
+- Forests.
+- National parks.
+- National reserves.
+- Conservancies.
+- Cultural heritage.
+- Cities.
+- Rural tourism.
+- Adventure.
+- Wellness.
+- Food.
+- Heritage and history.
+
+Create curated travel collections such as:
+
+- The Great Migration Experience.
+- The Big Five Safari.
+- Kenya's Coastal Paradise.
+- The Great Rift Valley Circuit.
+- Mount Kenya Adventure.
+- Nairobi City Experience.
+- The Northern Kenya Experience.
+- Cultural Kenya.
+- Luxury Kenya.
+- Hidden Kenya.
+- Kenya on a Budget.
+- Romantic Kenya.
+- Family Adventures.
+- Kenya for the Diaspora.
+
+Each collection must have real destination pages, images, travel information and relevant tourism providers.
+
+# 5. TWO DISTINCT TOURISM DISCOVERY EXPERIENCES
+
+This distinction is extremely important.
+
+The original Travel & Tours concept must have two separate visual discovery options.
+
+## A. TOUR GUIDES & TOURISM COMPANIES
+
+This section is for companies and professionals providing tourism services.
+
+Allow Kenyan tourism companies to list their businesses and services, including examples such as:
+
+- Bonfire Adventures.
+- Safari companies.
+- Tour operators.
+- Independent tour guides.
+- Car hire businesses.
+- Safari vehicle operators.
+- Airport transfer providers.
+- Excursion companies.
+- Adventure companies.
+- Travel agencies.
+- Local experience providers.
+
+Do not create fake official company profiles. Allow genuine businesses to register and be verified.
+
+Each business must have:
+
+- Business name.
+- Logo.
+- Description.
+- Registration or verification information where applicable.
+- Service categories.
+- Counties and destinations served.
+- Contact mechanisms.
+- Website.
+- Social media.
+- Image gallery.
+- Video gallery.
+- Available packages.
+- Prices where supplied.
+- Booking options.
+- Customer reviews.
+- Ratings.
+- Response information.
+- Verification status.
+
+Allow businesses to add multiple services and packages.
+
+## B. TOURISM DESTINATIONS
+
+This is a separate image-first discovery experience.
+
+Showcase Kenya's attractive places through large, beautiful photography.
+
+Every destination should open a dedicated information page.
+
+Connect destinations to:
+
+- Hotels.
+- Lodges.
+- Resorts.
+- Camps.
+- Restaurants.
+- Activities.
+- Tour operators.
+- Local guides.
+- Transport.
+- Nearby attractions.
+- Events.
+
+A visitor discovering a destination must be able to continue from that destination to relevant accommodation, restaurants, experiences and transport.
+
+**Do not merge Tourism Destinations and Tour Guides & Companies into one generic directory. Maintain two clearly distinct experiences.**
+
+# 6. ALL 47 COUNTIES AS TOURISM DESTINATIONS
+
+Create a comprehensive tourism discovery experience for all 47 counties.
+
+Every county must have its own tourism profile.
+
+Include:
+
+- Major attractions.
+- Hidden attractions.
+- National parks and reserves.
+- Beaches.
+- Mountains.
+- Lakes.
+- Waterfalls.
+- Forests.
+- Heritage sites.
+- Cultural experiences.
+- Hotels and accommodation.
+- Restaurants.
+- Tour operators.
+- Local guides.
+- Activities.
+- Events.
+- Transport information.
+- Recommended itineraries.
+- Nearby destinations.
+- Best time to visit.
+- Visitor information.
+
+Create regional tourism circuits connecting nearby counties.
+
+Provide an interactive Kenya tourism map with selectable counties and destination pins.
+
+All counties must be accessible, not just a few featured counties.
+
+# 7. HOTELS, LODGES, RESORTS AND ACCOMMODATION MARKETPLACE
+
+Build a complete accommodation marketplace.
+
+Include:
+
+- Luxury hotels.
+- Boutique hotels.
+- Budget hotels.
+- Beach resorts.
+- Safari lodges.
+- Tented camps.
+- Eco-lodges.
+- Villas.
+- Holiday homes.
+- Serviced apartments.
+- Guest houses.
+- Campsites.
+- Private accommodation.
+- Family accommodation.
+- Conference hotels.
+
+Each property needs a detailed page with:
+
+- Professional photography.
+- Video where available.
+- Location and map.
+- Property description.
+- Room categories.
+- Amenities.
+- Available services.
+- Pricing.
+- Availability calendar.
+- Check-in and checkout information.
+- House rules.
+- Cancellation policy.
+- Guest reviews.
+- Booking options.
+- Contact information.
+
+Implement comprehensive filters:
+
+- Destination.
+- Check-in and checkout dates.
+- Number of guests.
+- Number of rooms.
+- Price range.
+- Property type.
+- Star category where verified.
+- Amenities.
+- Swimming pool.
+- Beach access.
+- Family-friendly.
+- Safari lodge.
+- Airport proximity.
+- Breakfast.
+- Wi-Fi.
+- Accessibility.
+- Guest ratings.
+
+## Booking integrations
+
+Investigate and implement authorised integrations with providers such as:
+
+- Booking.com.
+- Other supported accommodation booking partners.
+- Direct hotel booking systems.
+
+Support affiliate links and tracking where an official affiliate arrangement exists.
+
+Where direct booking is supported, allow visitors to book within KenyaOne.
+
+Do not pretend to have an API integration when only an external link is available.
+
+# 8. SAFARI MARKETPLACE
+
+Build a complete safari discovery and booking platform.
+
+Include:
+
+- Private safaris.
+- Group safaris.
+- Luxury safaris.
+- Budget safaris.
+- Family safaris.
+- Photography safaris.
+- Wildlife safaris.
+- Birdwatching.
+- Conservation experiences.
+- Migration safaris.
+- Camping safaris.
+- Multi-day tours.
+- Day trips.
+
+Create safari packages with:
+
+- Operator.
+- Destinations.
+- Duration.
+- Itinerary.
+- Safari vehicle.
+- Accommodation.
+- Meals.
+- Activities.
+- Price.
+- Inclusions.
+- Exclusions.
+- Availability.
+- Booking conditions.
+- Cancellation policy.
+- Images and videos.
+
+Allow visitors to compare safari packages and request custom safaris.
+
+Connect safaris to actual tour operators and available vehicles.
+
+# 9. SAFARI VEHICLES AND TOURISM TRANSPORT
+
+Build a tourism transport marketplace.
+
+Include:
+
+- 4x4 safari Land Cruisers.
+- Safari vans.
+- Minibuses.
+- Luxury vehicles.
+- Private cars.
+- Chauffeur services.
+- Self-drive car hire.
+- Airport transfers.
+- Intercity transport.
+- Group transport.
+- Buses.
+- Motorcycles where legally appropriate.
+- Boat transfers.
+- Coastal transport.
+
+Allow providers to list vehicles with:
+
+- Photographs.
+- Vehicle type.
+- Passenger capacity.
+- Luggage capacity.
+- Equipment.
+- Driver availability.
+- Safari suitability.
+- Service areas.
+- Daily rates.
+- Availability.
+- Booking terms.
+- Insurance information where verified.
+
+Allow tourists to request a vehicle for specific dates and destinations.
+
+# 10. FLIGHTS AND AIRLINES
+
+Build a flight discovery and travel information section.
+
+Include airline profiles and links to booking channels for:
+
+- Kenya Airways.
+- Qatar Airways.
+- Emirates.
+- Ethiopian Airlines.
+- Other relevant international and domestic carriers.
+
+Include:
+
+- International flight discovery.
+- Domestic flight discovery.
+- Nairobi connections.
+- Mombasa connections.
+- Regional African connections.
+- Airport information.
+- Flight booking links.
+- Baggage information where sourced.
+- Airline contacts.
+- Airport transfers.
+
+Investigate authorised flight search and booking integrations.
+
+If a live flight API is unavailable, provide transparent links to airline booking channels instead of fabricating fares or availability.
+
+# 11. EXPERIENCES, ACTIVITIES AND ADVENTURE TOURISM
+
+Create a dedicated experiences marketplace.
+
+Include:
+
+- Game drives.
+- Hot-air balloon safaris.
+- Hiking.
+- Mountain climbing.
+- Scuba diving.
+- Snorkelling.
+- Deep-sea fishing.
+- Water sports.
+- Boat trips.
+- Cycling.
+- Horse riding.
+- Wildlife photography.
+- Birdwatching.
+- Camping.
+- Cultural village visits.
+- Cooking experiences.
+- Farm visits.
+- Nature walks.
+- Ziplining.
+- Rock climbing.
+- Golf.
+- Wellness retreats.
+- Spa experiences.
+- Beach experiences.
+
+Each experience must have images, description, location, provider, price where available, duration, availability, age or safety requirements, booking options and cancellation conditions.
+
+# 12. RESTAURANTS, FOOD AND CULINARY TOURISM
+
+Build a Kenyan food discovery section.
+
+Showcase:
+
+- Kenyan restaurants.
+- Traditional food.
+- Regional cuisines.
+- Coastal cuisine.
+- Street food.
+- Fine dining.
+- Local markets.
+- Coffee experiences.
+- Tea experiences.
+- Farm-to-table experiences.
+- Food festivals.
+- Cooking classes.
+
+Connect food discovery to destinations and accommodation.
+
+Allow restaurant businesses to create verified profiles, publish menus, provide location details and accept enquiries or supported reservations.
+
+# 13. CULTURE, HERITAGE AND COMMUNITY TOURISM
+
+Build a cultural tourism experience that highlights Kenya's communities and heritage respectfully.
+
+Include:
+
+- Cultural experiences.
+- Heritage sites.
+- Museums.
+- Historical landmarks.
+- Traditional crafts.
+- Local artisans.
+- Indigenous knowledge.
+- Traditional performances.
+- Music.
+- Dance.
+- Local festivals.
+- Community tourism.
+- Cultural guides.
+- Heritage trails.
+
+Ensure communities and legitimate local providers can benefit economically from tourism listings and bookings.
+
+Avoid presenting cultural communities as attractions without their participation, consent and appropriate representation.
+
+# 14. EVENTS AND FESTIVALS
+
+Build a tourism events directory.
+
+Include:
+
+- Music festivals.
+- Cultural festivals.
+- Food festivals.
+- Sports events.
+- Wildlife events.
+- County festivals.
+- Conferences.
+- Exhibitions.
+- National celebrations.
+- International events in Kenya.
+
+Include dates, venues, maps, ticket links, organisers, accommodation suggestions and transport information.
+
+Support verified event submissions and administration.
+
+# 15. TRAVEL PLANNER AND PERSONAL ITINERARY BUILDER
+
+Build a complete journey planning tool.
+
+Allow tourists to create trips using:
+
+- Arrival and departure dates.
+- Number of travellers.
+- Budget.
+- Preferred destinations.
+- Travel interests.
+- Accommodation preferences.
+- Activities.
+- Transport preferences.
+- Travel pace.
+- Family or group requirements.
+
+Generate itineraries across multiple days.
+
+For example:
+
+Day 1: Arrive in Nairobi.
+
+Day 2: Nairobi National Park and city experiences.
+
+Day 3–5: Maasai Mara safari.
+
+Day 6–8: Amboseli.
+
+Day 9–12: Diani Beach.
+
+The itinerary must allow users to:
+
+- Add destinations.
+- Remove destinations.
+- Reorder stops.
+- Change dates.
+- Add accommodation.
+- Add activities.
+- Add transport.
+- View travel routes on a map.
+- Estimate costs using available pricing.
+- Save the itinerary.
+- Share the itinerary.
+- Request bookings.
+- Export or print the plan.
+
+Do not invent travel times, availability or prices.
+
+# 16. TRAVEL AI — KENYAONE TOURISM ASSISTANT
+
+Build a dedicated Travel AI assistant.
+
+It must understand Kenya's tourism destinations, counties, attractions, accommodation, safari experiences, cultural experiences and travel logistics.
+
+Allow visitors to ask:
+
+- Where should I visit in Kenya?
+- What can I do in Kenya for seven days?
+- Where can I see the Big Five?
+- What is the best coastal destination?
+- Which hotels are available in Diani?
+- How do I get from Nairobi to Maasai Mara?
+- What should I pack?
+- Which experiences suit children?
+- How much could my holiday cost?
+- What should I know before visiting Kenya?
+
+Implement:
+
+- Personalised itinerary generation.
+- Destination recommendations.
+- Budget-based planning.
+- Family travel planning.
+- Honeymoon planning.
+- Safari planning.
+- Cultural recommendations.
+- Accommodation recommendations.
+- Activity matching.
+- County discovery.
+- Travel information.
+- Multilingual assistance.
+
+Connect responses to actual platform listings and reliable information sources.
+
+Do not invent live hotel availability, airline fares, visa decisions or booking confirmations.
+
+# 17. eTA, ENTRY REQUIREMENTS AND TRAVEL WITH CONFIDENCE
+
+Build a visitor information centre.
+
+Include:
+
+- Kenya eTA guidance.
+- Official application links.
+- Entry requirements.
+- Passport information.
+- Immigration information.
+- Airport information.
+- Customs guidance.
+- Currency information.
+- Mobile connectivity.
+- SIM card information.
+- Emergency contacts.
+- Health and safety guidance.
+- Local transport information.
+- Weather.
+- Travel insurance guidance.
+- Useful phrases.
+- Local customs and etiquette.
+
+Link to official government services where possible.
+
+Clearly distinguish official government information from KenyaOne guidance.
+
+Do not claim that KenyaOne issues eTAs or makes immigration decisions.
+
+Provide a visitor checklist that users can save and track.
+
+# 18. PERSONAL TOURIST JOURNEY — BEFORE, DURING AND AFTER TRAVEL
+
+This is one of the most important features we previously discussed.
+
+KenyaOne must not stop serving a tourist after they make a booking.
+
+Build a complete visitor journey.
+
+## Before travel
+
+- Welcome and registration.
+- Travel profile.
+- Destination recommendations.
+- Personalised trip planning.
+- eTA and entry checklist.
+- Flight information.
+- Hotel and safari booking updates.
+- Packing checklist.
+- Travel reminders.
+- Weather information.
+- Pre-arrival notifications.
+
+## During travel
+
+- Welcome to Kenya.
+- Arrival information.
+- Airport transfer instructions.
+- Daily itinerary.
+- Destination information.
+- Upcoming booking reminders.
+- Weather alerts.
+- Nearby attractions.
+- Recommended restaurants.
+- Transport information.
+- Emergency assistance.
+- Local experiences.
+- Changes to itinerary.
+- Booking support.
+
+## After travel
+
+- Thank-you message.
+- Feedback and reviews.
+- Travel memories.
+- Photo collections.
+- Recommended future destinations.
+- Return visitor offers.
+- Referral programme.
+- Travel history.
+- Revisit reminders.
+
+## SUBSCRIBED TOURIST NOTIFICATIONS
+
+Implement a notification subscription system.
+
+Tourists who subscribe must receive useful notifications at relevant stages of their journey.
+
+Examples:
+
+- Your Kenya holiday is approaching.
+- Your airport transfer is scheduled.
+- Here are attractions near your hotel.
+- The weather forecast for your destination has changed.
+- Here are recommended experiences in your current destination.
+- Your next activity is approaching.
+- Discover another destination nearby.
+- Your holiday is ending. Save your memories and plan your next visit.
+
+Allow users to control notification preferences, channels and frequency.
+
+Support in-app notifications and authorised email, SMS or messaging integrations.
+
+Do not send unsolicited marketing messages.
+
+# 19. MAGICAL KENYA WELCOME EXPERIENCE
+
+Implement the welcome experience we previously discussed.
+
+The concept is that tourists receive a memorable Kenyan welcome.
+
+Include a digital **Karibu Kenya** visitor welcome experience.
+
+Our earlier physical welcome idea included:
+
+- A modern Kenyan jersey.
+- A Kenyan bracelet.
+- A small Kenyan flag.
+- Affordable Kenyan-themed packaging.
+
+The welcome packaging concept:
+
+**KARIBU KENYA**
+**WELCOME TO MAGICAL KENYA**
+**YOUR AFRICAN ADVENTURE STARTS HERE.**
+
+Use an affordable, Kenyan-flag-inspired presentation rather than expensive luxury packaging.
+
+Build the digital version into the visitor journey, including a welcome message, visitor information, QR access to the KenyaOne tourism platform and information about Kenyan destinations.
+
+Do not advertise physical welcome gifts as guaranteed until an actual distribution programme and partners exist.
+
+# 20. TRAVEL WALLET AND BOOKING MANAGEMENT
+
+Build a central travel wallet for authenticated visitors.
+
+Include:
+
+- Upcoming trips.
+- Confirmed bookings.
+- Booking references.
+- Accommodation.
+- Safari reservations.
+- Transport.
+- Activities.
+- Flight links and details.
+- Receipts.
+- Payment records.
+- Cancellation requests.
+- Refund status.
+- Travel documents.
+- Saved itineraries.
+- Travel history.
+
+Allow visitors to manage bookings and contact providers.
+
+Connect actual payment systems only through authorised integrations.
+
+Implement payment status, booking status, refunds and cancellation workflows.
+
+Never show a booking as confirmed before the provider or booking service confirms it.
+
+# 21. TOURISM PROVIDER REGISTRATION AND BUSINESS DASHBOARDS
+
+Allow Kenyan tourism businesses to register and list their services.
+
+Provider categories:
+
+- Tour operators.
+- Travel agencies.
+- Tour guides.
+- Hotels.
+- Lodges.
+- Resorts.
+- Camps.
+- Restaurants.
+- Car hire.
+- Safari vehicle operators.
+- Transport providers.
+- Activity operators.
+- Event organisers.
+- Cultural experience providers.
+
+Each provider must have a private business dashboard.
+
+Include:
+
+- Business overview.
+- Business profile.
+- Listings.
+- Packages.
+- Pricing.
+- Availability.
+- Bookings.
+- Enquiries.
+- Messages.
+- Customer reviews.
+- Payments.
+- Commissions.
+- Revenue reports.
+- Analytics.
+- Staff accounts.
+- Documents.
+- Verification.
+- Settings.
+
+Allow providers to manage their own listings and availability.
+
+Implement real role-based permissions.
+
+# 22. TOURISM BUSINESS LISTINGS AND REVENUE MODEL
+
+Build a commercial system that enables KenyaOne to generate revenue.
+
+Support:
+
+- Direct booking commissions.
+- Affiliate booking commissions.
+- Featured destination placements.
+- Featured hotel placements.
+- Sponsored tourism listings.
+- Verified business profiles.
+- Premium provider subscriptions.
+- Featured safari packages.
+- Tourism advertising.
+- Travel experience promotions.
+
+Implement commission configuration, transaction records, provider statements and reporting.
+
+Affiliate revenue must only be recorded when supported by actual affiliate tracking and partner reporting.
+
+Do not fabricate conversions or commission payments.
+
+# 23. REVIEWS, RATINGS AND TRUST
+
+Implement:
+
+- Verified booking reviews.
+- Hotel ratings.
+- Safari reviews.
+- Tour operator reviews.
+- Guide reviews.
+- Transport reviews.
+- Experience reviews.
+- Restaurant reviews.
+
+Provide reporting and moderation.
+
+Prevent fake review manipulation.
+
+Clearly distinguish verified booking reviews from unverified visitor feedback.
+
+# 24. TRAVEL DEALS AND RECOMMENDATIONS
+
+Create a dedicated travel deals section.
+
+Include:
+
+- Safari deals.
+- Hotel deals.
+- Beach holiday packages.
+- Family packages.
+- Honeymoon offers.
+- Weekend trips.
+- Domestic tourism offers.
+- Group travel.
+- Seasonal offers.
+- Last-minute offers.
+
+Only display genuine offers with real prices, validity dates and provider confirmation.
+
+Add personalised destination recommendations based on interests, budgets, season and saved travel plans.
+
+# 25. WILDLIFE, CONSERVATION AND RESPONSIBLE TOURISM
+
+Create a dedicated conservation tourism experience.
+
+Include:
+
+- National parks.
+- National reserves.
+- Private conservancies.
+- Wildlife conservation organisations.
+- Marine conservation.
+- Community conservation.
+- Conservation experiences.
+- Responsible safari operators.
+- Conservation education.
+- Wildlife photography guidance.
+
+Support verified conservation organisations and legitimate donation or participation links.
+
+Promote responsible tourism and environmental protection.
+
+Do not invent wildlife sightings or live animal tracking.
+
+# 26. SPECIAL INTEREST TOURISM
+
+Add additional dedicated experiences for:
+
+- Honeymoon tourism.
+- Wedding destination tourism.
+- Family tourism.
+- Accessible tourism.
+- Medical and wellness tourism.
+- Sports tourism.
+- Golf tourism.
+- Religious and pilgrimage tourism.
+- Educational tourism.
+- Agricultural and farm tourism.
+- Business travel.
+- Meetings, Incentives, Conferences and Exhibitions (MICE).
+- Luxury tourism.
+- Budget tourism.
+- Long-stay tourism.
+- Diaspora tourism.
+
+Each must have its own relevant discovery filters, providers and information.
+
+# 27. MAPS AND GEOGRAPHICAL DISCOVERY
+
+Build interactive destination maps.
+
+Allow visitors to explore:
+
+- All 47 counties.
+- Parks and reserves.
+- Hotels.
+- Lodges.
+- Beaches.
+- Attractions.
+- Restaurants.
+- Airports.
+- Transport connections.
+- Tour operators.
+- Experiences.
+
+Provide nearby attraction discovery.
+
+Allow users to view routes between destinations and organise connected itineraries.
+
+Use actual coordinates and verified location data.
+
+# 28. TRAVEL ADMINISTRATION AND TOURISM MANAGEMENT
+
+Build a protected tourism administration dashboard.
+
+Include:
+
+**Overview**
+- Visitors.
+- Tourism businesses.
+- Listings.
+- Bookings.
+- Revenue.
+- Destinations.
+- Popular counties.
+- Popular attractions.
+
+**Destinations**
+- Manage destinations.
+- County profiles.
+- Attractions.
+- Galleries.
+- Travel guides.
+
+**Providers**
+- Business applications.
+- Verification.
+- Listing approvals.
+- Provider management.
+- Complaints.
+
+**Accommodation**
+- Hotels.
+- Rooms.
+- Availability.
+- Booking issues.
+
+**Tourism services**
+- Tour operators.
+- Safaris.
+- Guides.
+- Transport.
+- Experiences.
+
+**Bookings**
+- Booking records.
+- Payment status.
+- Refunds.
+- Cancellations.
+- Disputes.
+
+**Commercial**
+- Commissions.
+- Affiliates.
+- Sponsored listings.
+- Subscriptions.
+- Revenue reporting.
+
+**Visitors**
+- Tourist accounts.
+- Preferences.
+- Travel subscriptions.
+- Notifications.
+- Feedback.
+
+**Content**
+- Events.
+- Travel guides.
+- Offers.
+- Exhibitions.
+- Featured collections.
+
+**Analytics**
+- Destination popularity.
+- Booking conversion.
+- Provider performance.
+- Visitor engagement.
+- Revenue.
+- Tourism trends.
+
+Keep administration private and permission-controlled.
+
+# 29. INTERNATIONALISATION AND FOREIGN VISITOR EXPERIENCE
+
+Build for international visitors, not only Kenyan users.
+
+Support:
+
+- English.
+- Swahili.
+- Arabic.
+- Other languages through a proper translation architecture.
+
+Use appropriate currency display and conversion for international visitors.
+
+Provide prices in the provider's original currency and clearly indicate converted estimates and exchange-rate dates.
+
+Make the experience understandable to a first-time visitor to Kenya.
+
+Ensure the platform is mobile-friendly and performs well on international networks.
+
+# 30. SECURITY, PAYMENTS AND INTEGRATIONS
+
+Inspect available integrations and implement only those supported by real credentials and authorised APIs.
+
+Consider:
+
+- Booking.com affiliate or partner integration.
+- Airline booking/search integrations.
+- Hotel property-management systems.
+- Payment gateway integration.
+- Email notifications.
+- SMS notifications.
+- Mapping services.
+- Weather services.
+- Official eTA and immigration information links.
+- Tourism business registration and verification workflows.
+
+Never expose API keys.
+
+Never invent live availability.
+
+Never fabricate flight fares.
+
+Never claim a payment succeeded without a confirmed payment response.
+
+Never claim a reservation is confirmed without confirmation from the provider.
+
+Implement secure authentication, permissions, privacy, audit logs and data protection.
+
+# 31. DESIGN AND USER EXPERIENCE
+
+Preserve KenyaOne's existing design identity and design rules.
+
+Make Travel & Tourism visually exceptional.
+
+Use:
+
+- Premium destination photography.
+- Immersive hero experiences.
+- Elegant travel cards.
+- Rich image galleries.
+- Destination storytelling.
+- Interactive maps.
+- Sophisticated bento layouts.
+- Subtle glass effects.
+- Smooth page transitions.
+- Responsive layouts.
+- Premium typography.
+- Carefully controlled animation.
+
+Use visual references from premium international travel platforms without copying their branding.
+
+Do not create a generic white dashboard.
+
+Do not overuse 3D effects.
+
+The tourism experience must feel exciting, welcoming, trustworthy and internationally competitive.
+
+# 32. MANDATORY IMPLEMENTATION AND COMPLETION RULES
+
+Do not implement only the homepage.
+
+Do not implement only destination cards.
+
+Do not stop after adding the secondary header.
+
+Do not stop after creating the hotel directory.
+
+Do not claim a feature exists because a component or route has been created.
+
+Implement the actual workflows and connect them to persistent data.
+
+Work through every numbered section.
+
+For every feature, establish whether it is already functional, incomplete or missing.
+
+Preserve working functionality and implement everything missing.
+
+If an external integration requires credentials or a commercial partnership, build the integration architecture, identify the exact requirement and provide a working alternative such as an official booking link. Never simulate a live integration.
+
+Run the application and test the actual user experience.
+
+Test:
+
+1. A foreign visitor discovering Kenya.
+2. A visitor exploring a county and its attractions.
+3. A visitor comparing hotels.
+4. A visitor discovering and requesting a safari.
+5. A visitor finding a tour guide.
+6. A visitor arranging airport transport.
+7. A visitor creating a multi-day itinerary.
+8. A visitor completing a supported booking.
+9. A visitor receiving travel notifications.
+10. A tourist managing their trip.
+11. A tourism company registering and publishing services.
+12. A hotel managing availability.
+13. A tour operator managing packages and enquiries.
+14. An administrator reviewing businesses and bookings.
+
+Test mobile, desktop, navigation, backend persistence, authentication, payments and error handling.
+
+Fix failures before reporting completion.
+
+# FINAL DIRECTIVE
+
+I WANT KENYAONE TO BECOME A MAJOR INTERNATIONAL DIGITAL GATEWAY TO KENYA.
+
+A tourist should be able to discover Kenya, explore its 47 counties, find destinations, compare accommodation, arrange safaris, discover experiences, find airlines, organise transport, plan an itinerary, understand entry requirements, book supported services and manage the entire journey through KenyaOne.
+
+A Kenyan tourism company should be able to register, list its services, manage bookings, communicate with customers and grow its business.
+
+KenyaOne must generate revenue through legitimate bookings, commissions, affiliate partnerships, subscriptions and advertising.
+
+The visitor experience must continue before, during and after the trip.
+
+**DO NOT GIVE ME ANOTHER BASIC TRAVEL DIRECTORY. DO NOT GIVE ME AN EMPTY TOURISM HOMEPAGE. DO NOT CLAIM COMPLETION AFTER IMPLEMENTING ONLY A FEW FEATURES.**
+
+Inspect the existing application. Implement every missing feature. Connect the workflows. Test the live platform. Continue until the full tourism platform is implemented.
+
+**BUILD THE COMPLETE KENYAONE TRAVEL & TOURISM ECOSYSTEM.**

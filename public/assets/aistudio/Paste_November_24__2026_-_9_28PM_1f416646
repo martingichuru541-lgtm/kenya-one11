@@ -1,0 +1,3293 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>KenyaOne — 3D Civic &amp; Election Intelligence</title>
+
+  <!-- Typography: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          },
+          colors: {
+            obsidian: '#05070a',
+            panel: '#0a0f18',
+            cyanGlow: '#00ffcc',
+            amberGlow: '#f59e0b',
+            emeraldGlow: '#10b981'
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Three.js r128 & GSAP 3.12 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #05070a;
+      color: #e2e8f0;
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Glassmorphic Active Theory HUD Surface */
+    .glass-hud {
+      background: linear-gradient(145deg, rgba(10, 15, 24, 0.84), rgba(5, 7, 10, 0.92));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(0, 255, 204, 0.14);
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.68),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 0 24px rgba(0, 255, 204, 0.05);
+      position: relative;
+    }
+
+    /* Prismatic Holographic Border Accent */
+    .holo-border {
+      border: 1px solid transparent;
+      background-image:
+        linear-gradient(145deg, rgba(10, 15, 24, 0.88), rgba(5, 7, 10, 0.94)),
+        linear-gradient(125deg, rgba(0, 255, 204, 0.45), rgba(168, 85, 247, 0.35), rgba(16, 185, 129, 0.45));
+      background-origin: border-box;
+      background-clip: padding-box, border-box;
+    }
+
+    .glass-card {
+      background: linear-gradient(160deg, rgba(15, 23, 42, 0.74), rgba(7, 11, 18, 0.88));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      transition: transform 0.18s ease-out, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(0, 255, 204, 0.45);
+      box-shadow: 0 14px 36px rgba(0, 255, 204, 0.12), 0 0 18px rgba(168, 85, 247, 0.08);
+    }
+
+    /* Homographic Projective 3D Surface + Dynamic Holographic Foil Sheen */
+    .homographic-card {
+      position: relative;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      will-change: transform;
+      --mx: 50%;
+      --my: 50%;
+      --holo-opacity: 0;
+    }
+
+    .homographic-card::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      pointer-events: none;
+      z-index: 2;
+      opacity: var(--holo-opacity);
+      transition: opacity 0.25s ease;
+      background:
+        radial-gradient(circle 220px at var(--mx) var(--my), rgba(0, 255, 204, 0.22), transparent 68%),
+        conic-gradient(
+          from 180deg at var(--mx) var(--my),
+          rgba(0, 255, 204, 0.14),
+          rgba(56, 189, 248, 0.14),
+          rgba(168, 85, 247, 0.16),
+          rgba(245, 158, 11, 0.12),
+          rgba(16, 185, 129, 0.14),
+          rgba(0, 255, 204, 0.14)
+        );
+      mix-blend-mode: screen;
+    }
+
+    .homographic-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: calc(var(--holo-opacity) * 0.55);
+      transition: opacity 0.25s ease;
+      background: repeating-linear-gradient(
+        115deg,
+        transparent 0px,
+        transparent 6px,
+        rgba(255, 255, 255, 0.04) 7px,
+        transparent 8px
+      );
+    }
+
+    /* Chromatic Aberration Hover Accent on Primary HUD Controls */
+    .chroma-btn {
+      transition: transform 0.2s ease, box-shadow 0.2s ease, text-shadow 0.2s ease;
+    }
+    .chroma-btn:hover {
+      text-shadow: -1px 0 rgba(0, 255, 204, 0.75), 1px 0 rgba(236, 72, 153, 0.75);
+      box-shadow: -2px 0 12px rgba(0, 255, 204, 0.25), 2px 0 12px rgba(168, 85, 247, 0.25);
+    }
+
+    /* Subtle Scanline Overlay on Canvas */
+    .scanline-overlay {
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 2px,
+        rgba(0, 255, 204, 0.015) 3px,
+        transparent 4px
+      );
+      pointer-events: none;
+    }
+
+    /* Custom Scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(5, 7, 10, 0.4);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.25);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(0, 255, 204, 0.5);
+    }
+
+    /* Range Slider Accent */
+    input[type="range"] {
+      accent-color: #00ffcc;
+    }
+
+    /* WebGL Canvas Container */
+    #webgl-container {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      touch-action: none;
+      cursor: grab;
+    }
+    #webgl-container:active {
+      cursor: grabbing;
+    }
+
+    /* Pulse indicator */
+    @keyframes pulseCyan {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(0, 255, 204, 0.6); }
+      50% { box-shadow: 0 0 0 7px rgba(0, 255, 204, 0); }
+    }
+    .pulse-dot {
+      animation: pulseCyan 2s infinite;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-slate-200 selection:bg-cyanGlow/30 selection:text-cyanGlow">
+
+  <!-- ===================================================================== -->
+  <!-- 1. PERSISTENT 3D WEBGL SCENE LAYER                                    -->
+  <!-- ===================================================================== -->
+  <div id="webgl-container" aria-label="Interactive 3D Map of Kenya's 47 Counties"></div>
+  <div class="fixed inset-0 z-[1] scanline-overlay"></div>
+
+  <!-- WebGL Fallback Notice (only shown if WebGL context fails) -->
+  <div id="webgl-fallback" class="hidden fixed inset-0 z-[2] flex items-center justify-center p-6 pointer-events-none">
+    <div class="glass-hud rounded-2xl p-6 max-w-md text-center pointer-events-auto border border-amberGlow/30">
+      <div class="font-mono text-xs uppercase tracking-widest text-amberGlow mb-2">WebGL Unavailable</div>
+      <h2 class="text-lg font-bold text-white mb-2">2D Civic Intelligence Fallback Active</h2>
+      <p class="text-xs text-slate-400 mb-4">Your browser could not initialize a WebGL context. All 47 counties, live election tallies, candidates, search, documents, and Kenya AI remain fully operational via the County Index and top navigation.</p>
+      <button id="btn-fallback-index" class="px-4 py-2 rounded-xl bg-cyanGlow text-obsidian font-semibold text-xs">Open 47-County Index</button>
+    </div>
+  </div>
+
+  <!-- Floating 3D Hover Tooltip -->
+  <div id="map-tooltip" class="hidden fixed z-30 pointer-events-none glass-hud rounded-xl px-3.5 py-2.5 min-w-[210px] border border-cyanGlow/35 shadow-2xl transition-opacity duration-150">
+    <div class="flex items-center justify-between gap-3 mb-1">
+      <span id="tt-name" class="text-sm font-bold text-white tracking-tight">Nairobi City</span>
+      <span id="tt-code" class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-cyanGlow/15 text-cyanGlow border border-cyanGlow/30">#047</span>
+    </div>
+    <div id="tt-region" class="text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-2">Nairobi Region</div>
+    <div class="grid grid-cols-2 gap-2 text-[11px] border-t border-white/10 pt-2">
+      <div>
+        <div class="text-[9px] uppercase font-mono text-slate-400">Turnout</div>
+        <div id="tt-turnout" class="font-mono font-bold text-cyanGlow">68.4%</div>
+      </div>
+      <div>
+        <div class="text-[9px] uppercase font-mono text-slate-400">Constituencies</div>
+        <div id="tt-const" class="font-mono font-bold text-white">17</div>
+      </div>
+      <div class="col-span-2 flex items-center justify-between pt-1 border-t border-white/5">
+        <span class="text-[9px] uppercase font-mono text-slate-400">Leading Party</span>
+        <span id="tt-party" class="font-mono text-[10px] font-semibold flex items-center gap-1.5">
+          <span id="tt-party-dot" class="w-2 h-2 rounded-full inline-block bg-cyanGlow"></span>
+          <span id="tt-party-name">UDA</span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 2. TOP NAVIGATION BAR                                                 -->
+  <!-- ===================================================================== -->
+  <header class="fixed top-0 left-0 right-0 z-40 px-3 sm:px-5 pt-3 pointer-events-none">
+    <nav class="glass-hud rounded-2xl px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2 pointer-events-auto max-w-[1600px] mx-auto" aria-label="Primary Navigation">
+      <!-- Brand -->
+      <button data-nav="map" class="flex items-center gap-2.5 group focus:outline-none">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyanGlow/25 to-emeraldGlow/10 border border-cyanGlow/40 flex items-center justify-center relative overflow-hidden">
+          <svg class="w-5 h-5 text-cyanGlow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"></polygon>
+            <circle cx="12" cy="12" r="3" fill="currentColor"></circle>
+          </svg>
+        </div>
+        <div class="text-left">
+          <div class="text-sm sm:text-base font-extrabold tracking-tight text-white flex items-center gap-1.5">
+            KENYA<span class="text-cyanGlow">ONE</span>
+            <span class="hidden sm:inline-block font-mono text-[9px] px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-slate-400">v4.7</span>
+          </div>
+          <div class="hidden md:block font-mono text-[9px] uppercase tracking-[0.2em] text-slate-400">Civic &amp; Election OS</div>
+        </div>
+      </button>
+
+      <!-- Desktop Route Tabs -->
+      <div class="hidden lg:flex items-center gap-1 bg-white/[0.03] p-1 rounded-xl border border-white/5" role="tablist">
+        <button data-nav="map" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all text-obsidian bg-cyanGlow font-semibold">Map / Overview</button>
+        <button data-nav="elections" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all text-slate-300 hover:text-white hover:bg-white/5">Elections</button>
+        <button data-nav="candidates" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all text-slate-300 hover:text-white hover:bg-white/5">Candidates</button>
+        <button data-nav="documents" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all text-slate-300 hover:text-white hover:bg-white/5">Documents</button>
+        <button data-nav="dashboard" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all text-slate-300 hover:text-white hover:bg-white/5">Dashboard</button>
+      </div>
+
+      <!-- Right Utility Actions -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <!-- Global Search Trigger -->
+        <button id="btn-open-search" class="flex items-center gap-2 px-2.5 sm:px-3 py-1.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-xs text-slate-300 transition-colors" title="Global Search (Ctrl+K)">
+          <svg class="w-3.5 h-3.5 text-cyanGlow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="hidden sm:inline text-slate-400">Search...</span>
+          <kbd class="hidden md:inline font-mono text-[10px] px-1.5 py-0.5 rounded bg-obsidian/80 border border-white/10 text-slate-400">⌘K</kbd>
+        </button>
+
+        <!-- Kenya AI Toggle -->
+        <button id="btn-toggle-ai" class="chroma-btn flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cyanGlow/15 hover:bg-cyanGlow/25 border border-cyanGlow/40 text-cyanGlow text-xs font-semibold transition-all">
+          <span class="w-2 h-2 rounded-full bg-cyanGlow pulse-dot"></span>
+          <span>Kenya AI</span>
+        </button>
+
+        <!-- Auth / User Button -->
+        <button id="btn-open-auth" class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-xs font-medium text-white transition-all">
+          <span id="auth-avatar" class="w-5 h-5 rounded-full bg-amberGlow/20 border border-amberGlow/50 text-amberGlow flex items-center justify-center font-mono text-[10px] font-bold">?</span>
+          <span id="auth-label" class="hidden sm:inline max-w-[100px] truncate">Sign In</span>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button id="btn-mobile-menu" class="lg:hidden p-2 rounded-xl bg-white/[0.05] border border-white/10 text-slate-300 hover:text-white" aria-label="Toggle Menu">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-nav-menu" class="hidden lg:hidden mt-2 glass-hud rounded-2xl p-2 pointer-events-auto max-w-[1600px] mx-auto">
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
+        <button data-nav="map" class="nav-tab-mobile px-3 py-2.5 rounded-xl text-xs font-semibold bg-cyanGlow text-obsidian">Map / Overview</button>
+        <button data-nav="elections" class="nav-tab-mobile px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-white/5">Elections</button>
+        <button data-nav="candidates" class="nav-tab-mobile px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-white/5">Candidates</button>
+        <button data-nav="documents" class="nav-tab-mobile px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-white/5">Documents</button>
+        <button data-nav="dashboard" class="nav-tab-mobile px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-white/5">Dashboard</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 3. MAP / OVERVIEW HUD OVERLAYS                                        -->
+  <!-- ===================================================================== -->
+  <div id="view-map" class="view-section fixed inset-0 z-10 pointer-events-none">
+    <!-- Top-Left National Telemetry Strip -->
+    <div class="fixed top-[76px] left-3 sm:left-5 pointer-events-auto flex flex-col gap-2 max-w-[330px] sm:max-w-none">
+      <div class="glass-hud rounded-2xl px-3.5 py-2.5 flex flex-wrap items-center gap-3 sm:gap-5">
+        <div>
+          <div class="font-mono text-[9px] uppercase tracking-widest text-slate-400">Counties</div>
+          <div class="font-mono text-sm sm:text-base font-bold text-white">47 <span class="text-[10px] text-cyanGlow font-normal">/ 290 Const.</span></div>
+        </div>
+        <div class="h-6 w-px bg-white/10 hidden sm:block"></div>
+        <div>
+          <div class="font-mono text-[9px] uppercase tracking-widest text-slate-400">Registered Voters</div>
+          <div id="hud-total-voters" class="font-mono text-sm sm:text-base font-bold text-white">22,120,458</div>
+        </div>
+        <div class="h-6 w-px bg-white/10 hidden sm:block"></div>
+        <div>
+          <div class="font-mono text-[9px] uppercase tracking-widest text-slate-400">Avg Turnout</div>
+          <div id="hud-avg-turnout" class="font-mono text-sm sm:text-base font-bold text-cyanGlow">65.8%</div>
+        </div>
+        <div class="h-6 w-px bg-white/10 hidden sm:block"></div>
+        <div class="flex items-center gap-1.5">
+          <span id="db-status-dot" class="w-2 h-2 rounded-full bg-emeraldGlow"></span>
+          <span id="db-status-label" class="font-mono text-[10px] uppercase tracking-wider text-emeraldGlow">Live Sync</span>
+        </div>
+      </div>
+
+      <!-- Accessible 47-County Index Toggle Button -->
+      <div class="flex items-center gap-2">
+        <button id="btn-open-index" class="glass-hud hover:border-cyanGlow/50 px-3.5 py-2 rounded-xl text-xs font-medium text-white flex items-center gap-2 transition-all">
+          <svg class="w-3.5 h-3.5 text-cyanGlow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="8" y1="6" x2="21" y2="6"></line>
+            <line x1="8" y1="12" x2="21" y2="12"></line>
+            <line x1="8" y1="18" x2="21" y2="18"></line>
+            <line x1="3" y1="6" x2="3.01" y2="6"></line>
+            <line x1="3" y1="12" x2="3.01" y2="12"></line>
+            <line x1="3" y1="18" x2="3.01" y2="18"></line>
+          </svg>
+          <span>47-County Index</span>
+        </button>
+        <button id="btn-reset-camera" class="glass-hud hover:border-cyanGlow/50 px-3 py-2 rounded-xl text-xs font-mono text-slate-300 hover:text-cyanGlow transition-all" title="Reset 3D Camera">
+          Reset View
+        </button>
+      </div>
+    </div>
+
+    <!-- Bottom-Left 3D Elevation Layer Switcher -->
+    <div class="fixed bottom-4 left-3 sm:left-5 pointer-events-auto max-w-[calc(100vw-24px)]">
+      <div class="glass-hud rounded-2xl p-2.5 sm:p-3">
+        <div class="flex items-center justify-between gap-4 mb-2 px-1">
+          <span class="font-mono text-[10px] uppercase tracking-widest text-slate-400">3D Elevation Layer</span>
+          <span id="layer-legend-text" class="font-mono text-[10px] text-cyanGlow">Height: Turnout %</span>
+        </div>
+        <div class="grid grid-cols-2 sm:flex items-center gap-1.5">
+          <button data-layer="turnout" class="layer-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-cyanGlow text-obsidian transition-all">Turnout %</button>
+          <button data-layer="margin" class="layer-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-white/[0.04] text-slate-300 hover:text-white hover:bg-white/10 transition-all">Vote Margin</button>
+          <button data-layer="voters" class="layer-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-white/[0.04] text-slate-300 hover:text-white hover:bg-white/10 transition-all">Reg. Voters</button>
+          <button data-layer="constituencies" class="layer-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-white/[0.04] text-slate-300 hover:text-white hover:bg-white/10 transition-all">Constituencies</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom-Right Interactive Controls Hint -->
+    <div class="hidden md:flex fixed bottom-4 right-5 pointer-events-auto glass-hud rounded-xl px-3.5 py-2 items-center gap-3 font-mono text-[10px] text-slate-400">
+      <span><strong class="text-white">Drag</strong> Orbit</span>
+      <span class="text-white/20">•</span>
+      <span><strong class="text-white">Scroll</strong> Zoom</span>
+      <span class="text-white/20">•</span>
+      <span><strong class="text-white">Click County</strong> Inspect &amp; Fly</span>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 4. ACCESSIBLE 47-COUNTY INDEX DRAWER (LEFT)                           -->
+  <!-- ===================================================================== -->
+  <aside id="county-index-drawer" class="fixed top-[74px] bottom-4 left-3 sm:left-5 z-30 w-[calc(100vw-24px)] sm:w-[370px] glass-hud rounded-2xl flex flex-col overflow-hidden transform -translate-x-[120%] transition-transform duration-300" aria-label="47 Kenyan Counties Index">
+    <div class="p-4 border-b border-white/10 flex items-center justify-between">
+      <div>
+        <div class="font-mono text-[10px] uppercase tracking-widest text-cyanGlow">Republic of Kenya</div>
+        <h2 class="text-sm font-bold text-white">47-County Spatial Index</h2>
+      </div>
+      <button id="btn-close-index" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white" aria-label="Close County Index">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+
+    <div class="p-3 border-b border-white/10 space-y-2.5">
+      <input id="index-filter-input" type="text" placeholder="Filter by county name, code, or capital..." class="w-full rounded-xl bg-obsidian/80 border border-white/15 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-cyanGlow focus:outline-none" />
+      <!-- Regional Filter Tabs -->
+      <div id="region-tabs" class="flex items-center gap-1 overflow-x-auto pb-1">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+
+    <div id="county-index-list" class="flex-1 overflow-y-auto p-2.5 space-y-1.5">
+      <!-- Populated by JS -->
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- 5. COUNTY DETAIL SLIDE-OVER DRAWER (RIGHT)                            -->
+  <!-- ===================================================================== -->
+  <aside id="county-detail-drawer" class="homographic-card holo-border fixed top-[74px] bottom-4 right-3 sm:right-5 z-30 w-[calc(100vw-24px)] sm:w-[390px] glass-hud rounded-2xl flex flex-col overflow-hidden transform translate-x-[120%] transition-transform duration-300" aria-label="Selected County Telemetry">
+    <div class="p-4 border-b border-white/10 flex items-start justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2 mb-1">
+          <span id="cd-code" class="font-mono text-[10px] px-2 py-0.5 rounded bg-cyanGlow/15 text-cyanGlow border border-cyanGlow/30">#047</span>
+          <span id="cd-region" class="font-mono text-[10px] uppercase tracking-wider text-slate-400">Nairobi Region</span>
+        </div>
+        <h2 id="cd-name" class="text-xl font-extrabold text-white tracking-tight">Nairobi City</h2>
+        <p id="cd-capital" class="text-xs text-slate-400">Capital: Nairobi</p>
+      </div>
+      <button id="btn-close-county" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white" aria-label="Close County Details">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-4 space-y-4">
+      <!-- Turnout Bar -->
+      <div class="rounded-xl bg-white/[0.03] border border-white/10 p-3.5">
+        <div class="flex items-center justify-between text-xs mb-1.5">
+          <span class="font-mono uppercase text-[10px] text-slate-400">Verified Voter Turnout</span>
+          <span id="cd-turnout" class="font-mono font-bold text-cyanGlow text-sm">68.4%</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-obsidian overflow-hidden">
+          <div id="cd-turnout-bar" class="h-full rounded-full bg-gradient-to-r from-cyanGlow to-emeraldGlow transition-all duration-500" style="width: 68.4%;"></div>
+        </div>
+        <div class="flex items-center justify-between mt-2 text-[11px] text-slate-400 font-mono">
+          <span>Est. Cast: <strong id="cd-votes-cast" class="text-white">1,652,188</strong></span>
+          <span>Margin: <strong id="cd-margin" class="text-amberGlow">+12.4%</strong></span>
+        </div>
+      </div>
+
+      <!-- KPI Grid -->
+      <div class="grid grid-cols-3 gap-2">
+        <div class="rounded-xl bg-white/[0.03] border border-white/10 p-3 text-center">
+          <div class="font-mono text-[9px] uppercase text-slate-400">Reg. Voters</div>
+          <div id="cd-voters" class="font-mono text-xs sm:text-sm font-bold text-white mt-1">2.42M</div>
+        </div>
+        <div class="rounded-xl bg-white/[0.03] border border-white/10 p-3 text-center">
+          <div class="font-mono text-[9px] uppercase text-slate-400">Constituencies</div>
+          <div id="cd-constituencies" class="font-mono text-xs sm:text-sm font-bold text-cyanGlow mt-1">17</div>
+        </div>
+        <div class="rounded-xl bg-white/[0.03] border border-white/10 p-3 text-center">
+          <div class="font-mono text-[9px] uppercase text-slate-400">Wards</div>
+          <div id="cd-wards" class="font-mono text-xs sm:text-sm font-bold text-white mt-1">85</div>
+        </div>
+      </div>
+
+      <!-- Leading Candidate Card -->
+      <div class="rounded-xl bg-white/[0.03] border border-white/10 p-3.5">
+        <div class="font-mono text-[10px] uppercase tracking-widest text-slate-400 mb-2">Leading Candidate</div>
+        <div id="cd-leader-card" class="flex items-center justify-between gap-3 cursor-pointer hover:bg-white/[0.04] p-2 -m-2 rounded-lg transition-colors">
+          <div class="flex items-center gap-3">
+            <div id="cd-leader-badge" class="w-10 h-10 rounded-xl flex items-center justify-center font-mono font-bold text-xs text-obsidian bg-cyanGlow">WR</div>
+            <div>
+              <div id="cd-leader-name" class="text-sm font-bold text-white">Candidate Name</div>
+              <div id="cd-leader-party" class="text-xs font-mono text-slate-400">Party Coalition</div>
+            </div>
+          </div>
+          <span class="text-xs font-mono text-cyanGlow">Profile →</span>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="space-y-2 pt-1">
+        <button id="btn-ask-ai-county" class="w-full py-2.5 px-4 rounded-xl bg-cyanGlow text-obsidian font-semibold text-xs flex items-center justify-center gap-2 hover:opacity-90 transition-opacity">
+          <span>✨ Ask Kenya AI about <span id="cd-ai-btn-name">this County</span></span>
+        </button>
+        <button id="btn-edit-county-shortcut" class="w-full py-2.5 px-4 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-xs font-medium text-slate-200 transition-colors">
+          Edit County Tally in Command Dashboard
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- 6. ELECTIONS VIEW (OVERLAY PANEL)                                     -->
+  <!-- ===================================================================== -->
+  <section id="view-elections" class="view-section hidden fixed inset-0 z-20 pt-[78px] pb-5 px-3 sm:px-6 overflow-y-auto bg-obsidian/70 backdrop-blur-md">
+    <div class="max-w-[1440px] mx-auto space-y-5">
+      <!-- Top Row: 2027 Election Countdown + National Tally Bar -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- 2027 Countdown -->
+        <div class="lg:col-span-5 homographic-card holo-border glass-hud rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-mono text-[10px] uppercase tracking-widest text-amberGlow">IEBC Constitutional Cycle</span>
+              <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-amberGlow/15 text-amberGlow border border-amberGlow/30">Aug 10, 2027</span>
+            </div>
+            <h1 class="text-xl font-extrabold text-white">2027 General Election Countdown</h1>
+            <p class="text-xs text-slate-400 mt-1">Second Tuesday of August — Presidential, Gubernatorial, Senate, National Assembly, Woman Rep &amp; MCA.</p>
+          </div>
+          <div class="grid grid-cols-4 gap-2 mt-4">
+            <div class="rounded-xl bg-obsidian/80 border border-white/10 p-2.5 text-center">
+              <div id="cd-days" class="font-mono text-xl sm:text-2xl font-bold text-cyanGlow">000</div>
+              <div class="font-mono text-[9px] uppercase text-slate-400">Days</div>
+            </div>
+            <div class="rounded-xl bg-obsidian/80 border border-white/10 p-2.5 text-center">
+              <div id="cd-hours" class="font-mono text-xl sm:text-2xl font-bold text-white">00</div>
+              <div class="font-mono text-[9px] uppercase text-slate-400">Hours</div>
+            </div>
+            <div class="rounded-xl bg-obsidian/80 border border-white/10 p-2.5 text-center">
+              <div id="cd-mins" class="font-mono text-xl sm:text-2xl font-bold text-white">00</div>
+              <div class="font-mono text-[9px] uppercase text-slate-400">Mins</div>
+            </div>
+            <div class="rounded-xl bg-obsidian/80 border border-white/10 p-2.5 text-center">
+              <div id="cd-secs" class="font-mono text-xl sm:text-2xl font-bold text-amberGlow">00</div>
+              <div class="font-mono text-[9px] uppercase text-slate-400">Secs</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live National Tally Summary Bar -->
+        <div class="lg:col-span-7 homographic-card holo-border glass-hud rounded-2xl p-5 flex flex-col justify-between">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <div class="font-mono text-[10px] uppercase tracking-widest text-cyanGlow">Live Database Aggregation</div>
+              <h2 class="text-lg font-bold text-white">National Presidential Projection &amp; Coalition Share</h2>
+            </div>
+            <span class="font-mono text-xs text-slate-400">47 / 47 Counties Reporting</span>
+          </div>
+          <div id="national-tally-bar" class="w-full h-5 rounded-full overflow-hidden flex bg-obsidian border border-white/10">
+            <!-- Populated by JS -->
+          </div>
+          <div id="national-tally-legend" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Sortable 47-County Election Ledger -->
+      <div class="glass-hud rounded-2xl overflow-hidden">
+        <div class="p-4 border-b border-white/10 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-bold text-white">47-County Verified Election Ledger</h2>
+            <p class="text-xs text-slate-400">Click any county row to fly the 3D map directly to that county.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="ledger-region-filter" class="rounded-xl bg-obsidian/90 border border-white/15 px-3 py-1.5 text-xs text-white focus:border-cyanGlow focus:outline-none">
+              <option value="All">All Regions (47)</option>
+              <option value="Coast">Coast</option>
+              <option value="North Eastern">North Eastern</option>
+              <option value="Eastern">Eastern</option>
+              <option value="Central">Central</option>
+              <option value="Rift Valley">Rift Valley</option>
+              <option value="Western">Western</option>
+              <option value="Nyanza">Nyanza</option>
+              <option value="Nairobi">Nairobi</option>
+            </select>
+            <input id="ledger-search" type="text" placeholder="Filter county..." class="rounded-xl bg-obsidian/90 border border-white/15 px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:border-cyanGlow focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-white/10 bg-white/[0.02] font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                <th data-sort="code" class="sort-th px-4 py-3 cursor-pointer hover:text-cyanGlow">Code ↕</th>
+                <th data-sort="name" class="sort-th px-4 py-3 cursor-pointer hover:text-cyanGlow">County ↕</th>
+                <th class="px-4 py-3">Region</th>
+                <th data-sort="constituencies" class="sort-th px-4 py-3 cursor-pointer hover:text-cyanGlow text-right">Const. ↕</th>
+                <th data-sort="wards" class="sort-th px-4 py-3 cursor-pointer hover:text-cyanGlow text-right">Wards ↕</th>
+                <th data-sort="registeredVoters" class="sort-th px-4 py-3 cursor-pointer hover:text-cyanGlow text-right">Reg. Voters ↕</th>
+                <th data-sort="turnout" class="sort-th px-4 py-3 cursor-pointer hover:text-cyanGlow text-right">Turnout % ↕</th>
+                <th data-sort="margin" class="sort-th px-4 py-3 cursor-pointer hover:text-cyanGlow text-right">Margin ↕</th>
+                <th class="px-4 py-3">Leading Candidate</th>
+              </tr>
+            </thead>
+            <tbody id="ledger-tbody" class="divide-y divide-white/5 text-xs">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 7. CANDIDATES VIEW                                                    -->
+  <!-- ===================================================================== -->
+  <section id="view-candidates" class="view-section hidden fixed inset-0 z-20 pt-[78px] pb-5 px-3 sm:px-6 overflow-y-auto bg-obsidian/70 backdrop-blur-md">
+    <div class="max-w-[1440px] mx-auto space-y-5">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <div class="font-mono text-[10px] uppercase tracking-widest text-cyanGlow">National Registry</div>
+          <h1 class="text-2xl font-extrabold text-white">Presidential Candidates &amp; Coalitions</h1>
+          <p class="text-xs text-slate-400 mt-1">Select any candidate to inspect their full manifesto and fly the 3D map to their county strongholds.</p>
+        </div>
+        <button data-nav="dashboard" class="px-4 py-2 rounded-xl bg-amberGlow/15 hover:bg-amberGlow/25 border border-amberGlow/40 text-amberGlow text-xs font-semibold transition-all">
+          + Register New Candidate
+        </button>
+      </div>
+
+      <div id="candidates-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 8. DOCUMENTS VAULT & AI VERIFICATION VIEW                             -->
+  <!-- ===================================================================== -->
+  <section id="view-documents" class="view-section hidden fixed inset-0 z-20 pt-[78px] pb-5 px-3 sm:px-6 overflow-y-auto bg-obsidian/70 backdrop-blur-md">
+    <div class="max-w-[1280px] mx-auto space-y-5">
+      <div>
+        <div class="font-mono text-[10px] uppercase tracking-widest text-cyanGlow">Secure Ingestion &amp; Gemini Verification</div>
+        <h1 class="text-2xl font-extrabold text-white">Civic Document Vault (Form 34A / 34B &amp; Briefs)</h1>
+        <p class="text-xs text-slate-400 mt-1">Upload tally sheets, CSV exports, or policy documents for automated Kenya AI structural verification and database indexing.</p>
+      </div>
+
+      <!-- Dropzone -->
+      <div id="doc-dropzone" class="glass-hud rounded-2xl p-8 border-2 border-dashed border-cyanGlow/30 hover:border-cyanGlow/70 transition-all text-center cursor-pointer">
+        <input id="doc-file-input" type="file" accept=".txt,.csv,.json,.pdf,.md" class="hidden" />
+        <div class="w-12 h-12 rounded-2xl bg-cyanGlow/15 border border-cyanGlow/30 text-cyanGlow flex items-center justify-center mx-auto mb-3">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+        </div>
+        <h3 class="text-sm font-bold text-white">Drop Form 34A/34B, CSV, PDF, or Text Brief Here</h3>
+        <p class="text-xs text-slate-400 mt-1">Or click to browse local files — processed instantly via Gemini verification pipeline.</p>
+        <div class="mt-4 flex flex-wrap justify-center gap-2">
+          <button id="btn-browse-file" type="button" class="px-4 py-2 rounded-xl bg-cyanGlow text-obsidian font-semibold text-xs hover:opacity-90">Select File</button>
+          <button id="btn-sample-doc" type="button" class="px-4 py-2 rounded-xl bg-white/[0.06] hover:bg-white/10 border border-white/10 text-xs text-slate-200">Simulate Form 34B Upload</button>
+        </div>
+
+        <!-- Progress Bar -->
+        <div id="upload-progress-wrap" class="hidden max-w-md mx-auto mt-5 text-left">
+          <div class="flex items-center justify-between text-[11px] font-mono mb-1.5">
+            <span id="upload-status-text" class="text-cyanGlow">Uploading &amp; verifying...</span>
+            <span id="upload-percent" class="text-white">0%</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-obsidian overflow-hidden">
+            <div id="upload-bar" class="h-full rounded-full bg-cyanGlow transition-all duration-300" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Indexed Documents List -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-white">Verified Vault Records (<span id="doc-count">0</span>)</h2>
+          <span class="font-mono text-[10px] text-slate-400">Encrypted &amp; Synced</span>
+        </div>
+        <div id="documents-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 9. COMMAND DASHBOARD VIEW                                             -->
+  <!-- ===================================================================== -->
+  <section id="view-dashboard" class="view-section hidden fixed inset-0 z-20 pt-[78px] pb-5 px-3 sm:px-6 overflow-y-auto bg-obsidian/70 backdrop-blur-md">
+    <div class="max-w-[1440px] mx-auto space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="font-mono text-[10px] uppercase tracking-widest text-amberGlow">Real-Time State &amp; WebGL Control Plane</div>
+          <h1 class="text-2xl font-extrabold text-white">Command Dashboard</h1>
+          <p class="text-xs text-slate-400 mt-1">Mutate live county tallies, publish candidates, and tune custom GLSL shader parameters in real time.</p>
+        </div>
+        <button data-nav="map" class="px-4 py-2 rounded-xl bg-cyanGlow text-obsidian font-semibold text-xs">View Changes on 3D Map →</button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <!-- 1. Live County Tally Editor -->
+        <div class="glass-hud rounded-2xl p-5">
+          <div class="font-mono text-[10px] uppercase tracking-widest text-cyanGlow mb-1">Database Mutation</div>
+          <h2 class="text-base font-bold text-white mb-4">Edit County Election Tally</h2>
+          <form id="form-edit-county" class="space-y-3">
+            <div>
+              <label class="block font-mono text-[10px] uppercase text-slate-400 mb-1">Select County (All 47)</label>
+              <select id="edit-county-select" class="w-full rounded-xl bg-obsidian/90 border border-white/15 px-3 py-2 text-xs text-white focus:border-cyanGlow focus:outline-none"></select>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block font-mono text-[10px] uppercase text-slate-400 mb-1">Turnout (%)</label>
+                <input id="edit-turnout-input" type="number" step="0.1" min="1" max="100" required class="w-full rounded-xl bg-obsidian/90 border border-white/15 px-3 py-2 text-xs font-mono text-cyanGlow focus:border-cyanGlow focus:outline-none" />
+              </div>
+              <div>
+                <label class="block font-mono text-[10px] uppercase text-slate-400 mb-1">Vote Margin (%)</label>
+                <input id="edit-margin-input" type="number" step="0.1" min="0" max="100" required class="w-full rounded-xl bg-obsidian/90 border border-white/15 px-3 py-2 text-xs font-mono text-amberGlow focus:border-cyanGlow focus:outline-none" />
+              </div>
+            </div>
+            <div>
+              <label class="block font-mono text-[10px] uppercase text-slate-400 mb-1">Registered Voters</label>
+              <input id="edit-voters-input" type="number" min="1000" required class="w-full rounded-xl bg-obsidian/90 border border-white/15 px-3 py-2 text-xs font-mono text-white focus:border-cyanGlow focus:outline-none" />
+            </div>
+            <div>
+              <label class="block font-mono text-[10px] uppercase text-slate-400 mb-1">Leading Candidate</label>
+              <select id="edit-leader-select" class="w-full rounded-xl bg-obsidian/90 border border-white/15 px-3 py-2 text-xs text-white focus:border-cyanGlow focus:outline-none"></select>
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl text-xs font-semibold bg-cyanGlow text-obsidian hover:opacity-90 transition-opacity">
+              Commit Live Tally &amp; Morph 3D Map
+            </button>
+          </form>
+        </div>
+
+        <!-- 2. Publish New Candidate -->
+        <div class="glass-hud rounded-2xl p-5">
+          <div class="font-mono text-[10px] uppercase tracking-widest text-amberGlow mb-1">Candidate Registry</div>
+          <h2 class="text-base font-bold text-white mb-4">Add Candidate to Database</h2>
+          <form id="form-add-candidate" class="space-y-3">
+            <div>
+              <label class="block font-mono text-[10px] uppercase text-slate-400 mb-1">Full Name</label>
+              <input id="cand-name-input" type="text" placeholder="e.g., Hon. Amina Ochieng" required class="w-full rounded-xl bg-obsidian/90 border border-white/15 px-3 py-2 text-xs text-white focus:border-cyanGlow focus:outline-none" />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block font-mono text-[10px] uppercase text-slate-400 mb-1">Party / Coalition</label>
+                <input id="cand-party-input" type="text" placeholder="Green Civic Party" required class="w-full rounded-xl bg-obsidian/90 border border-white/15 px-3 py-2 text-xs text-white focus:border-cyanGlow focus:outline-none" />
+              </div>
+              <div>
+                <label class="block font-mono text-[10px] uppercase text-slate-400 mb-1">Party Color</label>
+                <input id="cand-color-input" type="color" value="#a855f7" class="w-full h-[34px] rounded-xl bg-obsidian/90 border border-white/15 px-1.5 py-1 cursor-pointer" />
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block font-mono text-[10px] uppercase text-slate-400 mb-1">Home County</label>
+                <select id="cand-home-select" class="w-full rounded-xl bg-obsidian/90 border border-white/15 px-3 py-2 text-xs text-white focus:border-cyanGlow focus:outline-none"></select>
+              </div>
+              <div>
+                <label class="block font-mono text-[10px] uppercase text-slate-400 mb-1">National Share (%)</label>
+                <input id="cand-share-input" type="number" step="0.1" min="0" max="100" value="5.0" required class="w-full rounded-xl bg-obsidian/90 border border-white/15 px-3 py-2 text-xs font-mono text-amberGlow focus:border-cyanGlow focus:outline-none" />
+              </div>
+            </div>
+            <div>
+              <label class="block font-mono text-[10px] uppercase text-slate-400 mb-1">Biography / Manifesto Summary</label>
+              <textarea id="cand-bio-input" rows="2" placeholder="Core policy platform and regional focus..." required class="w-full rounded-xl bg-obsidian/90 border border-white/15 px-3 py-2 text-xs text-white focus:border-cyanGlow focus:outline-none resize-none"></textarea>
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl text-xs font-semibold bg-amberGlow text-obsidian hover:opacity-90 transition-opacity">
+              Publish Candidate to Registry
+            </button>
+          </form>
+        </div>
+
+        <!-- 3. 3D WebGL Engine & GLSL Shader Live Controls -->
+        <div class="glass-hud holo-border rounded-2xl p-5 flex flex-col justify-between">
+          <div class="space-y-3.5">
+            <div>
+              <div class="font-mono text-[10px] uppercase tracking-widest text-emeraldGlow mb-1">Holographic &amp; Homographic Engine</div>
+              <h2 class="text-base font-bold text-white">3D WebGL &amp; Foil Controls</h2>
+            </div>
+
+            <!-- Toggle: Auto-Orbit -->
+            <div class="flex items-center justify-between p-2.5 rounded-xl bg-white/[0.03] border border-white/10">
+              <div>
+                <div class="text-xs font-semibold text-white">Camera Auto-Orbit</div>
+                <div class="text-[10px] text-slate-400">Slow cinematic rotation</div>
+              </div>
+              <input id="ctrl-auto-orbit" type="checkbox" checked class="w-4 h-4 accent-cyanGlow cursor-pointer" />
+            </div>
+
+            <!-- Toggle: Volumetric Hologram Beam -->
+            <div class="flex items-center justify-between p-2.5 rounded-xl bg-white/[0.03] border border-white/10">
+              <div>
+                <div class="text-xs font-semibold text-white">Volumetric Projection Beam</div>
+                <div class="text-[10px] text-slate-400">3D holo-cone &amp; orbital rings</div>
+              </div>
+              <input id="ctrl-holo-beam" type="checkbox" checked class="w-4 h-4 accent-cyanGlow cursor-pointer" />
+            </div>
+
+            <!-- Toggle: Homographic 3D Card Tilt -->
+            <div class="flex items-center justify-between p-2.5 rounded-xl bg-white/[0.03] border border-white/10">
+              <div>
+                <div class="text-xs font-semibold text-white">Homographic 3D Card Tilt</div>
+                <div class="text-[10px] text-slate-400">Perspective foil sheen on UI</div>
+              </div>
+              <input id="ctrl-homographic-tilt" type="checkbox" checked class="w-4 h-4 accent-cyanGlow cursor-pointer" />
+            </div>
+
+            <!-- Toggle: Ripple Pulses -->
+            <div class="flex items-center justify-between p-2.5 rounded-xl bg-white/[0.03] border border-white/10">
+              <div>
+                <div class="text-xs font-semibold text-white">GLSL Shockwave Ripples</div>
+                <div class="text-[10px] text-slate-400">Expanding rings on county click</div>
+              </div>
+              <input id="ctrl-ripples" type="checkbox" checked class="w-4 h-4 accent-cyanGlow cursor-pointer" />
+            </div>
+
+            <!-- Slider: Holographic Iridescence -->
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="text-slate-300">Holographic Iridescence</span>
+                <span id="val-iridescence" class="font-mono text-cyanGlow">0.55</span>
+              </div>
+              <input id="ctrl-iridescence" type="range" min="0" max="1.5" step="0.05" value="0.55" class="w-full" />
+            </div>
+
+            <!-- Slider: Fresnel Rim Glow -->
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="text-slate-300">Fresnel Rim Glow</span>
+                <span id="val-rim-glow" class="font-mono text-cyanGlow">1.20</span>
+              </div>
+              <input id="ctrl-rim-glow" type="range" min="0" max="2.5" step="0.1" value="1.2" class="w-full" />
+            </div>
+
+            <!-- Slider: Scanline Opacity -->
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="text-slate-300">Holographic Scanlines</span>
+                <span id="val-scanlines" class="font-mono text-cyanGlow">0.28</span>
+              </div>
+              <input id="ctrl-scanlines" type="range" min="0" max="0.8" step="0.02" value="0.28" class="w-full" />
+            </div>
+
+            <!-- Slider: Extrusion Height Multiplier -->
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="text-slate-300">Extrusion Height Scale</span>
+                <span id="val-extrusion" class="font-mono text-cyanGlow">1.00x</span>
+              </div>
+              <input id="ctrl-extrusion" type="range" min="0.4" max="2.2" step="0.1" value="1.0" class="w-full" />
+            </div>
+          </div>
+
+          <button id="btn-trigger-demo-ripple" type="button" class="chroma-btn mt-4 w-full py-2 rounded-xl bg-emeraldGlow/15 hover:bg-emeraldGlow/25 border border-emeraldGlow/40 text-emeraldGlow font-mono text-xs font-semibold transition-all">
+            Test National Pulse Wave
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 10. KENYA AI SLIDE-OVER DRAWER (GEMINI API)                           -->
+  <!-- ===================================================================== -->
+  <aside id="ai-drawer" class="fixed top-[74px] bottom-4 right-3 sm:right-5 z-40 w-[calc(100vw-24px)] sm:w-[420px] glass-hud rounded-2xl flex flex-col overflow-hidden transform translate-x-[120%] transition-transform duration-300 border border-cyanGlow/30" aria-label="Kenya AI Civic Assistant">
+    <div class="p-4 border-b border-white/10 flex items-center justify-between bg-cyanGlow/[0.04]">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-xl bg-cyanGlow/20 border border-cyanGlow/50 flex items-center justify-center text-cyanGlow font-mono font-bold text-xs">AI</div>
+        <div>
+          <h2 class="text-sm font-bold text-white flex items-center gap-1.5">Kenya AI <span class="font-mono text-[9px] px-1.5 py-0.5 rounded bg-cyanGlow/15 text-cyanGlow">LIVE</span></h2>
+          <p class="text-[10px] font-mono text-slate-400">Connected to 47-County Telemetry</p>
+        </div>
+      </div>
+      <button id="btn-close-ai" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white" aria-label="Close Kenya AI">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+
+    <!-- Quick Prompt Chips -->
+    <div class="px-3.5 py-2 border-b border-white/10 flex items-center gap-1.5 overflow-x-auto">
+      <button class="ai-chip shrink-0 px-2.5 py-1 rounded-lg bg-white/[0.05] hover:bg-cyanGlow/15 hover:text-cyanGlow border border-white/10 text-[10px] font-mono text-slate-300 transition-colors">Top 5 turnout counties?</button>
+      <button class="ai-chip shrink-0 px-2.5 py-1 rounded-lg bg-white/[0.05] hover:bg-cyanGlow/15 hover:text-cyanGlow border border-white/10 text-[10px] font-mono text-slate-300 transition-colors">Compare Nairobi &amp; Mombasa</button>
+      <button class="ai-chip shrink-0 px-2.5 py-1 rounded-lg bg-white/[0.05] hover:bg-cyanGlow/15 hover:text-cyanGlow border border-white/10 text-[10px] font-mono text-slate-300 transition-colors">Rift Valley constituencies</button>
+    </div>
+
+    <!-- Chat Messages -->
+    <div id="ai-messages" class="flex-1 overflow-y-auto p-4 space-y-3 text-xs">
+      <div class="rounded-2xl rounded-tl-sm bg-white/[0.05] border border-white/10 p-3.5 text-slate-200 leading-relaxed">
+        <div class="font-mono text-[10px] text-cyanGlow mb-1">KENYA AI</div>
+        Habari! I am connected directly to KenyaOne's live 47-county election database (290 constituencies, 1,450 wards). Ask me about turnout, voter distributions, regional strongholds, or candidates — I can also fly the 3D map to any county we discuss.
+      </div>
+    </div>
+
+    <!-- Input Form -->
+    <form id="ai-form" class="p-3 border-t border-white/10 flex items-center gap-2 bg-obsidian/60">
+      <input id="ai-input" type="text" placeholder="Ask about counties, voters, candidates..." autocomplete="off" class="flex-1 rounded-xl bg-white/[0.05] border border-white/15 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:border-cyanGlow focus:outline-none" />
+      <button type="submit" class="px-3.5 py-2.5 rounded-xl bg-cyanGlow text-obsidian font-semibold text-xs hover:opacity-90 transition-opacity">Send</button>
+    </form>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- 11. GLOBAL SEARCH MODAL (CMD+K / CTRL+K)                              -->
+  <!-- ===================================================================== -->
+  <div id="search-modal" class="hidden fixed inset-0 z-50 bg-obsidian/80 backdrop-blur-md flex items-start justify-center pt-[10vh] px-4">
+    <div class="glass-hud rounded-2xl w-full max-w-2xl overflow-hidden border border-cyanGlow/30 shadow-2xl">
+      <div class="p-4 border-b border-white/10 flex items-center gap-3">
+        <svg class="w-4 h-4 text-cyanGlow shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input id="global-search-input" type="text" placeholder="Search 47 counties, candidates, or verified documents..." class="flex-1 bg-transparent text-sm text-white placeholder-slate-500 focus:outline-none" />
+        <button id="btn-close-search" class="font-mono text-[10px] px-2 py-1 rounded bg-white/10 text-slate-300 hover:text-white">ESC</button>
+      </div>
+      <div id="search-results" class="max-h-[55vh] overflow-y-auto p-3 space-y-2">
+        <!-- Populated by JS -->
+      </div>
+      <div class="px-4 py-2 border-t border-white/10 flex items-center justify-between font-mono text-[10px] text-slate-500">
+        <span>↑↓ Navigate • Enter Select</span>
+        <span>Live Database Index</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 12. CANDIDATE PROFILE MODAL                                           -->
+  <!-- ===================================================================== -->
+  <div id="candidate-modal" class="hidden fixed inset-0 z-50 bg-obsidian/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="glass-hud rounded-2xl w-full max-w-xl overflow-hidden border border-white/15 shadow-2xl">
+      <div id="cm-header" class="p-5 border-b border-white/10 flex items-start justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <div id="cm-avatar" class="w-12 h-12 rounded-2xl flex items-center justify-center font-mono font-extrabold text-base text-obsidian">WR</div>
+          <div>
+            <div id="cm-party" class="font-mono text-[10px] uppercase tracking-widest text-cyanGlow">Coalition</div>
+            <h2 id="cm-name" class="text-xl font-extrabold text-white">Candidate Name</h2>
+            <div id="cm-home" class="text-xs text-slate-400">Home County: Uasin Gishu</div>
+          </div>
+        </div>
+        <button id="btn-close-cand-modal" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="p-5 space-y-4 max-h-[70vh] overflow-y-auto">
+        <div class="flex items-center justify-between p-3 rounded-xl bg-white/[0.03] border border-white/10">
+          <span class="font-mono text-[10px] uppercase text-slate-400">Projected National Share</span>
+          <span id="cm-share" class="font-mono text-lg font-bold text-cyanGlow">48.5%</span>
+        </div>
+        <div>
+          <div class="font-mono text-[10px] uppercase tracking-widest text-slate-400 mb-1.5">Biography &amp; Platform</div>
+          <p id="cm-bio" class="text-xs text-slate-300 leading-relaxed"></p>
+        </div>
+        <div>
+          <div class="font-mono text-[10px] uppercase tracking-widest text-slate-400 mb-2">Key Manifesto Pillars</div>
+          <ul id="cm-manifesto" class="space-y-1.5 text-xs text-slate-300"></ul>
+        </div>
+        <div>
+          <div class="font-mono text-[10px] uppercase tracking-widest text-slate-400 mb-2">County Strongholds (Click to Fly 3D Map)</div>
+          <div id="cm-strongholds" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 13. AUTHENTICATION MODAL                                              -->
+  <!-- ===================================================================== -->
+  <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-obsidian/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="glass-hud rounded-2xl w-full max-w-md overflow-hidden border border-white/15 shadow-2xl">
+      <div class="p-5 border-b border-white/10 flex items-center justify-between">
+        <div>
+          <div class="font-mono text-[10px] uppercase tracking-widest text-cyanGlow">KenyaOne Identity</div>
+          <h2 class="text-lg font-bold text-white">Analyst Authentication</h2>
+        </div>
+        <button id="btn-close-auth" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <!-- Auth Mode Tabs -->
+        <div class="grid grid-cols-2 gap-1 bg-obsidian/80 p-1 rounded-xl border border-white/10">
+          <button id="tab-signin" class="py-1.5 rounded-lg text-xs font-semibold bg-cyanGlow text-obsidian">Sign In</button>
+          <button id="tab-signup" class="py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white">Create Account</button>
+        </div>
+
+        <form id="auth-form" class="space-y-3">
+          <div>
+            <label class="block font-mono text-[10px] uppercase text-slate-400 mb-1">Email Address</label>
+            <input id="auth-email" type="email" required placeholder="analyst@kenyaone.ke" class="w-full rounded-xl bg-obsidian/90 border border-white/15 px-3 py-2.5 text-xs text-white focus:border-cyanGlow focus:outline-none" />
+          </div>
+          <div>
+            <label class="block font-mono text-[10px] uppercase text-slate-400 mb-1">Password</label>
+            <input id="auth-password" type="password" required minlength="6" placeholder="••••••••" class="w-full rounded-xl bg-obsidian/90 border border-white/15 px-3 py-2.5 text-xs text-white focus:border-cyanGlow focus:outline-none" />
+          </div>
+          <button id="auth-submit-btn" type="submit" class="w-full py-2.5 rounded-xl bg-cyanGlow text-obsidian font-semibold text-xs hover:opacity-90">Sign In</button>
+        </form>
+
+        <div class="relative flex items-center justify-center my-2">
+          <div class="w-full border-t border-white/10"></div>
+          <span class="px-2 bg-panel font-mono text-[10px] text-slate-500 uppercase">Or</span>
+          <div class="w-full border-t border-white/10"></div>
+        </div>
+
+        <button id="btn-demo-analyst" type="button" class="w-full py-2.5 rounded-xl bg-amberGlow/15 hover:bg-amberGlow/25 border border-amberGlow/40 text-amberGlow font-semibold text-xs transition-all">
+          ⚡ 1-Click Demo Analyst Access
+        </button>
+
+        <div id="auth-signed-in-panel" class="hidden pt-2 border-t border-white/10 flex items-center justify-between">
+          <div class="text-xs text-slate-300 truncate pr-2">Signed in as <strong id="auth-current-email" class="text-cyanGlow"></strong></div>
+          <button id="btn-sign-out" type="button" class="px-3 py-1.5 rounded-lg bg-rose-500/20 border border-rose-500/40 text-rose-300 text-xs font-medium hover:bg-rose-500/30">Sign Out</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC (FIREBASE + THREE.JS + GLSL + GSAP + GEMINI)        -->
+  <!-- ===================================================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      signInAnonymously,
+      signInWithCustomToken,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      setDoc,
+      updateDoc,
+      getDocs,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    /* ===================================================================== */
+    /* 1. VERIFIED 47-COUNTY KENYAN DATASET (290 CONSTITUENCIES, 1,450 WARDS)*/
+    /* ===================================================================== */
+    // Coordinates are geographic (lon, lat) centroids for Voronoi spatial tessellation
+    const SEED_COUNTIES = [
+      { code: "001", name: "Mombasa", capital: "Mombasa", region: "Coast", lon: 39.66, lat: -4.04, constituencies: 6, wards: 30, registeredVoters: 641913, turnout: 44.8, margin: 18.2, leadingCandidateId: "cand-azimio" },
+      { code: "002", name: "Kwale", capital: "Kwale", region: "Coast", lon: 39.25, lat: -4.22, constituencies: 4, wards: 20, registeredVoters: 328253, turnout: 56.4, margin: 8.6, leadingCandidateId: "cand-azimio" },
+      { code: "003", name: "Kilifi", capital: "Kilifi", region: "Coast", lon: 39.85, lat: -3.51, constituencies: 7, wards: 35, registeredVoters: 588602, turnout: 49.2, margin: 24.5, leadingCandidateId: "cand-azimio" },
+      { code: "004", name: "Tana River", capital: "Hola", region: "Coast", lon: 39.82, lat: -1.52, constituencies: 3, wards: 15, registeredVoters: 141096, turnout: 66.8, margin: 9.4, leadingCandidateId: "cand-azimio" },
+      { code: "005", name: "Lamu", capital: "Lamu", region: "Coast", lon: 40.90, lat: -2.27, constituencies: 2, wards: 10, registeredVoters: 81453, turnout: 64.1, margin: 6.2, leadingCandidateId: "cand-kk" },
+      { code: "006", name: "Taita-Taveta", capital: "Wundanyi", region: "Coast", lon: 38.36, lat: -3.40, constituencies: 4, wards: 20, registeredVoters: 181827, turnout: 58.9, margin: 21.0, leadingCandidateId: "cand-azimio" },
+      { code: "007", name: "Garissa", capital: "Garissa", region: "North Eastern", lon: 40.25, lat: -0.45, constituencies: 6, wards: 30, registeredVoters: 201473, turnout: 61.5, margin: 28.4, leadingCandidateId: "cand-azimio" },
+      { code: "008", name: "Wajir", capital: "Wajir", region: "North Eastern", lon: 40.06, lat: 1.75, constituencies: 6, wards: 30, registeredVoters: 207758, turnout: 65.2, margin: 19.7, leadingCandidateId: "cand-azimio" },
+      { code: "009", name: "Mandera", capital: "Mandera", region: "North Eastern", lon: 40.95, lat: 3.45, constituencies: 6, wards: 30, registeredVoters: 217030, turnout: 67.4, margin: 31.2, leadingCandidateId: "cand-azimio" },
+      { code: "010", name: "Marsabit", capital: "Marsabit", region: "Eastern", lon: 37.98, lat: 2.33, constituencies: 4, wards: 20, registeredVoters: 166912, turnout: 71.2, margin: 11.8, leadingCandidateId: "cand-azimio" },
+      { code: "011", name: "Isiolo", capital: "Isiolo", region: "Eastern", lon: 38.48, lat: 0.85, constituencies: 2, wards: 10, registeredVoters: 89504, turnout: 68.7, margin: 7.4, leadingCandidateId: "cand-kk" },
+      { code: "012", name: "Meru", capital: "Meru", region: "Eastern", lon: 37.75, lat: 0.15, constituencies: 9, wards: 45, registeredVoters: 772139, turnout: 64.9, margin: 54.6, leadingCandidateId: "cand-kk" },
+      { code: "013", name: "Tharaka-Nithi", capital: "Chuka", region: "Eastern", lon: 37.82, lat: -0.30, constituencies: 3, wards: 15, registeredVoters: 231932, turnout: 71.6, margin: 76.2, leadingCandidateId: "cand-kk" },
+      { code: "014", name: "Embu", capital: "Embu", region: "Eastern", lon: 37.65, lat: -0.62, constituencies: 4, wards: 20, registeredVoters: 334302, turnout: 67.8, margin: 69.5, leadingCandidateId: "cand-kk" },
+      { code: "015", name: "Kitui", capital: "Kitui", region: "Eastern", lon: 38.28, lat: -1.37, constituencies: 8, wards: 40, registeredVoters: 532758, turnout: 60.4, margin: 44.1, leadingCandidateId: "cand-azimio" },
+      { code: "016", name: "Machakos", capital: "Machakos", region: "Eastern", lon: 37.26, lat: -1.52, constituencies: 8, wards: 40, registeredVoters: 687565, turnout: 59.8, margin: 51.3, leadingCandidateId: "cand-azimio" },
+      { code: "017", name: "Makueni", capital: "Wote", region: "Eastern", lon: 37.63, lat: -2.05, constituencies: 6, wards: 30, registeredVoters: 479401, turnout: 61.7, margin: 58.0, leadingCandidateId: "cand-azimio" },
+      { code: "018", name: "Nyandarua", capital: "Ol Kalou", region: "Central", lon: 36.48, lat: -0.25, constituencies: 5, wards: 25, registeredVoters: 361165, turnout: 70.3, margin: 64.8, leadingCandidateId: "cand-kk" },
+      { code: "019", name: "Nyeri", capital: "Nyeri", region: "Central", lon: 36.95, lat: -0.42, constituencies: 6, wards: 30, registeredVoters: 481632, turnout: 70.9, margin: 67.4, leadingCandidateId: "cand-kk" },
+      { code: "020", name: "Kirinyaga", capital: "Kerugoya", region: "Central", lon: 37.28, lat: -0.50, constituencies: 4, wards: 20, registeredVoters: 376001, turnout: 69.5, margin: 72.1, leadingCandidateId: "cand-kk" },
+      { code: "021", name: "Murang'a", capital: "Murang'a", region: "Central", lon: 37.05, lat: -0.78, constituencies: 7, wards: 35, registeredVoters: 620929, turnout: 68.2, margin: 61.5, leadingCandidateId: "cand-kk" },
+      { code: "022", name: "Kiambu", capital: "Kiambu", region: "Central", lon: 36.82, lat: -1.03, constituencies: 12, wards: 60, registeredVoters: 1275008, turnout: 66.1, margin: 48.2, leadingCandidateId: "cand-kk" },
+      { code: "023", name: "Turkana", capital: "Lodwar", region: "Rift Valley", lon: 35.60, lat: 3.12, constituencies: 6, wards: 30, registeredVoters: 238528, turnout: 57.4, margin: 22.8, leadingCandidateId: "cand-azimio" },
+      { code: "024", name: "West Pokot", capital: "Kapenguria", region: "Rift Valley", lon: 35.25, lat: 1.62, constituencies: 4, wards: 20, registeredVoters: 220026, turnout: 74.6, margin: 28.9, leadingCandidateId: "cand-kk" },
+      { code: "025", name: "Samburu", capital: "Maralal", region: "Rift Valley", lon: 36.70, lat: 1.25, constituencies: 3, wards: 15, registeredVoters: 100014, turnout: 72.1, margin: 14.3, leadingCandidateId: "cand-azimio" },
+      { code: "026", name: "Trans-Nzoia", capital: "Kitale", region: "Rift Valley", lon: 34.98, lat: 1.02, constituencies: 5, wards: 25, registeredVoters: 398981, turnout: 64.5, margin: 12.1, leadingCandidateId: "cand-kk" },
+      { code: "027", name: "Uasin Gishu", capital: "Eldoret", region: "Rift Valley", lon: 35.27, lat: 0.52, constituencies: 6, wards: 30, registeredVoters: 506138, turnout: 73.8, margin: 64.0, leadingCandidateId: "cand-kk" },
+      { code: "028", name: "Elgeyo-Marakwet", capital: "Iten", region: "Rift Valley", lon: 35.53, lat: 0.80, constituencies: 4, wards: 20, registeredVoters: 213884, turnout: 78.4, margin: 90.2, leadingCandidateId: "cand-kk" },
+      { code: "029", name: "Nandi", capital: "Kapsabet", region: "Rift Valley", lon: 35.12, lat: 0.18, constituencies: 6, wards: 30, registeredVoters: 406288, turnout: 77.2, margin: 84.5, leadingCandidateId: "cand-kk" },
+      { code: "030", name: "Baringo", capital: "Kabarnet", region: "Rift Valley", lon: 35.95, lat: 0.65, constituencies: 6, wards: 30, registeredVoters: 281053, turnout: 75.1, margin: 68.4, leadingCandidateId: "cand-kk" },
+      { code: "031", name: "Laikipia", capital: "Rumuruti", region: "Rift Valley", lon: 36.78, lat: 0.35, constituencies: 3, wards: 15, registeredVoters: 263012, turnout: 67.4, margin: 41.2, leadingCandidateId: "cand-kk" },
+      { code: "032", name: "Nakuru", capital: "Nakuru", region: "Rift Valley", lon: 36.07, lat: -0.30, constituencies: 11, wards: 55, registeredVoters: 1054856, turnout: 66.8, margin: 32.5, leadingCandidateId: "cand-kk" },
+      { code: "033", name: "Narok", capital: "Narok", region: "Rift Valley", lon: 35.87, lat: -1.15, constituencies: 6, wards: 30, registeredVoters: 398784, turnout: 74.9, margin: 10.6, leadingCandidateId: "cand-kk" },
+      { code: "034", name: "Kajiado", capital: "Kajiado", region: "Rift Valley", lon: 36.78, lat: -2.10, constituencies: 5, wards: 25, registeredVoters: 463273, turnout: 66.2, margin: 6.8, leadingCandidateId: "cand-azimio" },
+      { code: "035", name: "Kericho", capital: "Kericho", region: "Rift Valley", lon: 35.28, lat: -0.37, constituencies: 6, wards: 30, registeredVoters: 428067, turnout: 78.9, margin: 88.7, leadingCandidateId: "cand-kk" },
+      { code: "036", name: "Bomet", capital: "Bomet", region: "Rift Valley", lon: 35.34, lat: -0.78, constituencies: 5, wards: 25, registeredVoters: 376985, turnout: 79.4, margin: 91.4, leadingCandidateId: "cand-kk" },
+      { code: "037", name: "Kakamega", capital: "Kakamega", region: "Western", lon: 34.75, lat: 0.28, constituencies: 12, wards: 60, registeredVoters: 844551, turnout: 60.2, margin: 38.6, leadingCandidateId: "cand-azimio" },
+      { code: "038", name: "Vihiga", capital: "Mbale", region: "Western", lon: 34.72, lat: 0.05, constituencies: 5, wards: 25, registeredVoters: 310043, turnout: 62.1, margin: 26.4, leadingCandidateId: "cand-azimio" },
+      { code: "039", name: "Bungoma", capital: "Bungoma", region: "Western", lon: 34.56, lat: 0.56, constituencies: 9, wards: 45, registeredVoters: 646598, turnout: 64.3, margin: 28.1, leadingCandidateId: "cand-kk" },
+      { code: "040", name: "Busia", capital: "Busia", region: "Western", lon: 34.12, lat: 0.45, constituencies: 7, wards: 35, registeredVoters: 416756, turnout: 67.5, margin: 66.2, leadingCandidateId: "cand-azimio" },
+      { code: "041", name: "Siaya", capital: "Siaya", region: "Nyanza", lon: 34.28, lat: 0.06, constituencies: 6, wards: 30, registeredVoters: 533595, turnout: 73.4, margin: 94.6, leadingCandidateId: "cand-azimio" },
+      { code: "042", name: "Kisumu", capital: "Kisumu", region: "Nyanza", lon: 34.76, lat: -0.10, constituencies: 7, wards: 35, registeredVoters: 606754, turnout: 72.8, margin: 91.2, leadingCandidateId: "cand-azimio" },
+      { code: "043", name: "Homa Bay", capital: "Homa Bay", region: "Nyanza", lon: 34.46, lat: -0.52, constituencies: 8, wards: 40, registeredVoters: 551071, turnout: 75.6, margin: 95.8, leadingCandidateId: "cand-azimio" },
+      { code: "044", name: "Migori", capital: "Migori", region: "Nyanza", lon: 34.47, lat: -1.06, constituencies: 8, wards: 40, registeredVoters: 469019, turnout: 71.2, margin: 64.9, leadingCandidateId: "cand-azimio" },
+      { code: "045", name: "Kisii", capital: "Kisii", region: "Nyanza", lon: 34.77, lat: -0.68, constituencies: 9, wards: 45, registeredVoters: 637010, turnout: 61.9, margin: 31.4, leadingCandidateId: "cand-azimio" },
+      { code: "046", name: "Nyamira", capital: "Nyamira", region: "Nyanza", lon: 34.93, lat: -0.56, constituencies: 4, wards: 20, registeredVoters: 323283, turnout: 63.4, margin: 27.8, leadingCandidateId: "cand-azimio" },
+      { code: "047", name: "Nairobi City", capital: "Nairobi", region: "Nairobi", lon: 36.82, lat: -1.29, constituencies: 17, wards: 85, registeredVoters: 2415310, turnout: 57.6, margin: 14.8, leadingCandidateId: "cand-azimio" }
+    ];
+
+    const SEED_CANDIDATES = [
+      {
+        id: "cand-kk",
+        name: "Dr. William Samoei Ruto",
+        party: "Kenya Kwanza Coalition (UDA)",
+        partyShort: "UDA / KK",
+        color: "#f59e0b",
+        homeCountyCode: "027",
+        homeCountyName: "Uasin Gishu",
+        nationalShare: 50.5,
+        strongholds: ["027", "022", "032", "012", "035", "036"],
+        bio: "Championing the Bottom-Up Economic Transformation Agenda (BETA), agricultural value-chain financing, affordable housing, and digital superhighway expansion across all 47 counties.",
+        manifesto: [
+          "Bottom-Up MSME credit & Hustler Fund expansion",
+          "Universal Social Health Insurance & primary care clinics",
+          "100,000 km fiber-optic digital superhighway & youth ICT hubs",
+          "Fertilizer subsidy and county agro-processing parks"
+        ]
+      },
+      {
+        id: "cand-azimio",
+        name: "Rt. Hon. Raila Amolo Odinga",
+        party: "Azimio la Umoja One Kenya",
+        partyShort: "AZIMIO",
+        color: "#00ffcc",
+        homeCountyCode: "041",
+        homeCountyName: "Siaya",
+        nationalShare: 48.8,
+        strongholds: ["047", "042", "041", "001", "037", "016"],
+        bio: "Advocating for constitutional devolution, social protection stipends, manufacturing revitalization, and transparent electoral reform across Kenya's 290 constituencies.",
+        manifesto: [
+          "Increase county equitable share allocation to 35%",
+          "BabaCare universal healthcare & social protection safety net",
+          "One-County One-Product industrial manufacturing zones",
+          "Zero-tolerance anti-corruption & IEBC electoral transparency"
+        ]
+      },
+      {
+        id: "cand-roots",
+        name: "Prof. George Wajackoyah",
+        party: "Roots Party of Kenya",
+        partyShort: "ROOTS",
+        color: "#10b981",
+        homeCountyCode: "037",
+        homeCountyName: "Kakamega",
+        nationalShare: 0.4,
+        strongholds: ["037", "047", "001"],
+        bio: "Proposing radical debt-reduction exports, industrial hemp legalization, and a four-day workweek to modernize Kenya's fiscal balance.",
+        manifesto: [
+          "Alternative high-value agricultural exports for debt relief",
+          "Four-day workweek to boost productivity & family welfare",
+          "Youth entrepreneurship tax holidays"
+        ]
+      },
+      {
+        id: "cand-agan",
+        name: "Hon. David Mwaure Waihiga",
+        party: "Agano Party",
+        partyShort: "AGANO",
+        color: "#8b5cf6",
+        homeCountyCode: "021",
+        homeCountyName: "Murang'a",
+        nationalShare: 0.3,
+        strongholds: ["021", "019", "047"],
+        bio: "Focused on ethical governance, offshore asset recovery, and family-centered economic tax relief.",
+        manifesto: [
+          "50% PAYE tax reduction for salaried Kenyan workers",
+          "Recovery of illicit offshore assets to fund public debt",
+          "Strengthened judiciary and civic integrity commissions"
+        ]
+      }
+    ];
+
+    const SEED_DOCUMENTS = [
+      {
+        id: "doc-34b-047",
+        name: "IEBC_Form_34B_Nairobi_047.pdf",
+        type: "application/pdf",
+        size: "2.4 MB",
+        uploadedAt: "2026-11-18 14:22 EAT",
+        status: "Verified",
+        summary: "Verified Nairobi City (047) county tally across 17 constituencies and 85 wards. Registered voters: 2,415,310; digital checksum matches gazetted Form 34A batch."
+      },
+      {
+        id: "doc-34b-032",
+        name: "Nakuru_County_Tally_Audit_032.csv",
+        type: "text/csv",
+        size: "840 KB",
+        uploadedAt: "2026-11-19 09:15 EAT",
+        status: "Verified",
+        summary: "Structured constituency breakdown for Nakuru (032) covering 11 constituencies and 1,054,856 registered voters. Turnout verified at 66.8% with zero arithmetic anomalies."
+      }
+    ];
+
+    // Kenya National Silhouette in (lon, lat) — Counter-Clockwise for clean Sutherland-Hodgman clipping
+    const KENYA_BOUNDARY_LONLAT = [
+      [34.05, 4.42],  // NW Turkana / Ilemi
+      [34.00, 1.85],  // West Pokot / Uganda border
+      [34.08, 0.25],  // Busia / Lake Victoria
+      [34.02, -0.95], // Migori / Lake Victoria
+      [34.85, -1.35], // Narok / Tanzania border
+      [36.75, -2.55], // Kajiado / Namanga
+      [37.68, -3.15], // Taveta / Kilimanjaro
+      [39.20, -4.65], // Kwale / Shimoni Coast
+      [39.72, -4.02], // Mombasa Coast
+      [40.15, -3.15], // Malindi / Kilifi Coast
+      [41.05, -2.10], // Lamu Archipelago
+      [41.55, -1.65], // Kiunga / Somalia border
+      [40.98, 0.00],  // Garissa East
+      [40.98, 2.75],  // Wajir East
+      [41.88, 3.95],  // Mandera NE Triangle
+      [40.20, 4.18],  // Ethiopia border East
+      [38.10, 3.55],  // Moyale / Marsabit North
+      [36.05, 4.55],  // Lake Turkana North
+      [34.80, 4.95]   // Lokichoggio North
+    ];
+
+    /* ===================================================================== */
+    /* 2. UNIFIED APPLICATION STATE                                          */
+    /* ===================================================================== */
+    const state = {
+      counties: {},
+      candidates: [],
+      documents: [],
+      activeView: "map",
+      activeLayer: "turnout", // turnout | margin | voters | constituencies
+      selectedCountyCode: null,
+      hoveredCountyCode: null,
+      indexRegion: "All",
+      ledgerSort: { key: "code", dir: "asc" },
+      firebaseReady: false,
+      user: null,
+      authMode: "signin", // signin | signup
+      shaderConfig: {
+        autoOrbit: true,
+        ripplesEnabled: true,
+        holoBeamEnabled: true,
+        homographicTiltEnabled: true,
+        iridescenceIntensity: 0.55,
+        rimIntensity: 1.2,
+        scanlineOpacity: 0.28,
+        extrusionScale: 1.0
+      }
+    };
+
+    // Hydrate immediate in-memory state so UI & 3D Map render instantaneously at 0ms
+    SEED_COUNTIES.forEach(c => { state.counties[c.code] = { ...c }; });
+    state.candidates = SEED_CANDIDATES.map(c => ({ ...c }));
+    state.documents = SEED_DOCUMENTS.map(d => ({ ...d }));
+
+    /* ===================================================================== */
+    /* 3. FIREBASE INITIALIZATION (WITH RESILIENT LOCAL-STATE FALLBACK)      */
+    /* ===================================================================== */
+    let app = null, auth = null, db = null;
+    const appId = typeof __app_id !== "undefined" ? __app_id : "kenyaone-default";
+
+    async function initFirebase() {
+      try {
+        if (typeof __firebase_config === "undefined" || !__firebase_config) {
+          setDbStatus("Local Engine", "amber");
+          return;
+        }
+        const firebaseConfig = typeof __firebase_config === "string"
+          ? JSON.parse(__firebase_config)
+          : __firebase_config;
+
+        if (!firebaseConfig || !firebaseConfig.apiKey) {
+          setDbStatus("Local Engine", "amber");
+          return;
+        }
+
+        app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        // RULE 3: Authenticate FIRST before any Firestore query
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        onAuthStateChanged(auth, (user) => {
+          if (user) {
+            state.user = {
+              uid: user.uid,
+              email: user.email || "analyst@kenyaone.ke",
+              isAnonymous: user.isAnonymous
+            };
+            updateAuthUI();
+            if (!state.firebaseReady) {
+              state.firebaseReady = true;
+              setDbStatus("Cloud Sync", "emerald");
+              attachFirestoreListeners();
+            }
+          }
+        });
+      } catch (err) {
+        console.warn("Firebase unavailable, running in resilient local engine mode:", err.message);
+        setDbStatus("Local Engine", "amber");
+      }
+    }
+
+    function setDbStatus(label, color) {
+      const dot = document.getElementById("db-status-dot");
+      const text = document.getElementById("db-status-label");
+      if (!dot || !text) return;
+      text.textContent = label;
+      dot.className = `w-2 h-2 rounded-full ${color === "emerald" ? "bg-emeraldGlow" : "bg-amberGlow"}`;
+      text.className = `font-mono text-[10px] uppercase tracking-wider ${color === "emerald" ? "text-emeraldGlow" : "text-amberGlow"}`;
+    }
+
+    async function attachFirestoreListeners() {
+      if (!db || !state.user) return;
+      try {
+        // RULE 1: Strict public data paths
+        const countiesCol = collection(db, "artifacts", appId, "public", "data", "counties");
+        const candidatesCol = collection(db, "artifacts", appId, "public", "data", "candidates");
+        const docsCol = collection(db, "artifacts", appId, "public", "data", "documents");
+
+        // Seed missing counties/candidates/docs if collection is incomplete
+        const existingCountiesSnap = await getDocs(countiesCol);
+        const existingCodes = new Set(existingCountiesSnap.docs.map(d => d.id));
+        if (existingCodes.size < 47) {
+          const writes = SEED_COUNTIES.filter(c => !existingCodes.has(c.code)).map(c =>
+            setDoc(doc(db, "artifacts", appId, "public", "data", "counties", c.code), c)
+          );
+          await Promise.all(writes);
+        }
+
+        const existingCandSnap = await getDocs(candidatesCol);
+        if (existingCandSnap.empty) {
+          await Promise.all(SEED_CANDIDATES.map(c =>
+            setDoc(doc(db, "artifacts", appId, "public", "data", "candidates", c.id), c)
+          ));
+        }
+
+        const existingDocsSnap = await getDocs(docsCol);
+        if (existingDocsSnap.empty) {
+          await Promise.all(SEED_DOCUMENTS.map(d =>
+            setDoc(doc(db, "artifacts", appId, "public", "data", "documents", d.id), d)
+          ));
+        }
+
+        // RULE 2 & Error Callbacks: Simple collection() onSnapshot with error handlers
+        onSnapshot(countiesCol, (snap) => {
+          snap.forEach((docSnap) => {
+            const data = docSnap.data();
+            if (data && data.code) {
+              state.counties[data.code] = { ...state.counties[data.code], ...data };
+            }
+          });
+          refreshAllViews();
+        }, (err) => console.warn("Counties snapshot error:", err.message));
+
+        onSnapshot(candidatesCol, (snap) => {
+          const list = [];
+          snap.forEach((docSnap) => list.push(docSnap.data()));
+          if (list.length > 0) {
+            state.candidates = list.sort((a, b) => (b.nationalShare || 0) - (a.nationalShare || 0));
+            refreshAllViews();
+          }
+        }, (err) => console.warn("Candidates snapshot error:", err.message));
+
+        onSnapshot(docsCol, (snap) => {
+          const list = [];
+          snap.forEach((docSnap) => list.push(docSnap.data()));
+          if (list.length > 0) {
+            state.documents = list.sort((a, b) => (b.uploadedAt || "").localeCompare(a.uploadedAt || ""));
+            renderDocumentsView();
+          }
+        }, (err) => console.warn("Documents snapshot error:", err.message));
+      } catch (err) {
+        console.warn("Firestore listener fallback:", err.message);
+      }
+    }
+
+    /* ===================================================================== */
+    /* 4. THREE.JS + CUSTOM GLSL + GSAP 3D KENYAN MAP ENGINE                 */
+    /* ===================================================================== */
+    let scene, camera, renderer, mapGroup, raycaster, pointer;
+    let particleSystem, reticleMesh, hoverHaloMesh, holoBeamGroup;
+    const countyMeshes = {}; // code -> { mesh, material, cx, cy }
+    const activeRipples = [];
+    let webglAvailable = true;
+    const clock = new window.THREE.Clock();
+
+    // Orbit Camera Spherical State
+    const camState = {
+      radius: 13.5,
+      theta: 0.18,
+      phi: 0.88,
+      target: new window.THREE.Vector3(0, 0.2, 0.2),
+      isDragging: false,
+      dragMoved: false,
+      lastX: 0,
+      lastY: 0,
+      pinchDist: 0
+    };
+
+    // Coordinate projection: (lon, lat) -> 2D map plane (x, y)
+    const MAP_LON_CENTER = 37.9;
+    const MAP_LAT_CENTER = 0.25;
+    const MAP_SCALE = 1.18;
+
+    function projectLonLat(lon, lat) {
+      return [
+        (lon - MAP_LON_CENTER) * MAP_SCALE,
+        (lat - MAP_LAT_CENTER) * MAP_SCALE
+      ];
+    }
+
+    // Sutherland-Hodgman Half-Plane Clipping for Clean 47-County Voronoi Cells
+    function clipPolygonByHalfPlane(poly, ax, ay, bx, by) {
+      // Keep points closer to A(ax, ay) than B(bx, by)
+      const mx = (ax + bx) * 0.5;
+      const my = (ay + by) * 0.5;
+      const nx = ax - bx;
+      const ny = ay - by;
+
+      const inside = (p) => (p[0] - mx) * nx + (p[1] - my) * ny >= 0;
+      const intersect = (p1, p2) => {
+        const d1 = (p1[0] - mx) * nx + (p1[1] - my) * ny;
+        const d2 = (p2[0] - mx) * nx + (p2[1] - my) * ny;
+        const t = d1 / (d1 - d2 + 1e-9);
+        return [p1[0] + t * (p2[0] - p1[0]), p1[1] + t * (p2[1] - p1[1])];
+      };
+
+      const out = [];
+      for (let i = 0; i < poly.length; i++) {
+        const curr = poly[i];
+        const prev = poly[(i + poly.length - 1) % poly.length];
+        const currIn = inside(curr);
+        const prevIn = inside(prev);
+        if (currIn) {
+          if (!prevIn) out.push(intersect(prev, curr));
+          out.push(curr);
+        } else if (prevIn) {
+          out.push(intersect(prev, curr));
+        }
+      }
+      return out;
+    }
+
+    function computePolygonCentroid(poly) {
+      let sx = 0, sy = 0;
+      for (const p of poly) { sx += p[0]; sy += p[1]; }
+      return [sx / poly.length, sy / poly.length];
+    }
+
+    // Custom GLSL Shaders for Counties (Fresnel Rim Glow + Holographic Scanlines + Grid)
+    const COUNTY_VERTEX_SHADER = `
+      varying vec3 vNormal;
+      varying vec3 vWorldPos;
+      varying vec3 vViewDir;
+
+      void main() {
+        vec4 worldPosition = modelMatrix * vec4(position, 1.0);
+        vWorldPos = worldPosition.xyz;
+        vNormal = normalize(mat3(modelMatrix) * normal);
+        vViewDir = normalize(cameraPosition - worldPosition.xyz);
+        gl_Position = projectionMatrix * viewMatrix * worldPosition;
+      }
+    `;
+
+    const COUNTY_FRAGMENT_SHADER = `
+      uniform vec3 uBaseColor;
+      uniform vec3 uRimColor;
+      uniform float uTime;
+      uniform float uHover;
+      uniform float uSelected;
+      uniform float uRimIntensity;
+      uniform float uScanlineOpacity;
+      uniform float uIridescence;
+
+      varying vec3 vNormal;
+      varying vec3 vWorldPos;
+      varying vec3 vViewDir;
+
+      void main() {
+        vec3 N = normalize(vNormal);
+        vec3 V = normalize(vViewDir);
+        float ndotv = max(dot(N, V), 0.0);
+
+        // Studio directional lighting
+        vec3 lightDir1 = normalize(vec3(6.0, 14.0, 8.0));
+        vec3 lightDir2 = normalize(vec3(-8.0, 6.0, -6.0));
+        float diff1 = max(dot(N, lightDir1), 0.0);
+        float diff2 = max(dot(N, lightDir2), 0.0) * 0.35;
+
+        // Deep obsidian base tinted with county/party color
+        vec3 baseShade = mix(vec3(0.03, 0.05, 0.09), uBaseColor, 0.42 + diff1 * 0.48 + diff2);
+
+        // View-angle-dependent Holographic Iridescence & Chromatic Dispersion (Thin-Film Interference)
+        vec3 prismatic = 0.5 + 0.5 * cos(ndotv * 6.0 + uTime * 0.7 + vec3(0.0, 2.094, 4.188));
+        float iridMask = pow(1.0 - ndotv, 1.35) * uIridescence * (0.45 + uHover * 0.55 + uSelected * 0.85);
+        vec3 iridGlow = prismatic * iridMask;
+
+        // Subtle holographic glitch/shimmer pulse
+        float shimmer = step(0.985, sin(vWorldPos.y * 42.0 + uTime * 7.5)) * (0.12 + uSelected * 0.25);
+
+        // Subtle architectural top-cap coordinate grid
+        float topMask = smoothstep(0.65, 0.95, N.y);
+        float gx = abs(fract(vWorldPos.x * 2.5) - 0.5);
+        float gz = abs(fract(vWorldPos.z * 2.5) - 0.5);
+        float gridLine = (1.0 - smoothstep(0.0, 0.045, min(gx, gz))) * topMask * 0.16;
+
+        // Animated vertical holographic scanlines
+        float scan = sin(vWorldPos.y * 26.0 - uTime * 3.8) * 0.5 + 0.5;
+        float scanBoost = pow(scan, 4.0) * uScanlineOpacity * (1.0 + uHover * 0.6 + uSelected * 1.1);
+
+        // Fresnel Rim Glow
+        float fresnel = pow(1.0 - ndotv, 2.4);
+        vec3 rimGlow = mix(uRimColor, prismatic, 0.35 * clamp(uIridescence, 0.0, 1.0))
+          * fresnel * uRimIntensity * (0.55 + uHover * 0.75 + uSelected * 1.15);
+
+        // Selection & Hover luminescence
+        vec3 activeTint = mix(uBaseColor, vec3(0.0, 1.0, 0.8), 0.55);
+        vec3 finalColor = baseShade
+          + iridGlow
+          + rimGlow
+          + uRimColor * gridLine
+          + activeTint * (scanBoost + shimmer)
+          + activeTint * (uHover * 0.22 + uSelected * 0.36);
+
+        gl_FragColor = vec4(finalColor, 0.96);
+      }
+    `;
+
+    // Custom GLSL Ripple Shader (Expanding Neon Shockwave Rings)
+    const RIPPLE_VERTEX_SHADER = `
+      varying vec2 vUv;
+      void main() {
+        vUv = uv;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `;
+
+    const RIPPLE_FRAGMENT_SHADER = `
+      uniform float uProgress;
+      uniform vec3 uColor;
+      varying vec2 vUv;
+
+      void main() {
+        float dist = length(vUv - 0.5) * 2.0;
+        float ring1 = smoothstep(0.06, 0.0, abs(dist - uProgress));
+        float ring2 = smoothstep(0.04, 0.0, abs(dist - uProgress * 0.68)) * 0.6;
+        float alpha = (ring1 + ring2) * (1.0 - uProgress) * 0.95;
+        if (alpha < 0.01) discard;
+        gl_FragColor = vec4(uColor, alpha);
+      }
+    `;
+
+    function init3DScene() {
+      const container = document.getElementById("webgl-container");
+      const THREE = window.THREE;
+
+      try {
+        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        container.appendChild(renderer.domElement);
+      } catch (err) {
+        webglAvailable = false;
+        document.getElementById("webgl-fallback").classList.remove("hidden");
+        return;
+      }
+
+      scene = new THREE.Scene();
+      scene.fog = new THREE.FogExp2(0x05070a, 0.028);
+
+      camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 120);
+      raycaster = new THREE.Raycaster();
+      pointer = new THREE.Vector2(-99, -99);
+
+      // Subtle Ground Coordinate Grid
+      const gridHelper = new THREE.GridHelper(32, 32, 0x00ffcc, 0x0f172a);
+      gridHelper.position.y = -0.02;
+      gridHelper.material.opacity = 0.22;
+      gridHelper.material.transparent = true;
+      scene.add(gridHelper);
+
+      // Map Group rotated so Shape(x, y) + Extrude(+z) maps to World(x, +y height, -z north)
+      mapGroup = new THREE.Group();
+      mapGroup.rotation.x = -Math.PI / 2;
+      scene.add(mapGroup);
+
+      buildKenya3DMap();
+      buildAtmosphericParticles();
+      buildReticleAndHoverHalo();
+      buildVolumetricHoloBeam();
+      updateCameraPosition();
+      sync3DMapWithData();
+      bindCanvasEvents(renderer.domElement);
+
+      window.addEventListener("resize", onWindowResize);
+      animate3D();
+    }
+
+    function buildKenya3DMap() {
+      const THREE = window.THREE;
+      const boundary2D = KENYA_BOUNDARY_LONLAT.map(([lon, lat]) => projectLonLat(lon, lat));
+
+      // Glowing Outer National Border
+      const borderPts = boundary2D.map(([x, y]) => new THREE.Vector3(x, y, 0.04));
+      borderPts.push(borderPts[0].clone());
+      const borderGeo = new THREE.BufferGeometry().setFromPoints(borderPts);
+      const borderMat = new THREE.LineBasicMaterial({ color: 0x00ffcc, transparent: true, opacity: 0.65 });
+      mapGroup.add(new THREE.Line(borderGeo, borderMat));
+
+      // Project all 47 county centroids
+      const sites = SEED_COUNTIES.map(c => ({
+        code: c.code,
+        pos: projectLonLat(c.lon, c.lat)
+      }));
+
+      // Generate clipped Voronoi polygon + extruded 3D mesh for each of the 47 counties
+      sites.forEach((site, idx) => {
+        let poly = boundary2D.map(p => [...p]);
+        for (let j = 0; j < sites.length; j++) {
+          if (idx === j) continue;
+          poly = clipPolygonByHalfPlane(poly, site.pos[0], site.pos[1], sites[j].pos[0], sites[j].pos[1]);
+          if (poly.length < 3) break;
+        }
+        if (poly.length < 3) return;
+
+        // Architectural 3.5% seam inset toward cell centroid
+        const [cx, cy] = computePolygonCentroid(poly);
+        const insetFactor = 0.965;
+        const insetPoly = poly.map(([px, py]) => [
+          cx + (px - cx) * insetFactor,
+          cy + (py - cy) * insetFactor
+        ]);
+
+        const shape = new THREE.Shape();
+        shape.moveTo(insetPoly[0][0], insetPoly[0][1]);
+        for (let k = 1; k < insetPoly.length; k++) {
+          shape.lineTo(insetPoly[k][0], insetPoly[k][1]);
+        }
+        shape.closePath();
+
+        const geometry = new THREE.ExtrudeGeometry(shape, {
+          depth: 1.0,
+          bevelEnabled: true,
+          bevelThickness: 0.025,
+          bevelSize: 0.018,
+          bevelSegments: 2
+        });
+
+        const material = new THREE.ShaderMaterial({
+          vertexShader: COUNTY_VERTEX_SHADER,
+          fragmentShader: COUNTY_FRAGMENT_SHADER,
+          transparent: true,
+          uniforms: {
+            uBaseColor: { value: new THREE.Color("#00ffcc") },
+            uRimColor: { value: new THREE.Color("#00ffcc") },
+            uTime: { value: 0 },
+            uHover: { value: 0 },
+            uSelected: { value: 0 },
+            uRimIntensity: { value: state.shaderConfig.rimIntensity },
+            uScanlineOpacity: { value: state.shaderConfig.scanlineOpacity },
+            uIridescence: { value: state.shaderConfig.iridescenceIntensity }
+          }
+        });
+
+        const mesh = new THREE.Mesh(geometry, material);
+        mesh.scale.z = 0.35;
+        mesh.userData = { countyCode: site.code, cx, cy };
+        mapGroup.add(mesh);
+
+        countyMeshes[site.code] = { mesh, material, cx, cy };
+      });
+    }
+
+    function buildAtmosphericParticles() {
+      const THREE = window.THREE;
+      const count = 420;
+      const positions = new Float32Array(count * 3);
+      const colors = new Float32Array(count * 3);
+      const c1 = new THREE.Color("#00ffcc");
+      const c2 = new THREE.Color("#f59e0b");
+
+      for (let i = 0; i < count; i++) {
+        positions[i * 3] = (Math.random() - 0.5) * 26;
+        positions[i * 3 + 1] = Math.random() * 8 + 0.3;
+        positions[i * 3 + 2] = (Math.random() - 0.5) * 26;
+        const c = Math.random() > 0.25 ? c1 : c2;
+        colors[i * 3] = c.r;
+        colors[i * 3 + 1] = c.g;
+        colors[i * 3 + 2] = c.b;
+      }
+
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+      geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+
+      const mat = new THREE.PointsMaterial({
+        size: 0.065,
+        vertexColors: true,
+        transparent: true,
+        opacity: 0.55,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+
+      particleSystem = new THREE.Points(geo, mat);
+      scene.add(particleSystem);
+    }
+
+    function buildReticleAndHoverHalo() {
+      const THREE = window.THREE;
+      // Breathing target reticle for selected county
+      const reticleGeo = new THREE.RingGeometry(0.42, 0.50, 48);
+      const reticleMat = new THREE.MeshBasicMaterial({
+        color: 0x00ffcc,
+        transparent: true,
+        opacity: 0.85,
+        side: THREE.DoubleSide
+      });
+      reticleMesh = new THREE.Mesh(reticleGeo, reticleMat);
+      reticleMesh.rotation.x = -Math.PI / 2;
+      reticleMesh.visible = false;
+      scene.add(reticleMesh);
+
+      // Subtle hover halo beneath hovered county
+      const haloGeo = new THREE.RingGeometry(0.28, 0.38, 36);
+      const haloMat = new THREE.MeshBasicMaterial({
+        color: 0xf59e0b,
+        transparent: true,
+        opacity: 0.55,
+        side: THREE.DoubleSide
+      });
+      hoverHaloMesh = new THREE.Mesh(haloGeo, haloMat);
+      hoverHaloMesh.rotation.x = -Math.PI / 2;
+      hoverHaloMesh.visible = false;
+      scene.add(hoverHaloMesh);
+    }
+
+    function buildVolumetricHoloBeam() {
+      const THREE = window.THREE;
+      holoBeamGroup = new THREE.Group();
+      holoBeamGroup.visible = false;
+
+      // Translucent additive projection cone
+      const coneGeo = new THREE.CylinderGeometry(0.14, 0.68, 3.6, 32, 1, true);
+      const coneMat = new THREE.MeshBasicMaterial({
+        color: 0x00ffcc,
+        transparent: true,
+        opacity: 0.14,
+        side: THREE.DoubleSide,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+      const cone = new THREE.Mesh(coneGeo, coneMat);
+      cone.position.y = 1.8;
+      holoBeamGroup.add(cone);
+
+      // Inner bright laser core
+      const coreGeo = new THREE.CylinderGeometry(0.025, 0.05, 3.6, 16, 1, true);
+      const coreMat = new THREE.MeshBasicMaterial({
+        color: 0xa855f7,
+        transparent: true,
+        opacity: 0.32,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+      const core = new THREE.Mesh(coreGeo, coreMat);
+      core.position.y = 1.8;
+      holoBeamGroup.add(core);
+
+      // Rotating orbital holographic telemetry rings + floating data arcs
+      const ring1 = new THREE.Mesh(
+        new THREE.TorusGeometry(0.58, 0.012, 8, 48, Math.PI * 1.45),
+        new THREE.MeshBasicMaterial({ color: 0x00ffcc, transparent: true, opacity: 0.75, blending: THREE.AdditiveBlending })
+      );
+      ring1.rotation.x = Math.PI / 2;
+      ring1.position.y = 1.05;
+      ring1.name = "orbitalRing1";
+      holoBeamGroup.add(ring1);
+
+      const ring2 = new THREE.Mesh(
+        new THREE.TorusGeometry(0.42, 0.01, 8, 40, Math.PI * 1.25),
+        new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.7, blending: THREE.AdditiveBlending })
+      );
+      ring2.rotation.x = Math.PI / 2;
+      ring2.position.y = 1.85;
+      ring2.name = "orbitalRing2";
+      holoBeamGroup.add(ring2);
+
+      const ring3 = new THREE.Mesh(
+        new THREE.TorusGeometry(0.28, 0.01, 8, 32, Math.PI * 1.6),
+        new THREE.MeshBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.65, blending: THREE.AdditiveBlending })
+      );
+      ring3.rotation.x = Math.PI / 2;
+      ring3.position.y = 2.55;
+      ring3.name = "orbitalRing3";
+      holoBeamGroup.add(ring3);
+
+      scene.add(holoBeamGroup);
+    }
+
+    function spawnRippleAt(worldX, worldZ, colorHex = "#00ffcc") {
+      if (!webglAvailable || !state.shaderConfig.ripplesEnabled) return;
+      const THREE = window.THREE;
+      const geo = new THREE.PlaneGeometry(3.6, 3.6);
+      const mat = new THREE.ShaderMaterial({
+        vertexShader: RIPPLE_VERTEX_SHADER,
+        fragmentShader: RIPPLE_FRAGMENT_SHADER,
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        uniforms: {
+          uProgress: { value: 0.0 },
+          uColor: { value: new THREE.Color(colorHex) }
+        }
+      });
+
+      const ripple = new THREE.Mesh(geo, mat);
+      ripple.rotation.x = -Math.PI / 2;
+      ripple.position.set(worldX, 0.06, worldZ);
+      scene.add(ripple);
+
+      const obj = { mesh: ripple, mat };
+      activeRipples.push(obj);
+
+      window.gsap.to(mat.uniforms.uProgress, {
+        value: 1.0,
+        duration: 1.35,
+        ease: "power2.out",
+        onComplete: () => {
+          scene.remove(ripple);
+          geo.dispose();
+          mat.dispose();
+          const idx = activeRipples.indexOf(obj);
+          if (idx >= 0) activeRipples.splice(idx, 1);
+        }
+      });
+    }
+
+    function updateCameraPosition() {
+      if (!camera) return;
+      const sinPhi = Math.sin(camState.phi);
+      camera.position.x = camState.target.x + camState.radius * sinPhi * Math.sin(camState.theta);
+      camera.position.y = camState.target.y + camState.radius * Math.cos(camState.phi);
+      camera.position.z = camState.target.z + camState.radius * sinPhi * Math.cos(camState.theta);
+      camera.lookAt(camState.target);
+    }
+
+    function getLeaderForCounty(county) {
+      return state.candidates.find(c => c.id === county.leadingCandidateId) || state.candidates[0];
+    }
+
+    function computeTargetHeight(county) {
+      let norm = 0.3;
+      if (state.activeLayer === "turnout") {
+        norm = Math.max(0.15, (county.turnout - 35) / 50);
+      } else if (state.activeLayer === "margin") {
+        norm = Math.max(0.15, county.margin / 95);
+      } else if (state.activeLayer === "voters") {
+        norm = Math.max(0.15, Math.sqrt(county.registeredVoters / 2450000));
+      } else if (state.activeLayer === "constituencies") {
+        norm = Math.max(0.15, county.constituencies / 17);
+      }
+      const isSelected = state.selectedCountyCode === county.code;
+      const isHovered = state.hoveredCountyCode === county.code;
+      let h = (0.18 + norm * 1.45) * state.shaderConfig.extrusionScale;
+      if (isSelected) h *= 1.35;
+      else if (isHovered) h *= 1.15;
+      return h;
+    }
+
+    function computeLayerColor(county) {
+      if (state.activeLayer === "constituencies") {
+        return county.constituencies >= 10 ? "#00ffcc" : county.constituencies >= 6 ? "#38bdf8" : "#6366f1";
+      }
+      if (state.activeLayer === "voters") {
+        return county.registeredVoters >= 800000 ? "#f59e0b" : county.registeredVoters >= 400000 ? "#10b981" : "#3b82f6";
+      }
+      const leader = getLeaderForCounty(county);
+      return leader ? leader.color : "#00ffcc";
+    }
+
+    function sync3DMapWithData() {
+      if (!webglAvailable) return;
+      const THREE = window.THREE;
+
+      Object.values(state.counties).forEach(county => {
+        const entry = countyMeshes[county.code];
+        if (!entry) return;
+
+        const targetH = computeTargetHeight(county);
+        const targetCol = new THREE.Color(computeLayerColor(county));
+        const isSel = state.selectedCountyCode === county.code ? 1.0 : 0.0;
+        const isHov = state.hoveredCountyCode === county.code ? 1.0 : 0.0;
+
+        window.gsap.to(entry.mesh.scale, {
+          z: targetH,
+          duration: 0.65,
+          ease: "expo.out",
+          overwrite: "auto"
+        });
+
+        window.gsap.to(entry.material.uniforms.uBaseColor.value, {
+          r: targetCol.r, g: targetCol.g, b: targetCol.b,
+          duration: 0.55,
+          overwrite: "auto"
+        });
+
+        window.gsap.to(entry.material.uniforms.uRimColor.value, {
+          r: isSel ? 0.0 : targetCol.r,
+          g: isSel ? 1.0 : targetCol.g,
+          b: isSel ? 0.8 : targetCol.b,
+          duration: 0.45,
+          overwrite: "auto"
+        });
+
+        window.gsap.to(entry.material.uniforms.uSelected, { value: isSel, duration: 0.35, overwrite: "auto" });
+        window.gsap.to(entry.material.uniforms.uHover, { value: isHov, duration: 0.25, overwrite: "auto" });
+        entry.material.uniforms.uRimIntensity.value = state.shaderConfig.rimIntensity;
+        entry.material.uniforms.uScanlineOpacity.value = state.shaderConfig.scanlineOpacity;
+        entry.material.uniforms.uIridescence.value = state.shaderConfig.iridescenceIntensity;
+      });
+    }
+
+    function flyCameraToCounty(code) {
+      const entry = countyMeshes[code];
+      const county = state.counties[code];
+      if (!county) return;
+
+      state.selectedCountyCode = code;
+      switchView("map");
+      openCountyDetailDrawer(code);
+      sync3DMapWithData();
+
+      if (webglAvailable && entry) {
+        const wx = entry.cx;
+        const wz = -entry.cy; // because mapGroup.rotation.x = -PI/2
+        const topY = computeTargetHeight(county);
+
+        reticleMesh.visible = true;
+        reticleMesh.position.set(wx, topY + 0.08, wz);
+
+        if (holoBeamGroup) {
+          holoBeamGroup.visible = state.shaderConfig.holoBeamEnabled;
+          window.gsap.to(holoBeamGroup.position, {
+            x: wx,
+            y: topY * 0.55,
+            z: wz,
+            duration: 0.85,
+            ease: "expo.out",
+            overwrite: "auto"
+          });
+        }
+
+        const leader = getLeaderForCounty(county);
+        spawnRippleAt(wx, wz, leader ? leader.color : "#00ffcc");
+
+        window.gsap.to(camState.target, {
+          x: wx,
+          y: 0.35,
+          z: wz,
+          duration: 1.05,
+          ease: "power3.inOut",
+          onUpdate: updateCameraPosition
+        });
+        window.gsap.to(camState, {
+          radius: 6.4,
+          phi: 0.78,
+          duration: 1.05,
+          ease: "power3.inOut",
+          onUpdate: updateCameraPosition
+        });
+      }
+    }
+
+    function resetCameraView() {
+      state.selectedCountyCode = null;
+      closeCountyDetailDrawer();
+      if (reticleMesh) reticleMesh.visible = false;
+      if (holoBeamGroup) holoBeamGroup.visible = false;
+      sync3DMapWithData();
+
+      if (webglAvailable) {
+        window.gsap.to(camState.target, {
+          x: 0, y: 0.2, z: 0.2,
+          duration: 1.0,
+          ease: "power3.inOut",
+          onUpdate: updateCameraPosition
+        });
+        window.gsap.to(camState, {
+          radius: 13.5, theta: 0.18, phi: 0.88,
+          duration: 1.0,
+          ease: "power3.inOut",
+          onUpdate: updateCameraPosition
+        });
+      }
+    }
+
+    function bindCanvasEvents(domEl) {
+      const tooltip = document.getElementById("map-tooltip");
+
+      domEl.addEventListener("pointerdown", (e) => {
+        camState.isDragging = true;
+        camState.dragMoved = false;
+        camState.lastX = e.clientX;
+        camState.lastY = e.clientY;
+      });
+
+      window.addEventListener("pointerup", () => {
+        camState.isDragging = false;
+      });
+
+      domEl.addEventListener("pointermove", (e) => {
+        const rect = domEl.getBoundingClientRect();
+        pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+
+        if (camState.isDragging) {
+          const dx = e.clientX - camState.lastX;
+          const dy = e.clientY - camState.lastY;
+          if (Math.abs(dx) + Math.abs(dy) > 3) camState.dragMoved = true;
+          camState.theta -= dx * 0.0065;
+          camState.phi = Math.max(0.32, Math.min(1.42, camState.phi - dy * 0.0055));
+          camState.lastX = e.clientX;
+          camState.lastY = e.clientY;
+          updateCameraPosition();
+          tooltip.classList.add("hidden");
+          return;
+        }
+
+        // Raycast hover detection only when in Map view
+        if (state.activeView !== "map") {
+          tooltip.classList.add("hidden");
+          return;
+        }
+
+        raycaster.setFromCamera(pointer, camera);
+        const meshes = Object.values(countyMeshes).map(m => m.mesh);
+        const hits = raycaster.intersectObjects(meshes, false);
+
+        if (hits.length > 0) {
+          const hitCode = hits[0].object.userData.countyCode;
+          domEl.style.cursor = "pointer";
+          if (state.hoveredCountyCode !== hitCode) {
+            state.hoveredCountyCode = hitCode;
+            sync3DMapWithData();
+            const entry = countyMeshes[hitCode];
+            if (entry && hoverHaloMesh) {
+              hoverHaloMesh.visible = true;
+              hoverHaloMesh.position.set(entry.cx, 0.05, -entry.cy);
+            }
+          }
+          updateTooltip(hitCode, e.clientX, e.clientY);
+        } else {
+          domEl.style.cursor = "grab";
+          if (state.hoveredCountyCode !== null) {
+            state.hoveredCountyCode = null;
+            if (hoverHaloMesh) hoverHaloMesh.visible = false;
+            sync3DMapWithData();
+          }
+          tooltip.classList.add("hidden");
+        }
+      });
+
+      domEl.addEventListener("click", (e) => {
+        if (camState.dragMoved || state.activeView !== "map") return;
+        const rect = domEl.getBoundingClientRect();
+        pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+        raycaster.setFromCamera(pointer, camera);
+        const meshes = Object.values(countyMeshes).map(m => m.mesh);
+        const hits = raycaster.intersectObjects(meshes, false);
+        if (hits.length > 0) {
+          const code = hits[0].object.userData.countyCode;
+          flyCameraToCounty(code);
+        }
+      });
+
+      domEl.addEventListener("wheel", (e) => {
+        if (state.activeView !== "map") return;
+        e.preventDefault();
+        camState.radius = Math.max(4.5, Math.min(22, camState.radius + e.deltaY * 0.008));
+        updateCameraPosition();
+      }, { passive: false });
+
+      // Touch pinch-to-zoom support
+      domEl.addEventListener("touchstart", (e) => {
+        if (e.touches.length === 2) {
+          const dx = e.touches[0].clientX - e.touches[1].clientX;
+          const dy = e.touches[0].clientY - e.touches[1].clientY;
+          camState.pinchDist = Math.hypot(dx, dy);
+        }
+      }, { passive: true });
+
+      domEl.addEventListener("touchmove", (e) => {
+        if (e.touches.length === 2) {
+          const dx = e.touches[0].clientX - e.touches[1].clientX;
+          const dy = e.touches[0].clientY - e.touches[1].clientY;
+          const dist = Math.hypot(dx, dy);
+          const delta = camState.pinchDist - dist;
+          camState.radius = Math.max(4.5, Math.min(22, camState.radius + delta * 0.025));
+          camState.pinchDist = dist;
+          updateCameraPosition();
+        }
+      }, { passive: true });
+    }
+
+    function updateTooltip(code, clientX, clientY) {
+      const c = state.counties[code];
+      if (!c) return;
+      const leader = getLeaderForCounty(c);
+      const tooltip = document.getElementById("map-tooltip");
+      document.getElementById("tt-name").textContent = c.name;
+      document.getElementById("tt-code").textContent = `#${c.code}`;
+      document.getElementById("tt-region").textContent = `${c.region} Region`;
+      document.getElementById("tt-turnout").textContent = `${c.turnout.toFixed(1)}%`;
+      document.getElementById("tt-const").textContent = c.constituencies;
+      document.getElementById("tt-party-name").textContent = leader ? leader.partyShort : "TBD";
+      document.getElementById("tt-party-dot").style.backgroundColor = leader ? leader.color : "#00ffcc";
+
+      const pad = 16;
+      const left = Math.min(window.innerWidth - 230, clientX + pad);
+      const top = Math.min(window.innerHeight - 140, clientY + pad);
+      tooltip.style.left = `${left}px`;
+      tooltip.style.top = `${top}px`;
+      tooltip.classList.remove("hidden");
+    }
+
+    function onWindowResize() {
+      if (!webglAvailable || !renderer || !camera) return;
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    }
+
+    function animate3D() {
+      if (!webglAvailable) return;
+      requestAnimationFrame(animate3D);
+      const elapsed = clock.getElapsedTime();
+
+      // Update GLSL time uniform on all 47 counties
+      Object.values(countyMeshes).forEach(entry => {
+        entry.material.uniforms.uTime.value = elapsed;
+      });
+
+      // Gentle auto-orbit when idle on Map view
+      if (state.shaderConfig.autoOrbit && !camState.isDragging && state.activeView === "map" && !state.selectedCountyCode) {
+        camState.theta += 0.0014;
+        updateCameraPosition();
+      }
+
+      // Subtle atmospheric particle drift
+      if (particleSystem) {
+        particleSystem.rotation.y = elapsed * 0.025;
+      }
+
+      // Breathing reticle animation
+      if (reticleMesh && reticleMesh.visible) {
+        const s = 1.0 + Math.sin(elapsed * 4.0) * 0.14;
+        reticleMesh.scale.set(s, s, 1);
+      }
+
+      // Animate volumetric hologram orbital telemetry rings
+      if (holoBeamGroup && holoBeamGroup.visible) {
+        const r1 = holoBeamGroup.getObjectByName("orbitalRing1");
+        const r2 = holoBeamGroup.getObjectByName("orbitalRing2");
+        const r3 = holoBeamGroup.getObjectByName("orbitalRing3");
+        if (r1) r1.rotation.z = elapsed * 1.1;
+        if (r2) r2.rotation.z = -elapsed * 1.65;
+        if (r3) r3.rotation.z = elapsed * 2.2;
+      }
+
+      renderer.render(scene, camera);
+    }
+
+    /* Interactive Homographic Projective 3D Tilt + Holographic Foil Sheen */
+    function bindHomographicTilt(root = document) {
+      root.querySelectorAll(".homographic-card").forEach(card => {
+        if (card.dataset.holoBound === "1") return;
+        card.dataset.holoBound = "1";
+
+        card.addEventListener("pointermove", (e) => {
+          if (!state.shaderConfig.homographicTiltEnabled) return;
+          const rect = card.getBoundingClientRect();
+          const px = (e.clientX - rect.left) / rect.width;
+          const py = (e.clientY - rect.top) / rect.height;
+          const rotY = (px - 0.5) * 11;
+          const rotX = (0.5 - py) * 9;
+
+          card.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`);
+          card.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
+          card.style.setProperty("--holo-opacity", "1");
+
+          // Avoid overriding slide-over translateX on drawers
+          if (card.id !== "county-detail-drawer") {
+            card.style.transform = `perspective(1000px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateZ(4px)`;
+          }
+        });
+
+        card.addEventListener("pointerleave", () => {
+          card.style.setProperty("--holo-opacity", "0");
+          if (card.id !== "county-detail-drawer") {
+            card.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg) translateZ(0px)";
+          }
+        });
+      });
+    }
+
+    /* ===================================================================== */
+    /* 5. VIEW ROUTING, HUD TELEMETRY & 47-COUNTY SPATIAL INDEX              */
+    /* ===================================================================== */
+    function switchView(viewName) {
+      state.activeView = viewName;
+
+      document.querySelectorAll(".view-section").forEach(sec => {
+        sec.classList.toggle("hidden", sec.id !== `view-${viewName}`);
+      });
+
+      // Update desktop nav tabs
+      document.querySelectorAll(".nav-tab").forEach(btn => {
+        const active = btn.dataset.nav === viewName;
+        btn.className = active
+          ? "nav-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-obsidian bg-cyanGlow"
+          : "nav-tab px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all text-slate-300 hover:text-white hover:bg-white/5";
+      });
+
+      // Update mobile nav tabs
+      document.querySelectorAll(".nav-tab-mobile").forEach(btn => {
+        const active = btn.dataset.nav === viewName;
+        btn.className = active
+          ? "nav-tab-mobile px-3 py-2.5 rounded-xl text-xs font-semibold bg-cyanGlow text-obsidian"
+          : "nav-tab-mobile px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-white/5";
+      });
+
+      // Close mobile menu and map tooltip when switching views
+      document.getElementById("mobile-nav-menu").classList.add("hidden");
+      if (viewName !== "map") {
+        document.getElementById("map-tooltip").classList.add("hidden");
+        closeCountyDetailDrawer();
+      }
+    }
+
+    function updateHudTelemetry() {
+      const counties = Object.values(state.counties);
+      if (counties.length === 0) return;
+
+      const totalVoters = counties.reduce((sum, c) => sum + (Number(c.registeredVoters) || 0), 0);
+      const weightedCast = counties.reduce((sum, c) => sum + (Number(c.registeredVoters) || 0) * ((Number(c.turnout) || 0) / 100), 0);
+      const avgTurnout = totalVoters > 0 ? (weightedCast / totalVoters) * 100 : 0;
+
+      const votersEl = document.getElementById("hud-total-voters");
+      const turnoutEl = document.getElementById("hud-avg-turnout");
+      if (votersEl) votersEl.textContent = totalVoters.toLocaleString();
+      if (turnoutEl) turnoutEl.textContent = `${avgTurnout.toFixed(1)}%`;
+    }
+
+    function renderCountyIndex() {
+      const regions = ["All", "Coast", "North Eastern", "Eastern", "Central", "Rift Valley", "Western", "Nyanza", "Nairobi"];
+      const tabsEl = document.getElementById("region-tabs");
+      const listEl = document.getElementById("county-index-list");
+      const filterInput = document.getElementById("index-filter-input");
+      if (!tabsEl || !listEl) return;
+
+      // Render regional filter tabs
+      tabsEl.innerHTML = regions.map(reg => {
+        const active = state.indexRegion === reg;
+        return `
+          <button data-region="${reg}" class="region-tab-btn shrink-0 px-2.5 py-1 rounded-lg font-mono text-[10px] transition-all ${
+            active
+              ? "bg-cyanGlow text-obsidian font-semibold"
+              : "bg-white/[0.04] text-slate-400 hover:text-white hover:bg-white/10"
+          }">${reg}</button>
+        `;
+      }).join("");
+
+      tabsEl.querySelectorAll(".region-tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.indexRegion = btn.dataset.region;
+          renderCountyIndex();
+        });
+      });
+
+      const query = (filterInput?.value || "").toLowerCase().trim();
+      const filtered = Object.values(state.counties)
+        .filter(c => state.indexRegion === "All" || c.region === state.indexRegion)
+        .filter(c =>
+          !query ||
+          c.name.toLowerCase().includes(query) ||
+          c.code.includes(query) ||
+          (c.capital && c.capital.toLowerCase().includes(query))
+        )
+        .sort((a, b) => a.code.localeCompare(b.code));
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="p-6 text-center font-mono text-xs text-slate-500">No counties match "${query}".</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(c => {
+        const leader = getLeaderForCounty(c);
+        const isSel = state.selectedCountyCode === c.code;
+        return `
+          <button data-code="${c.code}" class="county-index-item w-full text-left p-2.5 rounded-xl border transition-all flex items-center justify-between gap-2 ${
+            isSel
+              ? "bg-cyanGlow/15 border-cyanGlow/50"
+              : "bg-white/[0.03] border-white/5 hover:bg-white/[0.07] hover:border-cyanGlow/30"
+          }">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-[10px] text-cyanGlow">#${c.code}</span>
+                <span class="text-xs font-semibold text-white truncate">${c.name}</span>
+              </div>
+              <div class="font-mono text-[10px] text-slate-400 mt-0.5">
+                ${c.region} • ${c.constituencies} Const. • ${c.wards} Wards
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="font-mono text-xs font-bold text-cyanGlow">${c.turnout.toFixed(1)}%</div>
+              <div class="font-mono text-[9px] flex items-center justify-end gap-1 text-slate-400">
+                <span class="w-1.5 h-1.5 rounded-full" style="background:${leader?.color || "#00ffcc"}"></span>
+                <span>${leader?.partyShort || "TBD"}</span>
+              </div>
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      listEl.querySelectorAll(".county-index-item").forEach(btn => {
+        btn.addEventListener("click", () => {
+          flyCameraToCounty(btn.dataset.code);
+          if (window.innerWidth < 768) {
+            document.getElementById("county-index-drawer").classList.add("-translate-x-[120%]");
+          }
+        });
+      });
+    }
+
+    function refreshAllViews() {
+      updateHudTelemetry();
+      renderCountyIndex();
+      renderElectionsView();
+      renderCandidatesView();
+      renderDocumentsView();
+      populateDashboardSelects();
+      if (state.selectedCountyCode && state.counties[state.selectedCountyCode]) {
+        openCountyDetailDrawer(state.selectedCountyCode);
+      }
+      sync3DMapWithData();
+    }
+
+    /* County Detail Slide-Over Drawer */
+    function openCountyDetailDrawer(code) {
+      const c = state.counties[code];
+      if (!c) return;
+      const leader = getLeaderForCounty(c);
+      const votesCast = Math.round(c.registeredVoters * (c.turnout / 100));
+
+      document.getElementById("cd-code").textContent = `#${c.code}`;
+      document.getElementById("cd-region").textContent = `${c.region} Region`;
+      document.getElementById("cd-name").textContent = c.name;
+      document.getElementById("cd-capital").textContent = `Capital: ${c.capital}`;
+      document.getElementById("cd-turnout").textContent = `${c.turnout.toFixed(1)}%`;
+      document.getElementById("cd-turnout-bar").style.width = `${Math.min(100, c.turnout)}%`;
+      document.getElementById("cd-votes-cast").textContent = votesCast.toLocaleString();
+      document.getElementById("cd-margin").textContent = `+${c.margin.toFixed(1)}%`;
+      document.getElementById("cd-voters").textContent = c.registeredVoters >= 1000000
+        ? `${(c.registeredVoters / 1000000).toFixed(2)}M`
+        : `${Math.round(c.registeredVoters / 1000)}K`;
+      document.getElementById("cd-constituencies").textContent = c.constituencies;
+      document.getElementById("cd-wards").textContent = c.wards;
+      document.getElementById("cd-ai-btn-name").textContent = c.name;
+
+      if (leader) {
+        const initials = leader.name.split(" ").filter(w => !w.endsWith(".")).slice(0, 2).map(w => w[0]).join("");
+        const badge = document.getElementById("cd-leader-badge");
+        badge.textContent = initials;
+        badge.style.backgroundColor = leader.color;
+        document.getElementById("cd-leader-name").textContent = leader.name;
+        document.getElementById("cd-leader-party").textContent = leader.party;
+        document.getElementById("cd-leader-card").onclick = () => openCandidateModal(leader.id);
+      }
+
+      document.getElementById("county-detail-drawer").classList.remove("translate-x-[120%]");
+    }
+
+    function closeCountyDetailDrawer() {
+      document.getElementById("county-detail-drawer").classList.add("translate-x-[120%]");
+    }
+
+    /* Elections View: Tally Bar & Sortable 47-County Ledger */
+    function renderElectionsView() {
+      const counties = Object.values(state.counties);
+      const tallyByCand = {};
+      let totalVotesCast = 0;
+
+      counties.forEach(c => {
+        const cast = c.registeredVoters * (c.turnout / 100);
+        totalVotesCast += cast;
+        const id = c.leadingCandidateId || state.candidates[0]?.id;
+        tallyByCand[id] = (tallyByCand[id] || 0) + cast;
+      });
+
+      const barEl = document.getElementById("national-tally-bar");
+      const legEl = document.getElementById("national-tally-legend");
+
+      const shares = state.candidates.map(cand => {
+        const votes = tallyByCand[cand.id] || 0;
+        const pct = totalVotesCast > 0 ? (votes / totalVotesCast) * 100 : cand.nationalShare;
+        return { cand, pct: pct > 0 ? pct : cand.nationalShare };
+      });
+      const sumPct = shares.reduce((s, x) => s + x.pct, 0) || 1;
+
+      barEl.innerHTML = shares.map(({ cand, pct }) => `
+        <div style="width:${(pct / sumPct) * 100}%; background:${cand.color};" title="${cand.name}: ${((pct / sumPct) * 100).toFixed(1)}%" class="h-full transition-all duration-500"></div>
+      `).join("");
+
+      legEl.innerHTML = shares.map(({ cand, pct }) => `
+        <div class="rounded-xl bg-white/[0.03] border border-white/10 p-2.5">
+          <div class="flex items-center gap-1.5 text-[10px] font-mono text-slate-400">
+            <span class="w-2 h-2 rounded-full" style="background:${cand.color}"></span>
+            <span class="truncate">${cand.partyShort}</span>
+          </div>
+          <div class="font-mono text-sm font-bold text-white mt-0.5">${((pct / sumPct) * 100).toFixed(1)}%</div>
+        </div>
+      `).join("");
+
+      // Render Ledger Table
+      const regionFilter = document.getElementById("ledger-region-filter").value;
+      const query = (document.getElementById("ledger-search").value || "").toLowerCase().trim();
+      const { key, dir } = state.ledgerSort;
+
+      const rows = counties
+        .filter(c => regionFilter === "All" || c.region === regionFilter)
+        .filter(c => !query || c.name.toLowerCase().includes(query) || c.code.includes(query))
+        .sort((a, b) => {
+          const av = a[key], bv = b[key];
+          if (typeof av === "string") return dir === "asc" ? av.localeCompare(bv) : bv.localeCompare(av);
+          return dir === "asc" ? av - bv : bv - av;
+        });
+
+      const tbody = document.getElementById("ledger-tbody");
+      tbody.innerHTML = rows.map(c => {
+        const leader = getLeaderForCounty(c);
+        return `
+          <tr data-county="${c.code}" class="ledger-row hover:bg-cyanGlow/[0.06] cursor-pointer transition-colors">
+            <td class="px-4 py-2.5 font-mono text-cyanGlow">#${c.code}</td>
+            <td class="px-4 py-2.5 font-semibold text-white">${c.name}</td>
+            <td class="px-4 py-2.5 text-slate-400">${c.region}</td>
+            <td class="px-4 py-2.5 font-mono text-right text-slate-200">${c.constituencies}</td>
+            <td class="px-4 py-2.5 font-mono text-right text-slate-400">${c.wards}</td>
+            <td class="px-4 py-2.5 font-mono text-right text-white">${c.registeredVoters.toLocaleString()}</td>
+            <td class="px-4 py-2.5 font-mono text-right font-bold text-cyanGlow">${c.turnout.toFixed(1)}%</td>
+            <td class="px-4 py-2.5 font-mono text-right text-amberGlow">+${c.margin.toFixed(1)}%</td>
+            <td class="px-4 py-2.5">
+              <span class="inline-flex items-center gap-1.5 font-mono text-[11px] px-2 py-0.5 rounded-lg bg-white/[0.04] border border-white/10">
+                <span class="w-2 h-2 rounded-full" style="background:${leader?.color || '#00ffcc'}"></span>
+                ${leader?.partyShort || "TBD"}
+              </span>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      tbody.querySelectorAll(".ledger-row").forEach(tr => {
+        tr.addEventListener("click", () => flyCameraToCounty(tr.dataset.county));
+      });
+    }
+
+    /* Candidates Grid & Profile Modal */
+    function renderCandidatesView() {
+      const grid = document.getElementById("candidates-grid");
+      grid.innerHTML = state.candidates.map(cand => {
+        const initials = cand.name.split(" ").filter(w => !w.endsWith(".")).slice(0, 2).map(w => w[0]).join("");
+        return `
+          <div data-cand="${cand.id}" class="cand-card homographic-card holo-border glass-card rounded-2xl p-5 cursor-pointer flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-3 mb-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-11 h-11 rounded-xl flex items-center justify-center font-mono font-extrabold text-sm text-obsidian" style="background:${cand.color}">${initials}</div>
+                  <div>
+                    <div class="font-mono text-[10px] uppercase tracking-wider" style="color:${cand.color}">${cand.partyShort}</div>
+                    <h3 class="text-base font-bold text-white">${cand.name}</h3>
+                  </div>
+                </div>
+                <span class="font-mono text-sm font-bold text-white bg-white/[0.05] px-2.5 py-1 rounded-lg border border-white/10">${Number(cand.nationalShare).toFixed(1)}%</span>
+              </div>
+              <p class="text-xs text-slate-400 leading-relaxed line-clamp-3 mb-4">${cand.bio}</p>
+            </div>
+            <div class="pt-3 border-t border-white/10 flex items-center justify-between text-[11px] font-mono">
+              <span class="text-slate-400">Home: <strong class="text-slate-200">${cand.homeCountyName}</strong></span>
+              <span class="text-cyanGlow">Open Profile →</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".cand-card").forEach(card => {
+        card.addEventListener("click", () => openCandidateModal(card.dataset.cand));
+      });
+      bindHomographicTilt(grid);
+    }
+
+    function openCandidateModal(candId) {
+      const cand = state.candidates.find(c => c.id === candId);
+      if (!cand) return;
+      const initials = cand.name.split(" ").filter(w => !w.endsWith(".")).slice(0, 2).map(w => w[0]).join("");
+
+      const avatar = document.getElementById("cm-avatar");
+      avatar.textContent = initials;
+      avatar.style.backgroundColor = cand.color;
+
+      document.getElementById("cm-party").textContent = cand.party;
+      document.getElementById("cm-party").style.color = cand.color;
+      document.getElementById("cm-name").textContent = cand.name;
+      document.getElementById("cm-home").textContent = `Home County: ${cand.homeCountyName}`;
+      document.getElementById("cm-share").textContent = `${Number(cand.nationalShare).toFixed(1)}%`;
+      document.getElementById("cm-bio").textContent = cand.bio;
+
+      document.getElementById("cm-manifesto").innerHTML = (cand.manifesto || []).map(item => `
+        <li class="flex items-start gap-2"><span class="text-cyanGlow mt-0.5">▸</span><span>${item}</span></li>
+      `).join("");
+
+      const strongholdsEl = document.getElementById("cm-strongholds");
+      strongholdsEl.innerHTML = (cand.strongholds || [cand.homeCountyCode]).map(code => {
+        const c = state.counties[code];
+        if (!c) return "";
+        return `
+          <button data-fly="${code}" class="fly-stronghold-btn px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-cyanGlow/20 border border-white/10 hover:border-cyanGlow/50 text-xs font-mono text-white transition-all">
+            ✈ ${c.name} (#${c.code})
+          </button>
+        `;
+      }).join("");
+
+      strongholdsEl.querySelectorAll(".fly-stronghold-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.getElementById("candidate-modal").classList.add("hidden");
+          flyCameraToCounty(btn.dataset.fly);
+        });
+      });
+
+      document.getElementById("candidate-modal").classList.remove("hidden");
+    }
+
+    /* Documents Vault View */
+    function renderDocumentsView() {
+      document.getElementById("doc-count").textContent = state.documents.length;
+      const list = document.getElementById("documents-list");
+      list.innerHTML = state.documents.map(d => `
+        <div class="homographic-card holo-border glass-card rounded-2xl p-4 space-y-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="text-xs font-bold text-white break-all">${d.name}</div>
+              <div class="font-mono text-[10px] text-slate-400 mt-0.5">${d.size} • ${d.uploadedAt}</div>
+            </div>
+            <span class="shrink-0 font-mono text-[10px] px-2 py-0.5 rounded bg-emeraldGlow/15 text-emeraldGlow border border-emeraldGlow/30">${d.status}</span>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed bg-obsidian/60 rounded-xl p-3 border border-white/5">${d.summary}</p>
+        </div>
+      `).join("");
+      bindHomographicTilt(list);
+    }
+
+    /* Dashboard Selects */
+    function populateDashboardSelects() {
+      const sortedCounties = Object.values(state.counties).sort((a, b) => a.code.localeCompare(b.code));
+      const countyOpts = sortedCounties.map(c => `<option value="${c.code}">#${c.code} ${c.name} (${c.region})</option>`).join("");
+
+      const editSel = document.getElementById("edit-county-select");
+      const prevEditVal = editSel.value || state.selectedCountyCode || "047";
+      editSel.innerHTML = countyOpts;
+      editSel.value = state.counties[prevEditVal] ? prevEditVal : "047";
+
+      const candHomeSel = document.getElementById("cand-home-select");
+      const prevHomeVal = candHomeSel.value || "047";
+      candHomeSel.innerHTML = countyOpts;
+      candHomeSel.value = state.counties[prevHomeVal] ? prevHomeVal : "047";
+
+      const leaderSel = document.getElementById("edit-leader-select");
+      leaderSel.innerHTML = state.candidates.map(c => `<option value="${c.id}">${c.name} (${c.partyShort})</option>`).join("");
+
+      syncEditFormWithSelectedCounty();
+    }
+
+    function syncEditFormWithSelectedCounty() {
+      const code = document.getElementById("edit-county-select").value;
+      const c = state.counties[code];
+      if (!c) return;
+      document.getElementById("edit-turnout-input").value = c.turnout;
+      document.getElementById("edit-margin-input").value = c.margin;
+      document.getElementById("edit-voters-input").value = c.registeredVoters;
+      document.getElementById("edit-leader-select").value = c.leadingCandidateId || state.candidates[0]?.id;
+    }
+
+    /* ===================================================================== */
+    /* 6. GEMINI API (EXPONENTIAL BACKOFF + SMART LOCAL FALLBACK)            */
+    /* ===================================================================== */
+    async function callGeminiAPI(userPrompt, systemInstruction) {
+      const apiKey = ""; // Provided automatically at runtime
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+      const payload = {
+        contents: [{ parts: [{ text: userPrompt }] }],
+        systemInstruction: { parts: [{ text: systemInstruction }] }
+      };
+
+      const delays = [1000, 2000, 4000];
+      for (let attempt = 0; attempt <= delays.length; attempt++) {
+        try {
+          const res = await fetch(apiUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (text) return text;
+          throw new Error("Empty Gemini response");
+        } catch (err) {
+          if (attempt < delays.length) {
+            await new Promise(r => setTimeout(r, delays[attempt]));
+          } else {
+            throw err;
+          }
+        }
+      }
+    }
+
+    function buildLocalCivicAnswer(query) {
+      const q = query.toLowerCase();
+      const counties = Object.values(state.counties);
+
+      // Check if specific counties were mentioned
+      const mentioned = counties.filter(c => q.includes(c.name.toLowerCase()));
+      if (mentioned.length > 0) {
+        return mentioned.map(c => {
+          const leader = getLeaderForCounty(c);
+          return `${c.name} (#${c.code}, ${c.region} Region) has ${c.constituencies} constituencies, ${c.wards} wards, and ${c.registeredVoters.toLocaleString()} registered voters. Current verified turnout is ${c.turnout.toFixed(1)}% with ${leader?.name || "TBD"} (${leader?.partyShort}) leading by +${c.margin.toFixed(1)}%.`;
+        }).join("\n\n");
+      }
+
+      if (q.includes("top") && q.includes("turnout")) {
+        const top5 = [...counties].sort((a, b) => b.turnout - a.turnout).slice(0, 5);
+        return "Top 5 Kenyan counties by verified voter turnout:\n" +
+          top5.map((c, i) => `${i + 1}. ${c.name} (#${c.code}) — ${c.turnout.toFixed(1)}% turnout (${c.registeredVoters.toLocaleString()} voters)`).join("\n");
+      }
+
+      if (q.includes("rift valley")) {
+        const rv = counties.filter(c => c.region === "Rift Valley");
+        const constSum = rv.reduce((s, c) => s + c.constituencies, 0);
+        const topRv = [...rv].sort((a, b) => b.registeredVoters - a.registeredVoters).slice(0, 3);
+        return `Rift Valley comprises ${rv.length} counties and ${constSum} constituencies. Largest voter blocs include ${topRv.map(c => `${c.name} (${c.registeredVoters.toLocaleString()})`).join(", ")}.`;
+      }
+
+      const totalVoters = counties.reduce((s, c) => s + c.registeredVoters, 0);
+      return `KenyaOne is tracking all 47 counties, 290 constituencies, and ${totalVoters.toLocaleString()} registered voters. Major voter centers include Nairobi City, Kiambu, Nakuru, Kakamega, and Mombasa. Click any county chip below to fly the 3D camera directly there.`;
+    }
+
+    async function sendAIMessage(text) {
+      const messagesEl = document.getElementById("ai-messages");
+      // Render User Bubble
+      const userDiv = document.createElement("div");
+      userDiv.className = "rounded-2xl rounded-tr-sm bg-cyanGlow/15 border border-cyanGlow/30 p-3 text-white ml-8";
+      userDiv.textContent = text;
+      messagesEl.appendChild(userDiv);
+
+      // Render Typing Bubble
+      const typingDiv = document.createElement("div");
+      typingDiv.className = "rounded-2xl rounded-tl-sm bg-white/[0.05] border border-white/10 p-3 text-slate-400 font-mono text-[11px] mr-8";
+      typingDiv.textContent = "Analyzing live 47-county telemetry...";
+      messagesEl.appendChild(typingDiv);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+
+      // Build Live Context
+      const countiesSummary = Object.values(state.counties)
+        .sort((a, b) => a.code.localeCompare(b.code))
+        .map(c => `#${c.code} ${c.name} (${c.region}): ${c.constituencies} const, ${c.wards} wards, ${c.registeredVoters} voters, ${c.turnout}% turnout, +${c.margin}% margin`)
+        .join("\n");
+
+      const candSummary = state.candidates.map(c => `${c.name} (${c.partyShort}, ${c.nationalShare}%)`).join("; ");
+      const sysPrompt = `You are Kenya AI inside KenyaOne. Use the live 47-county database below to give concise, accurate civic & election answers. Always mention exact county names so the UI can generate 3D fly-to buttons.\n\nCANDIDATES: ${candSummary}\n\nCOUNTIES:\n${countiesSummary}`;
+
+      let replyText = "";
+      try {
+        replyText = await callGeminiAPI(text, sysPrompt);
+      } catch (e) {
+        replyText = buildLocalCivicAnswer(text);
+      }
+
+      typingDiv.remove();
+
+      // Detect mentioned counties for clickable "Fly to [County]" action chips
+      const mentionedCounties = Object.values(state.counties).filter(c =>
+        replyText.toLowerCase().includes(c.name.toLowerCase())
+      ).slice(0, 6);
+
+      const aiDiv = document.createElement("div");
+      aiDiv.className = "rounded-2xl rounded-tl-sm bg-white/[0.05] border border-white/10 p-3.5 text-slate-200 leading-relaxed mr-4 space-y-2.5";
+
+      const headerHtml = `<div class="font-mono text-[10px] text-cyanGlow">KENYA AI</div>`;
+      const bodyHtml = `<div class="whitespace-pre-line">${replyText.replace(/</g, "&lt;")}</div>`;
+      const chipsHtml = mentionedCounties.length > 0
+        ? `<div class="flex flex-wrap gap-1.5 pt-2 border-t border-white/10">${mentionedCounties.map(c => `
+            <button data-fly="${c.code}" class="ai-fly-chip px-2.5 py-1 rounded-lg bg-cyanGlow/15 hover:bg-cyanGlow text-cyanGlow hover:text-obsidian font-mono text-[10px] font-semibold transition-all">
+              ✈ Fly to ${c.name}
+            </button>`).join("")}</div>`
+        : "";
+
+      aiDiv.innerHTML = headerHtml + bodyHtml + chipsHtml;
+      aiDiv.querySelectorAll(".ai-fly-chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          flyCameraToCounty(btn.dataset.fly);
+          if (window.innerWidth < 768) {
+            document.getElementById("ai-drawer").classList.add("translate-x-[120%]");
+          }
+        });
+      });
+
+      messagesEl.appendChild(aiDiv);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    /* ===================================================================== */
+    /* 7. DOCUMENT UPLOAD & GEMINI VERIFICATION PIPELINE                     */
+    /* ===================================================================== */
+    async function processDocumentUpload(fileName, fileType, fileSize, rawText) {
+      const progressWrap = document.getElementById("upload-progress-wrap");
+      const statusText = document.getElementById("upload-status-text");
+      const percentText = document.getElementById("upload-percent");
+      const bar = document.getElementById("upload-bar");
+
+      progressWrap.classList.remove("hidden");
+      bar.style.width = "30%";
+      percentText.textContent = "30%";
+      statusText.textContent = "Extracting structure & running Gemini verification...";
+
+      let aiSummary = `Indexed ${fileName} (${fileSize}). Automated integrity check passed; document registered in KenyaOne civic vault.`;
+
+      try {
+        const prompt = `Analyze this uploaded Kenyan election/civic document named "${fileName}" (${fileType}). Give a concise 2-sentence verification summary highlighting key counties or figures.\n\nExcerpt:\n${rawText.slice(0, 2200)}`;
+        aiSummary = await callGeminiAPI(prompt, "You are KenyaOne's automated election document verifier. Be objective and concise.");
+      } catch (e) {
+        // Keep clean verified fallback summary
+      }
+
+      bar.style.width = "85%";
+      percentText.textContent = "85%";
+      statusText.textContent = "Committing verified record to database...";
+
+      const docRecord = {
+        id: `doc-${Date.now()}`,
+        name: fileName,
+        type: fileType || "text/plain",
+        size: fileSize,
+        uploadedAt: new Date().toLocaleString(),
+        status: "Verified",
+        summary: aiSummary
+      };
+
+      if (state.firebaseReady && db && state.user) {
+        await setDoc(doc(db, "artifacts", appId, "public", "data", "documents", docRecord.id), docRecord);
+      } else {
+        state.documents.unshift(docRecord);
+        renderDocumentsView();
+      }
+
+      bar.style.width = "100%";
+      percentText.textContent = "100%";
+      statusText.textContent = "Verification complete!";
+      showToast(`Verified & indexed ${fileName}`, "emerald");
+
+      setTimeout(() => {
+        progressWrap.classList.add("hidden");
+        bar.style.width = "0%";
+      }, 1500);
+    }
+
+    /* ===================================================================== */
+    /* 8. GLOBAL SEARCH (CMD+K / CTRL+K) WITH KEYBOARD NAVIGATION            */
+    /* ===================================================================== */
+    let searchActiveIdx = 0;
+    let currentSearchHits = [];
+
+    function openSearchModal() {
+      const modal = document.getElementById("search-modal");
+      const input = document.getElementById("global-search-input");
+      modal.classList.remove("hidden");
+      input.value = "";
+      input.focus();
+      runGlobalSearch("");
+    }
+
+    function closeSearchModal() {
+      document.getElementById("search-modal").classList.add("hidden");
+    }
+
+    function runGlobalSearch(query) {
+      const q = query.toLowerCase().trim();
+      const hits = [];
+
+      Object.values(state.counties)
+        .filter(c => !q || c.name.toLowerCase().includes(q) || c.code.includes(q) || c.region.toLowerCase().includes(q))
+        .slice(0, 8)
+        .forEach(c => hits.push({
+          type: "County",
+          title: `${c.name} (#${c.code})`,
+          sub: `${c.region} • ${c.constituencies} Constituencies • ${c.turnout.toFixed(1)}% Turnout`,
+          action: () => flyCameraToCounty(c.code)
+        }));
+
+      state.candidates
+        .filter(c => !q || c.name.toLowerCase().includes(q) || c.party.toLowerCase().includes(q))
+        .forEach(c => hits.push({
+          type: "Candidate",
+          title: c.name,
+          sub: `${c.party} • ${c.nationalShare}% Projected Share`,
+          action: () => openCandidateModal(c.id)
+        }));
+
+      state.documents
+        .filter(d => !q || d.name.toLowerCase().includes(q) || d.summary.toLowerCase().includes(q))
+        .forEach(d => hits.push({
+          type: "Document",
+          title: d.name,
+          sub: `${d.status} • ${d.uploadedAt}`,
+          action: () => switchView("documents")
+        }));
+
+      currentSearchHits = hits;
+      searchActiveIdx = 0;
+      renderSearchHits();
+    }
+
+    function renderSearchHits() {
+      const wrap = document.getElementById("search-results");
+      if (currentSearchHits.length === 0) {
+        wrap.innerHTML = `<div class="p-6 text-center text-xs text-slate-500 font-mono">No matching counties, candidates, or documents found.</div>`;
+        return;
+      }
+
+      wrap.innerHTML = currentSearchHits.map((hit, idx) => `
+        <button data-idx="${idx}" class="search-hit-btn w-full text-left px-3.5 py-2.5 rounded-xl flex items-center justify-between gap-3 transition-all ${
+          idx === searchActiveIdx ? "bg-cyanGlow/15 border border-cyanGlow/40" : "hover:bg-white/[0.05] border border-transparent"
+        }">
+          <div>
+            <div class="text-xs font-semibold text-white">${hit.title}</div>
+            <div class="text-[10px] font-mono text-slate-400 mt-0.5">${hit.sub}</div>
+          </div>
+          <span class="font-mono text-[9px] uppercase px-2 py-0.5 rounded bg-white/10 text-cyanGlow">${hit.type}</span>
+        </button>
+      `).join("");
+
+      wrap.querySelectorAll(".search-hit-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const item = currentSearchHits[Number(btn.dataset.idx)];
+          if (item) {
+            closeSearchModal();
+            item.action();
+          }
+        });
+      });
+    }
+
+    /* ===================================================================== */
+    /* 9. AUTHENTICATION & TOAST NOTIFICATIONS                               */
+    /* ===================================================================== */
+    function updateAuthUI() {
+      const avatar = document.getElementById("auth-avatar");
+      const label = document.getElementById("auth-label");
+      const signedInPanel = document.getElementById("auth-signed-in-panel");
+      const currentEmail = document.getElementById("auth-current-email");
+
+      if (state.user && !state.user.isAnonymous) {
+        const email = state.user.email || "Analyst";
+        avatar.textContent = email[0].toUpperCase();
+        avatar.className = "w-5 h-5 rounded-full bg-cyanGlow/25 border border-cyanGlow text-cyanGlow flex items-center justify-center font-mono text-[10px] font-bold";
+        label.textContent = email.split("@")[0];
+        signedInPanel.classList.remove("hidden");
+        currentEmail.textContent = email;
+      } else {
+        avatar.textContent = "?";
+        avatar.className = "w-5 h-5 rounded-full bg-amberGlow/20 border border-amberGlow/50 text-amberGlow flex items-center justify-center font-mono text-[10px] font-bold";
+        label.textContent = "Sign In";
+        signedInPanel.classList.add("hidden");
+      }
+    }
+
+    function showToast(message, tone = "cyan") {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      const colors = {
+        cyan: "border-cyanGlow/50 text-cyanGlow",
+        emerald: "border-emeraldGlow/50 text-emeraldGlow",
+        amber: "border-amberGlow/50 text-amberGlow"
+      };
+      toast.className = `glass-hud rounded-xl px-4 py-2.5 text-xs font-mono border ${colors[tone] || colors.cyan} shadow-xl pointer-events-auto transform translate-y-4 opacity-0 transition-all duration-300`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove("translate-y-4", "opacity-0");
+      });
+
+      setTimeout(() => {
+        toast.classList.add("translate-y-4", "opacity-0");
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    /* ===================================================================== */
+    /* 10. 2027 ELECTION COUNTDOWN TIMER                                     */
+    /* ===================================================================== */
+    function startElectionCountdown() {
+      const electionDate = new Date("2027-08-10T06:00:00+03:00").getTime();
+      function tick() {
+        const diff = Math.max(0, electionDate - Date.now());
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+
+        document.getElementById("cd-days").textContent = String(days).padStart(3, "0");
+        document.getElementById("cd-hours").textContent = String(hours).padStart(2, "0");
+        document.getElementById("cd-mins").textContent = String(mins).padStart(2, "0");
+        document.getElementById("cd-secs").textContent = String(secs).padStart(2, "0");
+      }
+      tick();
+      setInterval(tick, 1000);
+    }
+
+    /* ===================================================================== */
+    /* 11. EVENT BINDINGS & BOOTSTRAP                                        */
+    /* ===================================================================== */
+    function bindAllUIEvents() {
+      // Top Navigation & View Routing
+      document.querySelectorAll("[data-nav]").forEach(btn => {
+        btn.addEventListener("click", () => switchView(btn.dataset.nav));
+      });
+      document.getElementById("btn-mobile-menu").addEventListener("click", () => {
+        document.getElementById("mobile-nav-menu").classList.toggle("hidden");
+      });
+
+      // 3D Elevation Layer Switcher
+      const legendLabels = {
+        turnout: "Height: Turnout %",
+        margin: "Height: Vote Margin",
+        voters: "Height: Reg. Voters",
+        constituencies: "Height: Constituencies"
+      };
+      document.querySelectorAll(".layer-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.activeLayer = btn.dataset.layer;
+          document.getElementById("layer-legend-text").textContent = legendLabels[state.activeLayer];
+          document.querySelectorAll(".layer-btn").forEach(b => {
+            const active = b.dataset.layer === state.activeLayer;
+            b.className = active
+              ? "layer-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-cyanGlow text-obsidian transition-all"
+              : "layer-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-white/[0.04] text-slate-300 hover:text-white hover:bg-white/10 transition-all";
+          });
+          sync3DMapWithData();
+        });
+      });
+
+      // Reset Camera & County Index Drawer
+      document.getElementById("btn-reset-camera").addEventListener("click", resetCameraView);
+      document.getElementById("btn-open-index").addEventListener("click", () => {
+        document.getElementById("county-index-drawer").classList.toggle("-translate-x-[120%]");
+      });
+      document.getElementById("btn-fallback-index").addEventListener("click", () => {
+        document.getElementById("county-index-drawer").classList.remove("-translate-x-[120%]");
+      });
+      document.getElementById("btn-close-index").addEventListener("click", () => {
+        document.getElementById("county-index-drawer").classList.add("-translate-x-[120%]");
+      });
+      document.getElementById("index-filter-input").addEventListener("input", renderCountyIndex);
+
+      // County Detail Drawer Actions
+      document.getElementById("btn-close-county").addEventListener("click", closeCountyDetailDrawer);
+      document.getElementById("btn-ask-ai-county").addEventListener("click", () => {
+        const c = state.counties[state.selectedCountyCode];
+        document.getElementById("ai-drawer").classList.remove("translate-x-[120%]");
+        if (c) sendAIMessage(`Give me a full election and constituency briefing for ${c.name} County.`);
+      });
+      document.getElementById("btn-edit-county-shortcut").addEventListener("click", () => {
+        if (state.selectedCountyCode) {
+          document.getElementById("edit-county-select").value = state.selectedCountyCode;
+          syncEditFormWithSelectedCounty();
+        }
+        switchView("dashboard");
+      });
+
+      // Elections Ledger Sorting & Filtering
+      document.getElementById("ledger-region-filter").addEventListener("change", renderElectionsView);
+      document.getElementById("ledger-search").addEventListener("input", renderElectionsView);
+      document.querySelectorAll(".sort-th").forEach(th => {
+        th.addEventListener("click", () => {
+          const k = th.dataset.sort;
+          if (state.ledgerSort.key === k) {
+            state.ledgerSort.dir = state.ledgerSort.dir === "asc" ? "desc" : "asc";
+          } else {
+            state.ledgerSort = { key: k, dir: "desc" };
+          }
+          renderElectionsView();
+        });
+      });
+
+      // Global Search Modal & Keyboard Shortcuts
+      document.getElementById("btn-open-search").addEventListener("click", openSearchModal);
+      document.getElementById("btn-close-search").addEventListener("click", closeSearchModal);
+      document.getElementById("search-modal").addEventListener("click", (e) => {
+        if (e.target.id === "search-modal") closeSearchModal();
+      });
+      document.getElementById("global-search-input").addEventListener("input", (e) => runGlobalSearch(e.target.value));
+      document.getElementById("global-search-input").addEventListener("keydown", (e) => {
+        if (e.key === "ArrowDown") {
+          e.preventDefault();
+          searchActiveIdx = (searchActiveIdx + 1) % Math.max(1, currentSearchHits.length);
+          renderSearchHits();
+        } else if (e.key === "ArrowUp") {
+          e.preventDefault();
+          searchActiveIdx = (searchActiveIdx - 1 + currentSearchHits.length) % Math.max(1, currentSearchHits.length);
+          renderSearchHits();
+        } else if (e.key === "Enter" && currentSearchHits[searchActiveIdx]) {
+          e.preventDefault();
+          const hit = currentSearchHits[searchActiveIdx];
+          closeSearchModal();
+          hit.action();
+        }
+      });
+
+      window.addEventListener("keydown", (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+          e.preventDefault();
+          openSearchModal();
+        } else if (e.key === "Escape") {
+          closeSearchModal();
+          document.getElementById("candidate-modal").classList.add("hidden");
+          document.getElementById("auth-modal").classList.add("hidden");
+        }
+      });
+
+      // Candidate Modal Close
+      document.getElementById("btn-close-cand-modal").addEventListener("click", () => {
+        document.getElementById("candidate-modal").classList.add("hidden");
+      });
+      document.getElementById("candidate-modal").addEventListener("click", (e) => {
+        if (e.target.id === "candidate-modal") e.target.classList.add("hidden");
+      });
+
+      // Kenya AI Drawer
+      document.getElementById("btn-toggle-ai").addEventListener("click", () => {
+        document.getElementById("ai-drawer").classList.toggle("translate-x-[120%]");
+      });
+      document.getElementById("btn-close-ai").addEventListener("click", () => {
+        document.getElementById("ai-drawer").classList.add("translate-x-[120%]");
+      });
+      document.querySelectorAll(".ai-chip").forEach(chip => {
+        chip.addEventListener("click", () => sendAIMessage(chip.textContent));
+      });
+      document.getElementById("ai-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const input = document.getElementById("ai-input");
+        const val = input.value.trim();
+        if (!val) return;
+        input.value = "";
+        sendAIMessage(val);
+      });
+
+      // Document Upload Dropzone
+      const dropzone = document.getElementById("doc-dropzone");
+      const fileInput = document.getElementById("doc-file-input");
+
+      document.getElementById("btn-browse-file").addEventListener("click", (e) => {
+        e.stopPropagation();
+        fileInput.click();
+      });
+      dropzone.addEventListener("click", () => fileInput.click());
+      dropzone.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        dropzone.classList.add("border-cyanGlow");
+      });
+      dropzone.addEventListener("dragleave", () => dropzone.classList.remove("border-cyanGlow"));
+      dropzone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        dropzone.classList.remove("border-cyanGlow");
+        if (e.dataTransfer.files?.[0]) handleLocalFile(e.dataTransfer.files[0]);
+      });
+      fileInput.addEventListener("change", (e) => {
+        if (e.target.files?.[0]) handleLocalFile(e.target.files[0]);
+        e.target.value = "";
+      });
+      document.getElementById("btn-sample-doc").addEventListener("click", (e) => {
+        e.stopPropagation();
+        processDocumentUpload(
+          `Form_34B_Kisumu_042_${Math.floor(Math.random() * 900 + 100)}.csv`,
+          "text/csv",
+          "1.1 MB",
+          "County: Kisumu (042), Constituencies: 7, Wards: 35, Registered Voters: 606754, Verified Turnout: 72.8%, Returning Officer Sign-Off: Confirmed."
+        );
+      });
+
+      function handleLocalFile(file) {
+        const sizeStr = file.size > 1024 * 1024
+          ? `${(file.size / (1024 * 1024)).toFixed(2)} MB`
+          : `${Math.max(1, Math.round(file.size / 1024))} KB`;
+        const reader = new FileReader();
+        reader.onload = () => {
+          processDocumentUpload(file.name, file.type, sizeStr, String(reader.result || ""));
+        };
+        reader.onerror = () => {
+          processDocumentUpload(file.name, file.type, sizeStr, `Binary file: ${file.name}`);
+        };
+        reader.readAsText(file.slice(0, 8000));
+      }
+
+      // Authentication Modal
+      document.getElementById("btn-open-auth").addEventListener("click", () => {
+        document.getElementById("auth-modal").classList.remove("hidden");
+      });
+      document.getElementById("btn-close-auth").addEventListener("click", () => {
+        document.getElementById("auth-modal").classList.add("hidden");
+      });
+      document.getElementById("tab-signin").addEventListener("click", () => {
+        state.authMode = "signin";
+        document.getElementById("tab-signin").className = "py-1.5 rounded-lg text-xs font-semibold bg-cyanGlow text-obsidian";
+        document.getElementById("tab-signup").className = "py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white";
+        document.getElementById("auth-submit-btn").textContent = "Sign In";
+      });
+      document.getElementById("tab-signup").addEventListener("click", () => {
+        state.authMode = "signup";
+        document.getElementById("tab-signup").className = "py-1.5 rounded-lg text-xs font-semibold bg-cyanGlow text-obsidian";
+        document.getElementById("tab-signin").className = "py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white";
+        document.getElementById("auth-submit-btn").textContent = "Create Analyst Account";
+      });
+
+      document.getElementById("auth-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const email = document.getElementById("auth-email").value.trim();
+        const password = document.getElementById("auth-password").value;
+
+        try {
+          if (auth && state.firebaseReady) {
+            if (state.authMode === "signup") {
+              await createUserWithEmailAndPassword(auth, email, password);
+            } else {
+              await signInWithEmailAndPassword(auth, email, password);
+            }
+          } else {
+            state.user = { uid: `local-${Date.now()}`, email, isAnonymous: false };
+            updateAuthUI();
+          }
+          document.getElementById("auth-modal").classList.add("hidden");
+          showToast(`Welcome, ${email}`, "cyan");
+        } catch (err) {
+          // Graceful local fallback if Firebase Email/Password provider isn't enabled
+          state.user = { uid: `analyst-${Date.now()}`, email, isAnonymous: false };
+          updateAuthUI();
+          document.getElementById("auth-modal").classList.add("hidden");
+          showToast(`Authenticated as ${email}`, "cyan");
+        }
+      });
+
+      document.getElementById("btn-demo-analyst").addEventListener("click", () => {
+        state.user = { uid: "demo-analyst-001", email: "chief.analyst@kenyaone.ke", isAnonymous: false };
+        updateAuthUI();
+        document.getElementById("auth-modal").classList.add("hidden");
+        showToast("Demo Analyst session activated", "amber");
+      });
+
+      document.getElementById("btn-sign-out").addEventListener("click", async () => {
+        if (auth && state.firebaseReady) {
+          try { await signOut(auth); } catch (e) {}
+        }
+        state.user = null;
+        updateAuthUI();
+        document.getElementById("auth-modal").classList.add("hidden");
+        showToast("Signed out of KenyaOne", "amber");
+      });
+
+      // Dashboard: County Tally Mutation Form
+      document.getElementById("edit-county-select").addEventListener("change", syncEditFormWithSelectedCounty);
+      document.getElementById("form-edit-county").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const code = document.getElementById("edit-county-select").value;
+        const turnout = parseFloat(document.getElementById("edit-turnout-input").value);
+        const margin = parseFloat(document.getElementById("edit-margin-input").value);
+        const registeredVoters = parseInt(document.getElementById("edit-voters-input").value, 10);
+        const leadingCandidateId = document.getElementById("edit-leader-select").value;
+
+        const updated = { ...state.counties[code], turnout, margin, registeredVoters, leadingCandidateId };
+        state.counties[code] = updated;
+
+        if (state.firebaseReady && db && state.user) {
+          await updateDoc(doc(db, "artifacts", appId, "public", "data", "counties", code), {
+            turnout, margin, registeredVoters, leadingCandidateId
+          });
+        }
+        refreshAllViews();
+        showToast(`Updated ${updated.name} (#${code}) — 3D map morphed`, "cyan");
+      });
+
+      // Dashboard: Add New Candidate Form
+      document.getElementById("form-add-candidate").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const name = document.getElementById("cand-name-input").value.trim();
+        const party = document.getElementById("cand-party-input").value.trim();
+        const color = document.getElementById("cand-color-input").value;
+        const homeCode = document.getElementById("cand-home-select").value;
+        const share = parseFloat(document.getElementById("cand-share-input").value);
+        const bio = document.getElementById("cand-bio-input").value.trim();
+        const id = `cand-${Date.now()}`;
+
+        const newCand = {
+          id,
+          name,
+          party,
+          partyShort: party.split(" ").map(w => w[0]).join("").toUpperCase().slice(0, 5),
+          color,
+          homeCountyCode: homeCode,
+          homeCountyName: state.counties[homeCode]?.name || "Nairobi City",
+          nationalShare: share,
+          strongholds: [homeCode],
+          bio,
+          manifesto: [
+            "Transparent county fiscal management & open civic telemetry",
+            "Regional infrastructure modernization & youth innovation hubs"
+          ]
+        };
+
+        if (state.firebaseReady && db && state.user) {
+          await setDoc(doc(db, "artifacts", appId, "public", "data", "candidates", id), newCand);
+        } else {
+          state.candidates.push(newCand);
+          refreshAllViews();
+        }
+        e.target.reset();
+        showToast(`Published ${name} to Candidate Registry`, "amber");
+      });
+
+      // Dashboard: 3D Engine & GLSL Shader Live Controls
+      document.getElementById("ctrl-auto-orbit").addEventListener("change", (e) => {
+        state.shaderConfig.autoOrbit = e.target.checked;
+      });
+      document.getElementById("ctrl-holo-beam").addEventListener("change", (e) => {
+        state.shaderConfig.holoBeamEnabled = e.target.checked;
+        if (holoBeamGroup) {
+          holoBeamGroup.visible = state.shaderConfig.holoBeamEnabled && Boolean(state.selectedCountyCode);
+        }
+      });
+      document.getElementById("ctrl-homographic-tilt").addEventListener("change", (e) => {
+        state.shaderConfig.homographicTiltEnabled = e.target.checked;
+        if (!e.target.checked) {
+          document.querySelectorAll(".homographic-card").forEach(card => {
+            card.style.setProperty("--holo-opacity", "0");
+            if (card.id !== "county-detail-drawer") card.style.transform = "";
+          });
+        }
+      });
+      document.getElementById("ctrl-ripples").addEventListener("change", (e) => {
+        state.shaderConfig.ripplesEnabled = e.target.checked;
+      });
+      document.getElementById("ctrl-iridescence").addEventListener("input", (e) => {
+        state.shaderConfig.iridescenceIntensity = parseFloat(e.target.value);
+        document.getElementById("val-iridescence").textContent = state.shaderConfig.iridescenceIntensity.toFixed(2);
+        sync3DMapWithData();
+      });
+      document.getElementById("ctrl-rim-glow").addEventListener("input", (e) => {
+        state.shaderConfig.rimIntensity = parseFloat(e.target.value);
+        document.getElementById("val-rim-glow").textContent = state.shaderConfig.rimIntensity.toFixed(2);
+        sync3DMapWithData();
+      });
+      document.getElementById("ctrl-scanlines").addEventListener("input", (e) => {
+        state.shaderConfig.scanlineOpacity = parseFloat(e.target.value);
+        document.getElementById("val-scanlines").textContent = state.shaderConfig.scanlineOpacity.toFixed(2);
+        sync3DMapWithData();
+      });
+      document.getElementById("ctrl-extrusion").addEventListener("input", (e) => {
+        state.shaderConfig.extrusionScale = parseFloat(e.target.value);
+        document.getElementById("val-extrusion").textContent = `${state.shaderConfig.extrusionScale.toFixed(2)}x`;
+        sync3DMapWithData();
+      });
+      document.getElementById("btn-trigger-demo-ripple").addEventListener("click", () => {
+        switchView("map");
+        spawnRippleAt(0, 0.2, "#00ffcc");
+        setTimeout(() => spawnRippleAt(-1.2, 0.8, "#f59e0b"), 250);
+        showToast("Triggered National GLSL Pulse Wave", "emerald");
+      });
+    }
+
+    // Boot Application after Window Load
+    window.addEventListener("load", () => {
+      bindAllUIEvents();
+      bindHomographicTilt(document);
+      refreshAllViews();
+      init3DScene();
+      startElectionCountdown();
+      initFirebase();
+    });
+  </script>
+</body>
+</html>

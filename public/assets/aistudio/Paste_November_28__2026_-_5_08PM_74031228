@@ -1,0 +1,872 @@
+# KENYAONE — COMPLETE GOVERNANCE EXPLORER & GOVERNMENT SERVICES IMPLEMENTATION
+
+## MANDATORY INSTRUCTION: BUILD THE COMPLETE KENYA GOVERNANCE SYSTEM
+
+I want you to expand and complete the Governance section of KenyaOne. This is not a request for a mockup, a design proposal or a simple directory of government websites.
+
+**Build a comprehensive, interactive and functional digital representation of Kenya's entire governance system, from the President and national leadership down to county governments, wards, MCAs, chiefs, assistant chiefs and grassroots administration.**
+
+Do not leave out important institutions, constitutional offices, commissions, regulatory authorities, government agencies, state corporations or county-level structures.
+
+Inspect the existing KenyaOne project first. Understand its current routing, navigation, authentication, database, shared components and design system. Extend the existing application without destroying existing functionality.
+
+---
+
+# PART 1 — GOVERNANCE SECTION STRUCTURE
+
+The main KenyaOne navigation must have a section named:
+
+**GOVERNANCE**
+
+Inside Governance, create two distinct experiences:
+
+1. Governance Explorer
+2. Government Services
+
+These must be separate sections with their own dedicated pages and secondary navigation, but they must be connected through search, institution profiles and relevant service links.
+
+Do not combine everything into one crowded page.
+
+## Governance secondary navigation
+
+Create a professionally organised secondary navigation containing:
+
+- Governance Explorer
+- Government Services
+
+Governance Explorer should have its own internal navigation for exploring the different institutions and levels of government.
+
+---
+
+# PART 2 — GOVERNANCE EXPLORER
+
+Build Governance Explorer as Kenya's comprehensive interactive institutional directory and governance map.
+
+Its purpose is to help citizens understand how Kenya is governed, identify institutions, understand their responsibilities and find official information.
+
+## A. The Presidency and Executive
+
+Create a complete institutional category covering:
+
+- Office of the President.
+- President of the Republic of Kenya.
+- Office of the Deputy President.
+- Deputy President.
+- Office of the Prime Cabinet Secretary, where applicable.
+- Cabinet and Cabinet Secretaries.
+- Executive Office of the President.
+- State House.
+- Office of the Chief of Staff and Head of Public Service.
+- Ministries.
+- Principal Secretaries.
+- State Departments.
+- National government administrative structures.
+- Government spokesperson and relevant official communication offices.
+
+For each ministry, provide its official name, mandate, leadership, departments, agencies under its responsibility, official website and contact information where publicly available.
+
+Organise ministries and state departments according to their actual current structure. Do not use outdated ministry arrangements.
+
+## B. Parliament and Legislature
+
+Build a dedicated Legislature section containing:
+
+**National Assembly**
+- Speaker.
+- Deputy Speaker.
+- Members of Parliament.
+- Constituencies.
+- Parliamentary committees.
+- Majority and minority leadership.
+- Parliamentary leadership and administrative offices.
+
+**Senate**
+- Speaker.
+- Deputy Speaker.
+- Senators.
+- County representation.
+- Senate committees.
+- Majority and minority leadership.
+
+**Parliamentary institutions**
+- Parliamentary Service Commission.
+- Parliamentary Budget Office.
+- Parliamentary committees and other relevant offices.
+
+Include:
+- Parliamentary proceedings.
+- Bills and legislation.
+- Acts of Parliament.
+- Committee reports.
+- Parliamentary questions.
+- Public participation opportunities.
+- Official parliamentary records.
+
+Make it possible to browse representatives by county, constituency and political position using verified public information.
+
+## C. Judiciary
+
+Create a comprehensive Judiciary section covering:
+
+- Supreme Court.
+- Court of Appeal.
+- High Court.
+- Employment and Labour Relations Court.
+- Environment and Land Court.
+- Magistrates' Courts.
+- Kadhis' Courts.
+- Small Claims Courts.
+- Other legally established subordinate courts.
+- Office of the Chief Justice.
+- Judicial Service Commission.
+- Judiciary administration.
+- Court registries.
+- Court stations and locations.
+
+Include official court websites, public contact details, court locations, published judgments, cause lists and relevant public resources where officially available.
+
+Clearly distinguish judicial institutions from other justice-sector agencies.
+
+## D. Constitutional Commissions
+
+Create a dedicated directory for all constitutional commissions established under the Constitution of Kenya.
+
+Include, among others:
+
+- Independent Electoral and Boundaries Commission (IEBC).
+- Kenya National Human Rights Commission.
+- National Gender and Equality Commission.
+- Kenya National Commission on Human Rights.
+- Commission on Administrative Justice (Office of the Ombudsman).
+- National Land Commission.
+- Public Service Commission.
+- Salaries and Remuneration Commission.
+- Teachers Service Commission.
+- National Cohesion and Integration Commission.
+- Commission on Revenue Allocation.
+- Ethics and Anti-Corruption Commission.
+- Parliamentary Service Commission.
+- Judicial Service Commission.
+- National Police Service Commission.
+
+IMPORTANT: Verify the current legal classification and constitutional status of every institution before publishing. Do not duplicate an institution or incorrectly classify it.
+
+Where an institution is a commission under a different constitutional or statutory arrangement, explain that distinction.
+
+## E. Independent Constitutional Offices
+
+Create a separate category for independent offices, including:
+
+- Office of the Auditor-General.
+- Office of the Controller of Budget.
+- Office of the Director of Public Prosecutions.
+- Office of the Attorney-General, correctly classified according to its constitutional and statutory mandate.
+- Other constitutionally established independent offices.
+
+For each office, show:
+- Mandate.
+- Leadership.
+- Responsibilities.
+- Reporting and accountability arrangements.
+- Official website.
+- Public contact information.
+- Relevant services and reports.
+
+Do not incorrectly classify independent offices as ministries or ordinary government departments.
+
+## F. Regulatory Authorities
+
+Create a comprehensive Regulatory Authorities directory.
+
+Include relevant institutions such as:
+
+- Capital Markets Authority.
+- Central Bank of Kenya.
+- Insurance Regulatory Authority.
+- Retirement Benefits Authority.
+- Communications Authority of Kenya.
+- Energy and Petroleum Regulatory Authority.
+- Competition Authority of Kenya.
+- Kenya Civil Aviation Authority.
+- Kenya Maritime Authority.
+- Kenya Ports Authority, correctly classified.
+- Kenya Revenue Authority.
+- Kenya Bureau of Standards.
+- National Environment Management Authority.
+- Water Services Regulatory Board.
+- Pharmacy and Poisons Board.
+- Kenya Medical Practitioners and Dentists Council.
+- Other national regulatory bodies.
+
+Group regulators according to sector:
+
+- Finance and banking.
+- Insurance and pensions.
+- Communications and technology.
+- Energy.
+- Transport and aviation.
+- Maritime.
+- Trade and competition.
+- Environment.
+- Health.
+- Education.
+- Agriculture.
+- Construction and infrastructure.
+- Professional regulation.
+
+Verify every institution's legal mandate and classification. This must be a comprehensive directory, not a limited sample.
+
+## G. Government Agencies and Authorities
+
+Create a separate category for national government agencies and public authorities.
+
+Include relevant institutions such as:
+
+- National Transport and Safety Authority (NTSA).
+- Business Registration Service (BRS).
+- Directorate of Criminal Investigations (DCI).
+- Kenya Wildlife Service (KWS).
+- National Environment Management Authority (NEMA).
+- Kenya National Highways Authority (KeNHA).
+- Kenya Urban Roads Authority (KURA).
+- Kenya Rural Roads Authority (KeRRA).
+- Kenya Airports Authority (KAA).
+- Kenya Railways Corporation.
+- Kenya National Bureau of Statistics (KNBS).
+- National Construction Authority.
+- National Industrial Training Authority.
+- National Employment Authority.
+- National Social Security Fund.
+- Social Health Authority.
+- National Health Insurance Fund information where historically relevant.
+- National Hospital Insurance Fund legacy information where applicable.
+- National Youth Service.
+- Kenya National Trading Corporation.
+- Other relevant statutory authorities and government agencies.
+
+Organise them by sector and their actual legal classification.
+
+Do not confuse an authority, regulator, government agency, state corporation and constitutional commission.
+
+## H. State Corporations and Parastatals
+
+Create a comprehensive directory of state corporations and government-owned entities.
+
+Organise them into sectors:
+
+- Finance and investment.
+- Agriculture and food security.
+- Transport and logistics.
+- Energy.
+- Water and sanitation.
+- Housing and construction.
+- Manufacturing and industrial development.
+- Tourism and hospitality.
+- Education and training.
+- Health.
+- Media and communications.
+- Infrastructure.
+- Trade and commerce.
+
+Include relevant entities such as:
+
+- Kenya Airways.
+- Kenya Power.
+- Kenya Electricity Generating Company (KenGen).
+- Kenya Pipeline Company.
+- Kenya Ports Authority.
+- Kenya Railways Corporation.
+- Kenya National Highways Authority.
+- Kenya Airports Authority.
+- Kenya Broadcasting Corporation.
+- Agricultural Finance Corporation.
+- Kenya Development Corporation.
+- Kenya Tourism Board.
+- Tourism Fund.
+- Kenya National Trading Corporation.
+- Other current state corporations and government-owned entities.
+
+Verify the current ownership, legal status and classification of each entity. Do not assume that every organisation with government involvement is a state corporation.
+
+## I. County Governments — All 47 Counties
+
+This is a major part of Governance Explorer.
+
+Create a complete interactive directory covering all 47 Kenyan counties.
+
+Every county must have its own dedicated governance profile.
+
+Include:
+
+- County name.
+- County number.
+- Governor.
+- Deputy Governor.
+- County Executive Committee Members.
+- County Secretary.
+- County departments.
+- County Public Service Board.
+- County Assembly.
+- Speaker of the County Assembly.
+- Members of County Assembly (MCAs).
+- County assembly committees.
+- Wards.
+- Sub-counties.
+- County government offices.
+- County development structures.
+- Official county website.
+- Public contacts.
+- County government services.
+
+### All 47 counties
+
+1. Mombasa
+2. Kwale
+3. Kilifi
+4. Tana River
+5. Lamu
+6. Taita-Taveta
+7. Garissa
+8. Wajir
+9. Mandera
+10. Marsabit
+11. Isiolo
+12. Meru
+13. Tharaka-Nithi
+14. Embu
+15. Kitui
+16. Machakos
+17. Makueni
+18. Nyandarua
+19. Nyeri
+20. Kirinyaga
+21. Murang'a
+22. Kiambu
+23. Turkana
+24. West Pokot
+25. Samburu
+26. Trans Nzoia
+27. Uasin Gishu
+28. Elgeyo-Marakwet
+29. Nandi
+30. Baringo
+31. Laikipia
+32. Nakuru
+33. Narok
+34. Kajiado
+35. Kericho
+36. Bomet
+37. Kakamega
+38. Vihiga
+39. Bungoma
+40. Busia
+41. Siaya
+42. Kisumu
+43. Homa Bay
+44. Migori
+45. Kisii
+46. Nyamira
+47. Nairobi City
+
+### Interactive county explorer
+
+Build:
+- An interactive map of Kenya showing all 47 counties.
+- Clickable county regions.
+- County search.
+- County profile pages.
+- County comparison.
+- County leadership directory.
+- Ward and constituency navigation.
+- County assembly information.
+- Official county government links.
+- County service links.
+
+Clicking a county must open its complete profile, not just display a name.
+
+Do not fabricate county leadership, ward boundaries, population statistics or contact details. Use verified information and display when information was last updated.
+
+## J. Constituencies, Wards and Elected Representatives
+
+Build an additional layer of representative discovery.
+
+Users must be able to navigate:
+
+Kenya → County → Constituency → Ward → Elected representative.
+
+Include:
+- Members of Parliament.
+- Senators.
+- Governors.
+- Members of County Assembly.
+- Other elected representatives where applicable.
+
+Each representative profile should contain:
+- Name.
+- Official position.
+- County.
+- Constituency or ward.
+- Political party, where verified.
+- Term of office.
+- Official institutional profile.
+- Public contact details, where available.
+- Official public communication channels.
+- Relevant responsibilities.
+
+Include historical records where reliable information is available, but clearly separate current officeholders from former officeholders.
+
+## K. National Administration and Grassroots Governance
+
+Do not stop at governors, MPs and MCAs.
+
+Build a dedicated grassroots administration section covering:
+
+- Regional and national administration structures.
+- Regional Commissioners.
+- County Commissioners.
+- Deputy County Commissioners.
+- Assistant County Commissioners.
+- Chiefs.
+- Assistant Chiefs.
+- Sub-location administration.
+- Village-level administration where officially recognised.
+- Other relevant national government administrative structures.
+
+Allow users to navigate the administrative hierarchy:
+
+National Administration → Region → County → Sub-county → Division where applicable → Location → Sub-location → Village.
+
+Show the responsible office and publicly available contact information where verified.
+
+Clearly distinguish national government administration from elected county government structures.
+
+## L. Oversight, Accountability and Public Participation
+
+Build a section showing institutions responsible for accountability, public finance oversight, ethics, human rights, public complaints and integrity.
+
+Include:
+- Auditor-General.
+- Controller of Budget.
+- Ethics and Anti-Corruption Commission.
+- Commission on Administrative Justice.
+- Kenya National Commission on Human Rights.
+- National Cohesion and Integration Commission.
+- Public Service Commission.
+- Relevant parliamentary oversight structures.
+- Other legally established oversight institutions.
+
+Add:
+- Public complaints information.
+- Official complaint submission links.
+- Public participation notices.
+- Public consultation opportunities.
+- Published audit reports.
+- Budget information.
+- Public expenditure reports.
+- Relevant accountability resources.
+
+Do not pretend to submit complaints directly to government unless a genuine authorised integration exists.
+
+---
+
+# PART 3 — INSTITUTION PROFILE PAGES
+
+Every institution must have a dedicated profile page.
+
+Create a consistent institution profile template containing:
+
+1. Official institution name.
+2. Official logo or verified institutional identity.
+3. Institution category.
+4. Legal foundation or establishing legislation.
+5. Mandate and responsibilities.
+6. Current leadership, when verified.
+7. Departments and organisational structure.
+8. Parent ministry or oversight relationship, where applicable.
+9. Official website.
+10. Official public contact details.
+11. Physical office location, where verified.
+12. Available public services.
+13. Official application and service links.
+14. Publications, reports and notices.
+15. Related institutions.
+16. Relevant complaints or accountability channels.
+
+Every external link must lead to the institution's genuine official website or an authorised government service.
+
+Do not invent websites, email addresses, telephone numbers, leadership names or official logos.
+
+Where information is unavailable, show a clear unavailable or not-yet-verified status.
+
+---
+
+# PART 4 — GOVERNANCE EXPLORER USER EXPERIENCE
+
+Create a modern, interactive experience.
+
+## Main dashboard
+
+At the top, display:
+
+**GOVERNANCE EXPLORER**
+
+Subtitle:
+
+"Explore how Kenya is governed. Discover institutions, leaders, responsibilities and public services across all levels of government."
+
+Include:
+- Prominent governance AI search.
+- Search by institution.
+- Search by officeholder.
+- Search by county.
+- Search by constituency.
+- Search by ward.
+- Search by government service.
+- Quick access to the three arms of government.
+- Quick access to constitutional commissions.
+- Quick access to county governments.
+- Quick access to government agencies.
+- Interactive Kenya governance map.
+- Recently viewed institutions.
+- Featured government institutions.
+
+## Interactive governance hierarchy
+
+Build a visual navigation system showing the relationship between:
+
+- Executive.
+- Legislature.
+- Judiciary.
+- Constitutional commissions.
+- Independent offices.
+- National government ministries and agencies.
+- County governments.
+- County assemblies.
+- National administration.
+- Grassroots administration.
+
+The user must be able to expand and explore categories without being overwhelmed.
+
+Do not falsely imply that all institutions report to the President. Represent constitutional independence, reporting relationships and legal mandates correctly.
+
+## Institution search
+
+Create a powerful searchable directory with filters for:
+
+- Institution name.
+- Institution type.
+- Sector.
+- County.
+- National or county level.
+- Ministry or parent institution.
+- Service category.
+
+Include useful search suggestions and clear results.
+
+---
+
+# PART 5 — GOVERNMENT SERVICES
+
+Government Services must be a separate citizen-facing gateway.
+
+Its purpose is not simply to explain government institutions. It must help people find the services they need.
+
+Build a practical government services marketplace/directory.
+
+## A. Service categories
+
+Create dedicated categories for:
+
+1. Identity and civil registration.
+2. Immigration and citizenship.
+3. Passports and travel documents.
+4. Business registration and licensing.
+5. Taxation and revenue.
+6. Transport and driving licences.
+7. Vehicle registration and ownership.
+8. Police clearance and security services.
+9. Courts and legal services.
+10. Land registration and property.
+11. Housing and construction.
+12. Education and examinations.
+13. Health services.
+14. Social protection and public benefits.
+15. Employment and labour services.
+16. Agriculture and livestock.
+17. Environment and wildlife.
+18. Water and sanitation.
+19. Energy and electricity.
+20. Trade and investment.
+21. County government services.
+22. Public procurement and tenders.
+23. Government payments.
+24. Public complaints and oversight.
+25. Other official government services.
+
+## B. Each service must have its own page
+
+For every service, provide:
+
+- Service name.
+- Responsible government institution.
+- Description.
+- Eligibility requirements.
+- Required documents.
+- Application procedure.
+- Official application link.
+- Official fees, only when verified.
+- Expected processing time, only when officially published.
+- Relevant physical offices.
+- Official support contacts.
+- Related services.
+- Frequently asked questions.
+
+Clearly distinguish official fees from third-party charges.
+
+Do not invent processing times, fees or eligibility requirements.
+
+## C. Service discovery
+
+Build a prominent search bar:
+
+"What government service are you looking for?"
+
+Allow people to search in natural language.
+
+Examples:
+- How do I apply for a Kenyan passport?
+- How do I register a company?
+- How do I get a police clearance certificate?
+- How do I transfer vehicle ownership?
+- How do I obtain a land search?
+- How do I apply for a driving licence?
+- How do I access government tenders?
+
+Show the relevant institution, application steps and official link.
+
+## D. Citizen service journey
+
+Create a clear service journey:
+
+Discover Service → Understand Requirements → Prepare Documents → Apply Through Official Channel → Track Where Supported → Receive Service.
+
+Do not claim that KenyaOne can process, approve or issue government documents unless a genuine authorised integration exists.
+
+Where government portals provide application tracking, link to the official tracking service.
+
+## E. KenyaOne AI Government Assistant
+
+Integrate KenyaOne AI prominently into Governance Explorer and Government Services.
+
+It must help users:
+
+- Identify the correct government institution.
+- Understand the difference between government agencies.
+- Find official service application pages.
+- Understand government responsibilities.
+- Find the correct county office.
+- Navigate government administrative structures.
+- Understand application requirements.
+- Find relevant official documents and public resources.
+- Identify where to submit a complaint.
+- Find the right official contact channel.
+
+AI responses must be grounded in verified institutional information and official sources.
+
+If the assistant cannot verify an answer, it must say so rather than inventing information.
+
+---
+
+# PART 6 — OFFICIAL LINKS, LOGOS AND DATA ACCURACY
+
+This is essential.
+
+Create a structured institutional data system rather than hardcoding incomplete lists throughout the interface.
+
+For every institution:
+- Use its correct official name.
+- Use its verified official website.
+- Use its official logo where authorised and available.
+- Record its category and legal classification.
+- Record its mandate.
+- Record its parent or oversight relationship where applicable.
+- Record its last verification date.
+- Provide an information source.
+
+Use authoritative sources, including:
+- Constitution of Kenya.
+- Kenya Law.
+- Official Presidency and government portals.
+- Official Parliament website.
+- Official Judiciary website.
+- Official commission and agency websites.
+- Official county government websites.
+- Official government publications.
+
+Do not use unofficial directories as the final authority for institutional classification or leadership.
+
+Create a verification status for every record:
+- Verified.
+- Needs review.
+- Unavailable.
+- Historical.
+
+Where leadership changes, the system must allow authorised administrators to update the information without editing application source code.
+
+---
+
+# PART 7 — ADMINISTRATIVE MANAGEMENT
+
+Create a functional Governance Explorer administration area accessible only to authorised administrators through the existing private KenyaOne admin system.
+
+Administrators must be able to:
+
+- Add institutions.
+- Edit institution profiles.
+- Update institutional logos.
+- Update official links.
+- Change institutional classifications.
+- Add and update officeholders.
+- Add county profiles.
+- Update county leadership.
+- Add constituencies and wards.
+- Update administrative structures.
+- Manage government service listings.
+- Update service requirements.
+- Update official fees and application links.
+- Publish notices and public resources.
+- Review and approve submissions.
+- View audit history.
+- Manage verification status.
+- Record sources and last verification dates.
+
+Implement role-based permissions.
+
+Every administrative change must be recorded in an audit log.
+
+Do not expose private administrative controls to ordinary public users.
+
+---
+
+# PART 8 — DESIGN AND VISUAL PRESENTATION
+
+Use KenyaOne's established premium visual identity.
+
+The Governance Explorer must look modern, authoritative, clean and easy to navigate.
+
+Use:
+- Deep charcoal/navy.
+- Warm gold and yellow accents.
+- White headings.
+- Light grey supporting text.
+- Restrained smoky Liquid Glass surfaces.
+- Subtle backdrop blur.
+- Professional institutional cards.
+- Clear visual hierarchy.
+- Interactive maps and diagrams.
+- Refined transitions and animations.
+
+Avoid:
+- Bright cyan and electric blue as dominant colours.
+- Excessive holographic effects.
+- Overloaded dashboards.
+- Overlapping sections.
+- Huge gaps between navigation bars.
+- Unorganised sidebars.
+- Tiny unreadable text.
+- Decorative buttons that do nothing.
+
+Maintain the KenyaOne primary header and the Governance secondary navigation.
+
+Ensure the dashboard layout is properly aligned and responsive.
+
+Desktop: use a well-organised left sidebar and main content area.
+
+Mobile: use a compact, usable navigation system with appropriate bottom navigation or menu controls.
+
+---
+
+# PART 9 — TECHNICAL AND FUNCTIONAL REQUIREMENTS
+
+This must be a real working application.
+
+- Use persistent database records.
+- Build reusable components.
+- Use actual institutional data.
+- Implement functional search and filters.
+- Connect navigation to real pages.
+- Implement real profile pages.
+- Connect official links.
+- Implement admin CRUD operations.
+- Enforce role-based access control.
+- Validate data before publishing.
+- Provide loading, empty and error states.
+- Ensure accessibility.
+- Ensure mobile responsiveness.
+- Avoid duplicate institutional records.
+- Preserve existing authentication and permissions.
+- Do not replace existing working integrations.
+
+Do not create fake application tracking, fake government payments or fake official integrations.
+
+If a government service cannot be integrated directly, provide a clearly labelled official external link.
+
+---
+
+# PART 10 — IMPLEMENTATION, TESTING AND DELIVERY
+
+Do not stop after generating a design or creating placeholder pages.
+
+Inspect the entire existing Governance section and implement the missing functionality.
+
+Make the actual code changes.
+
+Build and test:
+
+1. Governance Explorer homepage.
+2. Executive directory.
+3. Legislature directory.
+4. Judiciary directory.
+5. Constitutional commissions.
+6. Independent offices.
+7. Regulatory authorities.
+8. Government agencies.
+9. State corporations.
+10. All 47 county profiles.
+11. Constituencies and wards.
+12. Grassroots administration.
+13. Institution profile pages.
+14. Government Services homepage.
+15. Service category pages.
+16. Individual service pages.
+17. Governance AI assistant.
+18. Private administration dashboard.
+
+Test desktop, tablet and mobile layouts.
+
+Test search, navigation, filters, county selection, institutional profiles, official external links and administrative functions.
+
+Check that no sections overlap, no navigation bars have excessive gaps and no buttons are decorative or nonfunctional.
+
+Do not claim that all 47 counties or all government institutions are complete if only sample records have been entered.
+
+Where data remains incomplete, clearly identify the missing records and continue implementation.
+
+## FINAL ACCEPTANCE CRITERIA
+
+The task is complete only when:
+
+- Governance Explorer is a comprehensive, working national governance directory.
+- The three arms of government are properly represented.
+- Constitutional commissions and independent offices are correctly classified.
+- Regulatory authorities, agencies and state corporations are properly organised.
+- All 47 counties have dedicated governance profiles.
+- Constituencies, wards, elected representatives and grassroots administration are represented.
+- Institution profiles contain verified information and official links.
+- Government Services is a separate, functional citizen-facing section.
+- KenyaOne AI can assist users in finding institutions and services.
+- Administrators can manage and update records.
+- All pages work on desktop and mobile.
+- Existing KenyaOne functionality remains intact.
+
+**Do not give me another completion summary without evidence. Show the actual implemented pages, working navigation, populated institutional records, county profiles and functioning services. Provide the exact files changed, routes implemented, integrations completed and remaining data gaps. If anything is incomplete, continue working on it.**

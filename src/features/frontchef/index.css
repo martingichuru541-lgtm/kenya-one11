@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+/* Uniform Global Liquid Glass System */
+.liquid-glass,
+.liquid-glass-card,
+.glass-card,
+.glass-panel {
+  background: rgba(15, 23, 42, 0.5) !important;
+  backdrop-filter: blur(40px) saturate(220%) !important;
+  -webkit-backdrop-filter: blur(40px) saturate(220%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7), inset 0 1px 1.5px rgba(255, 255, 255, 0.4), 0 0 35px rgba(14, 165, 233, 0.25) !important;
+}
+
+.glass-pill {
+  background: rgba(255, 255, 255, 0.14) !important;
+  backdrop-filter: blur(28px) saturate(210%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(210%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+}

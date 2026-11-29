@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EMKAY LUXE KENYA — Elite Luxury Real Estate & Investments</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+          },
+          colors: {
+            gold: {
+              400: '#FACC15',
+              500: '#EAB308',
+              600: '#CA8A04',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: #030712; color: #F3F4F6; }
+    .font-luxury { font-family: 'Playfair Display', serif; }
+    .glass-luxury { background: rgba(17, 24, 39, 0.85); backdrop-filter: blur(20px); border: 1px solid rgba(212, 175, 55, 0.2); }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-950 text-slate-100">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-50 bg-slate-950/90 backdrop-blur-md border-b border-gold-500/20 px-4 sm:px-8 py-4 flex items-center justify-between">
+    <div class="flex items-center space-x-3">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-600 via-yellow-500 to-amber-300 p-0.5 shadow-lg flex items-center justify-center">
+        <div class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center">
+          <span class="text-gold-400 font-luxury font-black text-lg">EL</span>
+        </div>
+      </div>
+      <div>
+        <span class="text-lg font-luxury font-bold tracking-wider text-white">EMKAY LUXE</span>
+        <span class="block text-[9px] tracking-widest text-gold-400 uppercase font-semibold">KENYA EDITION</span>
+      </div>
+    </div>
+
+    <nav class="hidden md:flex items-center space-x-6 text-xs font-semibold text-slate-300">
+      <a href="#properties" class="hover:text-gold-400 transition">Properties</a>
+      <a href="#residential" class="hover:text-gold-400 transition">Residential</a>
+      <a href="#commercial" class="hover:text-gold-400 transition">Commercial</a>
+      <a href="#land" class="hover:text-gold-400 transition">Land & Plots</a>
+      <a href="#verify" class="hover:text-gold-400 transition">Tenant Verify</a>
+    </nav>
+
+    <div class="flex items-center space-x-3">
+      <button onclick="alert('Contacting EMKAY Luxe VIP Concierge: +254 712 345 678')" class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-600 to-yellow-500 text-slate-950 font-bold text-xs shadow-lg shadow-amber-500/20 hover:brightness-110 transition">
+        VIP Concierge
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative py-20 px-4 sm:px-8 overflow-hidden border-b border-slate-800">
+    <div class="absolute inset-0 z-0">
+      <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=2000&q=80" alt="Luxury Home" class="w-full h-full object-cover opacity-30 scale-105 animate-pulse duration-1000">
+      <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/80 to-transparent"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto relative z-10 text-center space-y-6">
+      <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-400 text-xs font-bold uppercase tracking-widest">
+        <span>Qatar Excellence • Localised for Kenya</span>
+      </div>
+      <h1 class="text-4xl sm:text-6xl font-luxury font-extrabold tracking-tight text-white max-w-4xl mx-auto leading-tight">
+        Exceptional Real Estate & <span class="bg-gradient-to-r from-amber-300 via-gold-400 to-amber-600 bg-clip-text text-transparent">Elite Living</span> in Kenya
+      </h1>
+      <p class="text-slate-400 max-w-2xl mx-auto text-sm sm:text-base">
+        Explore Kenya’s most coveted luxury villas in Muthaiga & Karen, beachfront penthouses in Mombasa & Diani, prime commercial towers, and verified tenancies.
+      </p>
+
+      <!-- Search Bar Widget -->
+      <div class="max-w-4xl mx-auto bg-slate-900/90 backdrop-blur-md p-4 rounded-3xl border border-gold-500/30 shadow-2xl grid grid-cols-1 sm:grid-cols-4 gap-3 mt-8">
+        <div>
+          <label class="block text-[10px] text-slate-400 uppercase font-bold text-left px-2 mb-1">County</label>
+          <select id="county-filter" class="w-full bg-slate-950 border border-slate-800 rounded-2xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-gold-500">
+            <option value="all">All 47 Counties</option>
+            <option value="nairobi">Nairobi</option>
+            <option value="mombasa">Mombasa</option>
+            <option value="kwale">Kwale (Diani)</option>
+            <option value="nakuru">Nakuru (Naivasha)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[10px] text-slate-400 uppercase font-bold text-left px-2 mb-1">Category</label>
+          <select id="category-filter" class="w-full bg-slate-950 border border-slate-800 rounded-2xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-gold-500">
+            <option value="all">All Categories</option>
+            <option value="residential">Residential Luxury</option>
+            <option value="commercial">Commercial Towers</option>
+            <option value="land">Prime Land & Plots</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[10px] text-slate-400 uppercase font-bold text-left px-2 mb-1">Budget (KES)</label>
+          <select id="price-filter" class="w-full bg-slate-950 border border-slate-800 rounded-2xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-gold-500">
+            <option value="all">Any Price</option>
+            <option value="50m">Up to KES 50M</option>
+            <option value="150m">KES 50M - 150M</option>
+            <option value="300m+">KES 300M+</option>
+          </select>
+        </div>
+        <div class="flex items-end">
+          <button onclick="filterProperties()" class="w-full py-3 rounded-2xl bg-gradient-to-r from-amber-500 to-gold-600 text-slate-950 font-extrabold text-xs shadow-lg shadow-gold-500/20 hover:brightness-110 transition">
+            Search Properties
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Properties Grid Section -->
+  <section id="properties" class="max-w-7xl mx-auto px-4 sm:px-8 py-16 flex-1 w-full space-y-8">
+    <div class="flex items-center justify-between">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-luxury font-bold text-white">Featured Luxury Portfolios</h2>
+        <p class="text-xs text-slate-400 mt-1">Curated properties verified by EMKAY Luxe Kenya & KenyaOne.</p>
+      </div>
+      <div class="text-xs text-gold-400 font-semibold">Showing 8 Elite Listings</div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="property-grid">
+      
+      <!-- Card 1 -->
+      <div class="bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-2xl hover:border-gold-500/50 transition duration-300 group flex flex-col">
+        <div class="relative h-64 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1000&q=80" alt="Muthaiga Villa" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+          <div class="absolute top-4 left-4 bg-slate-950/80 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-bold text-gold-400 border border-gold-500/30">
+            For Sale
+          </div>
+          <div class="absolute bottom-4 left-4 bg-slate-950/90 px-3 py-1.5 rounded-xl text-sm font-black text-white border border-slate-800">
+            KES 285,000,000
+          </div>
+        </div>
+        <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+          <div>
+            <div class="text-[10px] uppercase font-bold text-gold-400 mb-1">Muthaiga, Nairobi</div>
+            <h3 class="text-lg font-luxury font-bold text-white">Muthaiga Sovereign Luxury Villa</h3>
+            <p class="text-xs text-slate-400 mt-2 line-clamp-2">6 Bedrooms • 7 Bathrooms • 8,500 sq.ft • Private Swimming Pool & Bulletproof Security.</p>
+          </div>
+          <button onclick="openModal('Muthaiga Sovereign Luxury Villa', 'KES 285,000,000', 'Muthaiga, Nairobi')" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-gold-500 hover:text-slate-950 text-slate-200 text-xs font-bold transition">
+            View Elite Details
+          </button>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-2xl hover:border-gold-500/50 transition duration-300 group flex flex-col">
+        <div class="relative h-64 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1000&q=80" alt="Riverside Penthouse" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+          <div class="absolute top-4 left-4 bg-slate-950/80 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-bold text-gold-400 border border-gold-500/30">
+            For Sale
+          </div>
+          <div class="absolute bottom-4 left-4 bg-slate-950/90 px-3 py-1.5 rounded-xl text-sm font-black text-white border border-slate-800">
+            KES 95,000,000
+          </div>
+        </div>
+        <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+          <div>
+            <div class="text-[10px] uppercase font-bold text-gold-400 mb-1">Westlands, Nairobi</div>
+            <h3 class="text-lg font-luxury font-bold text-white">The Houghton Riverside Penthouse</h3>
+            <p class="text-xs text-slate-400 mt-2 line-clamp-2">4 Bedrooms • 5 Bathrooms • 4,200 sq.ft • Rooftop Infinity Plunge Pool.</p>
+          </div>
+          <button onclick="openModal('The Houghton Riverside Penthouse', 'KES 95,000,000', 'Westlands, Nairobi')" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-gold-500 hover:text-slate-950 text-slate-200 text-xs font-bold transition">
+            View Elite Details
+          </button>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-2xl hover:border-gold-500/50 transition duration-300 group flex flex-col">
+        <div class="relative h-64 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1000&q=80" alt="Nyali Mansion" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+          <div class="absolute top-4 left-4 bg-slate-950/80 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-bold text-gold-400 border border-gold-500/30">
+            Beachfront
+          </div>
+          <div class="absolute bottom-4 left-4 bg-slate-950/90 px-3 py-1.5 rounded-xl text-sm font-black text-white border border-slate-800">
+            KES 350,000,000
+          </div>
+        </div>
+        <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+          <div>
+            <div class="text-[10px] uppercase font-bold text-gold-400 mb-1">Nyali Beach, Mombasa</div>
+            <h3 class="text-lg font-luxury font-bold text-white">Nyali Beachfront Palm Oasis</h3>
+            <p class="text-xs text-slate-400 mt-2 line-clamp-2">7 Bedrooms • 8 Bathrooms • Direct Beach Access • Tropical Gardens.</p>
+          </div>
+          <button onclick="openModal('Nyali Beachfront Palm Oasis', 'KES 350,000,000', 'Nyali Beach, Mombasa')" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-gold-500 hover:text-slate-950 text-slate-200 text-xs font-bold transition">
+            View Elite Details
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Tenant Verify Integration Widget -->
+  <section id="verify" class="bg-slate-900 border-t border-slate-800 py-16 px-4 sm:px-8">
+    <div class="max-w-3xl mx-auto bg-slate-950 border border-gold-500/30 rounded-3xl p-8 shadow-2xl space-y-6 text-center">
+      <div class="inline-flex p-3 rounded-2xl bg-gold-500/10 text-gold-400 border border-gold-500/30">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+      </div>
+      <h2 class="text-2xl font-luxury font-bold text-white">KenyaOne Tenant Background Verification</h2>
+      <p class="text-slate-400 text-xs max-w-lg mx-auto">
+        Verify tenant credit scores, CRB history, and national ID credentials instantly before signing luxury lease agreements.
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-3">
+        <input type="text" id="verify-id" placeholder="Enter National ID Number (e.g. 34892104)" class="flex-1 bg-slate-900 border border-slate-800 rounded-2xl px-4 py-3 text-xs text-white focus:outline-none focus:border-gold-500">
+        <button onclick="runVerify()" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-amber-500 to-gold-600 text-slate-950 font-bold text-xs shadow-lg hover:brightness-110 transition">
+          Verify Tenant Now
+        </button>
+      </div>
+
+      <div id="verify-output" class="hidden text-left bg-slate-900 p-4 rounded-2xl border border-slate-800 text-xs space-y-2">
+        <div class="text-emerald-400 font-bold">✓ Verification Complete: Grade A+ Low Risk</div>
+        <div class="text-slate-300">CRB Status: Clear • Credit Score: 780 • Rental History: 3 Verified Past Leases with 0 Defaults</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-950 border-t border-slate-800 py-8 px-4 text-center text-xs text-slate-500">
+    <p>© 2026 EMKAY Luxe Kenya. Powered by KenyaOne Ecosystem & Qatar Blueprint Standards.</p>
+  </footer>
+
+  <script>
+    function filterProperties() {
+      alert('Filtering properties across Kenya counties...');
+    }
+    function runVerify() {
+      const id = document.getElementById('verify-id').value;
+      if(!id) { alert('Please enter a National ID number.'); return; }
+      document.getElementById('verify-output').classList.remove('hidden');
+    }
+    function openModal(title, price, location) {
+      alert('Viewing Property: ' + title + '\\nPrice: ' + price + '\\nLocation: ' + location + '\\nContact EMKAY Luxe VIP Concierge for private viewing.');
+    }
+  </script>
+</body>
+</html>

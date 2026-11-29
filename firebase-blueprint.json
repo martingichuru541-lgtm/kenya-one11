@@ -1,0 +1,113 @@
+{
+  "entities": {
+    "FarmerProfile": {
+      "title": "FarmerProfile",
+      "description": "Profile data for registered Kenyan farmers",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Unique identifier of the farmer" },
+        "fullName": { "type": "string", "description": "Full name of the farmer" },
+        "email": { "type": "string", "format": "email", "description": "Email address" },
+        "phoneNumber": { "type": "string", "description": "Kenyan mobile number for M-Pesa / SMS" },
+        "county": { "type": "string", "description": "Kenyan county of farm operations" },
+        "subCounty": { "type": "string", "description": "Sub-county locality" },
+        "acreage": { "type": "number", "description": "Approximate shamba acreage" },
+        "cooperativeName": { "type": "string", "description": "Farmer cooperative or SACCO affiliation" },
+        "createdAt": { "type": "number", "description": "Timestamp in milliseconds" }
+      },
+      "required": ["uid", "fullName", "email", "county"]
+    },
+    "HarvestRecord": {
+      "title": "HarvestRecord",
+      "description": "Individual harvest entries recorded by Kenyan farmers",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Farmer uid" },
+        "crop": { "type": "string", "description": "Crop harvested" },
+        "yieldQuantity": { "type": "number", "description": "Total harvest yield" },
+        "unit": { "type": "string", "description": "Unit of measurement (bags, kgs, crates, tonnes)" },
+        "harvestDate": { "type": "string", "description": "Date of harvest" },
+        "revenueKes": { "type": "number", "description": "Estimated or realized revenue in KES" },
+        "notes": { "type": "string", "description": "Agronomic observation or buyer notes" }
+      },
+      "required": ["userId", "crop", "yieldQuantity", "unit", "harvestDate", "revenueKes"]
+    },
+    "MarketplaceListing": {
+      "title": "MarketplaceListing",
+      "description": "Agricultural produce and input listings on the marketplace",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Listing title" },
+        "category": { "type": "string", "description": "Produce or input category" },
+        "county": { "type": "string", "description": "Origin county" },
+        "priceKes": { "type": "number", "description": "Price per unit in KES" },
+        "unit": { "type": "string", "description": "Unit of sale" },
+        "quantityAvailable": { "type": "number", "description": "Available stock quantity" },
+        "sellerId": { "type": "string", "description": "Seller user ID" },
+        "contactPhone": { "type": "string", "description": "Seller contact number" },
+        "verifiedStatus": { "type": "string", "description": "Verification tier" },
+        "createdAt": { "type": "number", "description": "Creation timestamp" }
+      },
+      "required": ["title", "category", "county", "priceKes", "unit", "sellerId"]
+    },
+    "LiveWeatherEvent": {
+      "title": "LiveWeatherEvent",
+      "description": "Real-time agro-meteorological event and farmer field ground observations",
+      "type": "object",
+      "properties": {
+        "county": { "type": "string", "description": "Kenyan county" },
+        "subCounty": { "type": "string", "description": "Sub-county locality" },
+        "eventType": { "type": "string", "description": "Class of event: Heavy Rain, Flash Flood, Frost Hazard, Drought, Hailstorm, Pest Outbreak, Optimal Spray Window, Clear Sky" },
+        "severity": { "type": "string", "enum": ["info", "warning", "critical"] },
+        "description": { "type": "string", "description": "Event telemetry and farmer observation" },
+        "reporterName": { "type": "string", "description": "Observer or Automated Station name" },
+        "reporterUid": { "type": "string", "description": "Reporter UID or automated system tag" },
+        "temperature": { "type": "number", "description": "Observed temperature in Celsius" },
+        "rainfallMm": { "type": "number", "description": "Observed rainfall in mm" },
+        "createdAt": { "type": "number", "description": "Timestamp in milliseconds" }
+      },
+      "required": ["county", "eventType", "severity", "description", "createdAt"]
+    },
+    "SavedInvestmentMatch": {
+      "title": "SavedInvestmentMatch",
+      "description": "User saved investment match profiles, value chains, and deal pipeline portfolios",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Investor or user ID" },
+        "investorName": { "type": "string", "description": "Investor or organization name" },
+        "interestArea": { "type": "string", "description": "Target value chain or sector" },
+        "budgetUSD": { "type": "number", "description": "Budget in USD equivalent" },
+        "currency": { "type": "string", "description": "Preferred currency" },
+        "riskTolerance": { "type": "string", "description": "Conservative, Balanced, or Aggressive" },
+        "targetRegion": { "type": "string", "description": "Target geographical region" },
+        "matchedCounties": { "type": "array", "items": { "type": "string" }, "description": "Matched Kenyan counties" },
+        "matchedProjectsCount": { "type": "number", "description": "Count of matched bankable projects" },
+        "indicativeIRR": { "type": "string", "description": "Average blended IRR projection" },
+        "createdAt": { "type": "number", "description": "Creation timestamp in milliseconds" }
+      },
+      "required": ["interestArea", "budgetUSD", "riskTolerance", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/farmers/{farmerId}": {
+      "schema": "FarmerProfile",
+      "description": "Stores user farmer profile documents, indexed by user UID."
+    },
+    "/harvest_records/{recordId}": {
+      "schema": "HarvestRecord",
+      "description": "Stores harvest yields and revenue records per farmer."
+    },
+    "/marketplace_listings/{listingId}": {
+      "schema": "MarketplaceListing",
+      "description": "Stores public agricultural marketplace offers and buyer requests."
+    },
+    "/live_weather_events/{eventId}": {
+      "schema": "LiveWeatherEvent",
+      "description": "Stores real-time agro-meteorological events and ground truth reports across 47 Kenyan counties."
+    },
+    "/saved_investment_matches/{matchId}": {
+      "schema": "SavedInvestmentMatch",
+      "description": "Stores customized investor match portfolios, value chains, and deal pipeline selections."
+    }
+  }
+}

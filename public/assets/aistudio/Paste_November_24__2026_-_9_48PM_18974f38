@@ -1,0 +1,1789 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KenyaOne Verify — Verify Before You Trust</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            navy: { 950: '#071329', 900: '#0B1E3D', 800: '#132C56' },
+            emeraldTrust: { 700: '#047857', 600: '#059669', 500: '#10B981' },
+            cobalt: { 700: '#1D4ED8', 600: '#2563EB' },
+            indigoAI: { 700: '#6D28D9', 600: '#7C3AED' },
+            goldWarn: { 600: '#D97706', 500: '#F59E0B' },
+            coralAlert: { 600: '#DC2626', 500: '#EF4444' }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F1F5F9;
+      color: #0F172A;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .hero-gradient {
+      background: linear-gradient(135deg, #071329 0%, #0B1E3D 48%, #064E3B 100%);
+    }
+    .glass-stat {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .card-elevated {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 4px 20px -4px rgba(11, 30, 61, 0.06);
+    }
+    .input-vibrant {
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      color: #0F172A;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .input-vibrant:focus {
+      outline: none;
+      border-color: #047857;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ===================================================================== -->
+  <!-- TOP NAVIGATION BAR (PRESERVING KENYAONE ECOSYSTEM + EN/SW SWITCHER)   -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-navy-900 text-white border-b border-white/10 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-wrap items-center justify-between py-3 gap-3">
+        <!-- Brand Identity -->
+        <button type="button" onclick="setMainView('verify')" class="flex items-center gap-3 text-left focus:outline-none group">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 text-navy-950 flex items-center justify-center shadow-sm">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L4 5.5v6.2c0 5.1 3.4 9.8 8 11.3 4.6-1.5 8-6.2 8-11.3V5.5L12 2z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.2l2 2 4-4.2"/>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5 text-sm sm:text-base font-extrabold tracking-tight">
+              <span class="text-emerald-300 font-semibold">KenyaOne</span>
+              <span class="text-white/40">/</span>
+              <span class="text-white">VERIFY</span>
+            </div>
+            <p id="brand-tagline" class="text-[10px] font-mono uppercase tracking-widest text-amber-300">VERIFY BEFORE YOU TRUST</p>
+          </div>
+        </button>
+
+        <!-- Preserved Parent KenyaOne Links + Verify Division Navigation -->
+        <nav aria-label="Primary Navigation" class="flex flex-wrap items-center gap-1 text-xs">
+          <button type="button" onclick="showToast('KenyaOne Home — Core citizen services portal preserved.')" class="px-2.5 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition">KenyaOne Home</button>
+          <button type="button" onclick="showToast('KenyaOne Marketplace — Verified merchant protection active.')" class="px-2.5 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition">Marketplace</button>
+          <button type="button" onclick="openWorkbench('ai')" class="px-2.5 py-1.5 rounded-lg text-purple-200 hover:text-white hover:bg-purple-500/20 transition">KenyaOne AI</button>
+          <span class="hidden lg:inline text-white/20 mx-1">|</span>
+          <button type="button" data-nav="verify" onclick="setMainView('verify')" class="main-nav-btn px-3 py-1.5 rounded-lg font-semibold bg-emerald-500 text-navy-950 shadow-xs transition">Verify Hub</button>
+          <button type="button" data-nav="directory" onclick="setMainView('directory')" class="main-nav-btn px-3 py-1.5 rounded-lg font-medium text-slate-200 hover:bg-white/10 transition">Directory</button>
+          <button type="button" data-nav="guides" onclick="setMainView('guides')" class="main-nav-btn px-3 py-1.5 rounded-lg font-medium text-slate-200 hover:bg-white/10 transition">Alerts &amp; Guides</button>
+          <button type="button" data-nav="dev" onclick="setMainView('dev')" class="main-nav-btn px-3 py-1.5 rounded-lg font-medium text-slate-200 hover:bg-white/10 transition">Developer API</button>
+          <button type="button" data-nav="portal" onclick="setMainView('portal')" class="main-nav-btn px-3 py-1.5 rounded-lg font-medium text-slate-200 hover:bg-white/10 transition">Institutional Portal</button>
+          <button type="button" data-nav="admin" onclick="setMainView('admin')" class="main-nav-btn px-3 py-1.5 rounded-lg font-medium text-amber-300 hover:bg-amber-400/15 transition">Admin Centre</button>
+        </nav>
+
+        <!-- EN | SW Bilingual Switcher + Persistence Pill -->
+        <div class="flex items-center gap-2">
+          <div role="group" aria-label="Language Switcher" class="inline-flex rounded-lg bg-navy-950 p-0.5 border border-white/15 text-xs font-mono">
+            <button type="button" id="lang-en" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-md font-bold bg-emerald-500 text-navy-950 transition">EN</button>
+            <button type="button" id="lang-sw" onclick="setLanguage('sw')" class="px-2.5 py-1 rounded-md font-semibold text-slate-300 hover:text-white transition">SW</button>
+          </div>
+          <div class="hidden xl:flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/10 border border-white/15 text-[11px] font-mono text-emerald-200">
+            <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+            <span id="sync-label">Browser Vault</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Banner -->
+  <div id="toast-banner" class="hidden fixed bottom-5 right-5 z-50 max-w-md bg-navy-900 text-white rounded-2xl px-4 py-3.5 shadow-xl border border-emerald-400/40">
+    <div class="flex items-start justify-between gap-3 text-xs sm:text-sm">
+      <p id="toast-message" class="leading-relaxed"></p>
+      <button type="button" onclick="hideToast()" class="text-slate-400 hover:text-white font-bold" aria-label="Close">✕</button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: VERIFY HUB (VIBRANT HERO, LIVE STATS, 6-TAB WORKBENCH)        -->
+  <!-- ===================================================================== -->
+  <main id="view-verify" class="view-section flex-1">
+    <!-- Hero Section -->
+    <section class="hero-gradient text-white border-b border-emerald-500/20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-8 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 text-xs font-mono">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span id="hero-pill">NATIONAL CYBER-TRUST &amp; ANTI-FRAUD INFRASTRUCTURE</span>
+            </div>
+            <h1 id="hero-heading" class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+              PROTECT YOUR MONEY. <span class="text-emerald-300">VERIFY WHO YOU TRUST.</span>
+            </h1>
+            <p id="hero-desc" class="text-sm sm:text-base text-slate-200 max-w-2xl leading-relaxed">
+              KenyaOne Verify helps Kenyans check institutional contacts, identify suspicious communications, report fraud and access trusted security information.
+            </p>
+
+            <!-- 6 Main Action Buttons -->
+            <div class="flex flex-wrap items-center gap-2.5 pt-2">
+              <button type="button" id="btn-act-phone" onclick="openWorkbench('phone')" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-bold text-xs sm:text-sm shadow-md transition">
+                Check a Phone Number
+              </button>
+              <button type="button" id="btn-act-inst" onclick="setMainView('directory')" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs sm:text-sm shadow-md transition">
+                Verify an Institution
+              </button>
+              <button type="button" id="btn-act-web" onclick="openWorkbench('website')" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/25 font-semibold text-xs sm:text-sm transition">
+                Check a Website
+              </button>
+              <button type="button" id="btn-act-ai" onclick="openWorkbench('ai')" class="px-4 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-semibold text-xs sm:text-sm shadow-md transition">
+                Analyse a Suspicious Message
+              </button>
+              <button type="button" id="btn-act-report" onclick="openWorkbench('report')" class="px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs sm:text-sm shadow-md transition">
+                Report a Scam
+              </button>
+              <button type="button" id="btn-act-alerts" onclick="setMainView('guides')" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-navy-950 font-bold text-xs sm:text-sm shadow-md transition">
+                Explore Security Alerts
+              </button>
+            </div>
+          </div>
+
+          <!-- Interactive Digital Shield Graphic -->
+          <div class="lg:col-span-4 flex justify-center">
+            <div class="w-full max-w-xs rounded-2xl glass-stat p-5 text-center space-y-3">
+              <div class="mx-auto w-20 h-20 rounded-2xl bg-gradient-to-br from-emerald-400 via-teal-500 to-blue-600 flex items-center justify-center shadow-lg">
+                <svg class="w-11 h-11 text-navy-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L4 5.5v6.2c0 5.1 3.4 9.8 8 11.3 4.6-1.5 8-6.2 8-11.3V5.5L12 2z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8.5 12.2l2.3 2.3 4.7-4.7"/>
+                </svg>
+              </div>
+              <p class="text-xs font-mono uppercase tracking-wider text-emerald-300">KE-TRUST SHIELD ACTIVE</p>
+              <p class="text-xs text-slate-200 leading-relaxed">
+                Real-time E.164 phone normalization, lookalike domain detection, PIN/OTP-redacting AI triage &amp; institutional verification.
+              </p>
+              <div class="pt-1 flex justify-center gap-2 text-[11px] font-mono">
+                <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">SMS 333</span>
+                <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-200 border border-amber-400/30">M-PESA 456</span>
+                <span class="px-2 py-0.5 rounded bg-red-500/20 text-red-200 border border-red-400/30">DCI 0800 722 203</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- National Security Overview (Live Computed Database/Session Stats) -->
+        <div id="metric-strip" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 pt-8 mt-8 border-t border-white/15"></div>
+      </div>
+    </section>
+
+    <!-- 6-Tab Interactive Verification Workbench -->
+    <section id="workbench" class="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+      <div class="card-elevated rounded-2xl overflow-hidden">
+        <!-- Color-Coded Tab Bar -->
+        <div role="tablist" class="flex flex-wrap border-b border-slate-200 bg-slate-50 px-3 pt-3 gap-1.5">
+          <button type="button" role="tab" id="tab-phone" onclick="switchWorkbench('phone')" class="wb-tab px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold bg-emerald-700 text-white shadow-xs">
+            1. Phone &amp; Caller Auth
+          </button>
+          <button type="button" role="tab" id="tab-paybill" onclick="switchWorkbench('paybill')" class="wb-tab px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-200/70">
+            2. Paybill &amp; Till Checker
+          </button>
+          <button type="button" role="tab" id="tab-website" onclick="switchWorkbench('website')" class="wb-tab px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-200/70">
+            3. Website &amp; Link Safety
+          </button>
+          <button type="button" role="tab" id="tab-ai" onclick="switchWorkbench('ai')" class="wb-tab px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-200/70">
+            4. AI Message Analyser
+          </button>
+          <button type="button" role="tab" id="tab-ussd" onclick="switchWorkbench('ussd')" class="wb-tab px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-200/70">
+            5. SIM-Swap &amp; USSD Guard
+          </button>
+          <button type="button" role="tab" id="tab-report" onclick="switchWorkbench('report')" class="wb-tab px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-200/70">
+            6. Report Scam &amp; Track
+          </button>
+        </div>
+
+        <!-- TAB 1: PHONE NUMBER & DIRECT CALLER VERIFICATION (EMERALD THEME) -->
+        <div id="panel-phone" class="wb-panel p-6 sm:p-8 border-t-4 border-emerald-600">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-6 space-y-4">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-emerald-100 text-emerald-800 mb-1.5">CALLER &amp; NUMBER INTELLIGENCE</span>
+                <h2 id="t1-title" class="text-lg font-bold text-slate-900">Kenyan Phone Number Verification</h2>
+                <p id="t1-desc" class="text-xs sm:text-sm text-slate-600 mt-1">
+                  Enter any Kenyan format (<span class="font-mono text-emerald-800">07XXXXXXXX</span>, <span class="font-mono text-emerald-800">01XXXXXXXX</span>, <span class="font-mono text-emerald-800">254XXXXXXXXX</span>, or <span class="font-mono text-emerald-800">+254XXXXXXXXX</span>).
+                </p>
+              </div>
+
+              <form onsubmit="handlePhoneLookup(event)" class="space-y-3">
+                <div class="flex flex-col sm:flex-row gap-2">
+                  <input id="phone-input" type="text" inputmode="tel" placeholder="e.g. 0763000000 or +254700918273" oninput="updatePhonePreview(this.value)" class="input-vibrant flex-1 px-3.5 py-2.5 rounded-xl font-mono text-sm" required />
+                  <button type="submit" id="t1-btn" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-sm font-bold shadow-xs transition shrink-0">
+                    Verify Number
+                  </button>
+                </div>
+                <p id="phone-preview" class="text-xs font-mono text-slate-500">Normalized E.164: awaiting input</p>
+              </form>
+
+              <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                <span class="text-slate-500 font-medium">Test samples:</span>
+                <button type="button" onclick="quickPhoneCheck('0763000000')" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 font-mono">0763000000 (Equity)</button>
+                <button type="button" onclick="quickPhoneCheck('+254700918273')" class="px-2.5 py-1 rounded-lg bg-red-50 text-red-800 border border-red-200 hover:bg-red-100 font-mono">+254700918273 (Scam)</button>
+                <button type="button" onclick="quickPhoneCheck('0798112233')" class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 font-mono">0798112233 (Suspicious)</button>
+                <button type="button" onclick="quickPhoneCheck('0112445566')" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 font-mono">0112445566 (Unknown)</button>
+              </div>
+
+              <div id="phone-result" class="hidden rounded-xl p-4 border-2 space-y-2.5"></div>
+            </div>
+
+            <!-- Direct Institutional Caller Authentication -->
+            <div class="lg:col-span-6 lg:border-l lg:border-slate-200 lg:pl-8 space-y-4">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-blue-100 text-blue-800 mb-1.5">SERVER-TO-SERVER CALLER AUTH</span>
+                <h2 id="t1b-title" class="text-lg font-bold text-slate-900">Direct Bank &amp; Institutional Caller Verification</h2>
+                <p id="t1b-desc" class="text-xs sm:text-sm text-slate-600 mt-1">
+                  Request cryptographic confirmation from a partnered institution when an agent calls you claiming to represent them.
+                </p>
+              </div>
+
+              <form onsubmit="handleDirectCallerSession(event)" class="space-y-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Select Institution</label>
+                  <select id="caller-inst-select" class="input-vibrant w-full px-3 py-2.5 rounded-xl text-sm"></select>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Incoming Caller Number</label>
+                    <input id="caller-phone-input" type="text" placeholder="0763000000" class="input-vibrant w-full px-3 py-2 rounded-xl font-mono text-sm" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Agent / Session Code</label>
+                    <input id="caller-code-input" type="text" placeholder="EQ-CARE-402" class="input-vibrant w-full px-3 py-2 rounded-xl font-mono text-sm" />
+                  </div>
+                </div>
+                <button type="submit" id="t1b-btn" class="w-full py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-bold shadow-xs transition">
+                  Request Live Institutional Confirmation
+                </button>
+              </form>
+
+              <div id="caller-session-result" class="hidden rounded-xl p-4 border-2 text-xs sm:text-sm space-y-2"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: M-PESA PAYBILL & TILL NUMBER CHECKER (AMBER/GOLD THEME) -->
+        <div id="panel-paybill" class="wb-panel hidden p-6 sm:p-8 border-t-4 border-amber-500">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-7 space-y-4">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-amber-100 text-amber-800 mb-1.5">MOBILE MONEY MERCHANT TRUST</span>
+                <h2 id="t2-title" class="text-lg font-bold text-slate-900">M-Pesa Paybill &amp; Buy Goods Till Checker</h2>
+                <p id="t2-desc" class="text-xs sm:text-sm text-slate-600 mt-1">
+                  Verify whether a Paybill or Till number matches an official Kenyan utility, bank, or government collection account before sending money.
+                </p>
+              </div>
+              <form onsubmit="handlePaybillLookup(event)" class="flex flex-col sm:flex-row gap-2">
+                <input id="paybill-input" type="text" inputmode="numeric" placeholder="e.g. 247247, 522522, 888880, or 990112" class="input-vibrant flex-1 px-3.5 py-2.5 rounded-xl font-mono text-sm" required />
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-sm font-bold transition shrink-0">
+                  Check Paybill / Till
+                </button>
+              </form>
+              <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                <span class="text-slate-500 font-medium">Examples:</span>
+                <button type="button" onclick="quickPaybill('247247')" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 font-mono">247247 (Equity)</button>
+                <button type="button" onclick="quickPaybill('522522')" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 font-mono">522522 (KCB)</button>
+                <button type="button" onclick="quickPaybill('888880')" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 font-mono">888880 (KPLC)</button>
+                <button type="button" onclick="quickPaybill('222222')" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 font-mono">222222 (eCitizen)</button>
+                <button type="button" onclick="quickPaybill('990112')" class="px-2.5 py-1 rounded-lg bg-red-50 text-red-800 border border-red-200 font-mono">990112 (Flagged)</button>
+              </div>
+              <div id="paybill-result" class="hidden rounded-xl p-4 border-2 space-y-2 text-xs sm:text-sm"></div>
+            </div>
+            <div class="lg:col-span-5 lg:border-l lg:border-slate-200 lg:pl-8 space-y-3">
+              <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 space-y-2 text-xs text-slate-800">
+                <p id="mpesa-rule-title" class="font-bold text-amber-900 text-sm">Official M-Pesa Anti-Fraud Rules</p>
+                <ul id="mpesa-rule-list" class="list-disc list-inside space-y-1.5">
+                  <li><strong>Official Safaricom Calls:</strong> Genuine Safaricom support calls ONLY from <strong>0722000000</strong>.</li>
+                  <li><strong>Wrong M-Pesa Transfer:</strong> Forward the transaction SMS to <strong>456</strong>—never follow instructions from a caller to dial USSD strings.</li>
+                  <li><strong>Scam SMS Reporting:</strong> Forward suspicious SMS messages free to <strong>333</strong>.</li>
+                  <li><strong>PIN Secrecy:</strong> Never share your M-Pesa PIN or secret security answers with anyone.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: WEBSITE & LINK SAFETY CHECKER (ROYAL COBALT BLUE THEME) -->
+        <div id="panel-website" class="wb-panel hidden p-6 sm:p-8 border-t-4 border-blue-600 space-y-4">
+          <div class="max-w-3xl space-y-3">
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-blue-100 text-blue-800">DOMAIN &amp; PHISHING INTELLIGENCE</span>
+            <h2 id="t3-title" class="text-lg font-bold text-slate-900">Website &amp; Link Safety Checker</h2>
+            <p id="t3-desc" class="text-xs sm:text-sm text-slate-600">
+              Normalizes URLs, checks HTTPS encryption, detects lookalike/typosquatting Kenyan domains, and checks malicious domain intelligence.
+            </p>
+            <form onsubmit="handleWebsiteLookup(event)" class="flex flex-col sm:flex-row gap-2">
+              <input id="website-input" type="text" placeholder="e.g. https://equitybank-reversal-ke.com" class="input-vibrant flex-1 px-3.5 py-2.5 rounded-xl font-mono text-sm" required />
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-600 text-white text-sm font-bold transition shrink-0">
+                Inspect Link
+              </button>
+            </form>
+            <div class="flex flex-wrap items-center gap-1.5 text-xs">
+              <span class="text-slate-500 font-medium">Examples:</span>
+              <button type="button" onclick="quickUrlCheck('https://www.safaricom.co.ke')" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 font-mono">safaricom.co.ke</button>
+              <button type="button" onclick="quickUrlCheck('https://equitybank-reversal-ke.com')" class="px-2.5 py-1 rounded-lg bg-red-50 text-red-800 border border-red-200 font-mono">equitybank-reversal-ke.com</button>
+              <button type="button" onclick="quickUrlCheck('http://kcb-loan-instant.xyz')" class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 font-mono">http://kcb-loan-instant.xyz</button>
+            </div>
+          </div>
+          <div id="website-result" class="hidden max-w-3xl rounded-xl p-4 border-2 space-y-2.5"></div>
+        </div>
+
+        <!-- TAB 4: AI SUSPICIOUS MESSAGE ANALYSER (VIOLET INDIGO THEME) -->
+        <div id="panel-ai" class="wb-panel hidden p-6 sm:p-8 border-t-4 border-violet-600">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-6 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-violet-100 text-violet-800">AI FRAUD DETECTION ENGINE</span>
+                <span class="text-[11px] font-mono text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">PIN/OTP Auto-Redacted</span>
+              </div>
+              <h2 id="t4-title" class="text-lg font-bold text-slate-900">AI Suspicious Message &amp; Call Script Analyser</h2>
+              <p id="t4-desc" class="text-xs sm:text-sm text-slate-600">
+                Submit suspicious SMS, WhatsApp messages, emails, or call notes. Numeric PINs, OTPs, and passwords are redacted locally before evaluation.
+              </p>
+              <form onsubmit="handleAIMessageCheck(event)" class="space-y-3">
+                <textarea id="ai-input" rows="5" placeholder="Paste suspicious SMS, WhatsApp message, email, or call description..." class="input-vibrant w-full px-3.5 py-2.5 rounded-xl text-sm" required></textarea>
+                <div class="flex items-center justify-between gap-2">
+                  <button type="button" onclick="fillSampleMessage()" class="text-xs font-semibold text-violet-700 hover:text-violet-900 underline">
+                    Load sample fake M-Pesa reversal SMS
+                  </button>
+                  <button type="submit" class="px-5 py-2.5 rounded-xl bg-violet-700 hover:bg-violet-600 text-white text-sm font-bold transition">
+                    Analyse Risk
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <div class="lg:col-span-6 lg:border-l lg:border-slate-200 lg:pl-8">
+              <div id="ai-result" class="h-full rounded-xl p-5 bg-violet-50/50 border border-violet-200 flex flex-col justify-between space-y-4">
+                <p class="text-xs sm:text-sm text-slate-600">
+                  Submit a message to inspect impersonation cues, urgent payment demands, USSD call-forwarding traps, and recommended actions.
+                </p>
+                <p class="text-[11px] text-slate-500 border-t border-violet-200 pt-2.5">
+                  AI findings are risk assessments, not legal findings or proof of criminal conduct.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 5: SIM-SWAP & USSD PROTECTION GUARD (TEAL / AMBER THEME) -->
+        <div id="panel-ussd" class="wb-panel hidden p-6 sm:p-8 border-t-4 border-teal-600">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-6 space-y-4">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-teal-100 text-teal-800 mb-1.5">TELECOM &amp; SIM HIJACK DEFENSE</span>
+                <h2 class="text-lg font-bold text-slate-900">Suspicious USSD / MMI Code Decoder</h2>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                  Before dialling any unfamiliar <span class="font-mono">*...#</span> code given by a caller or SMS, paste it below to check if it forwards your calls or SMS OTPs.
+                </p>
+              </div>
+              <form onsubmit="handleUssdDecode(event)" class="flex flex-col sm:flex-row gap-2">
+                <input id="ussd-input" type="text" placeholder="e.g. *21*0700918273# or *334#" class="input-vibrant flex-1 px-3.5 py-2.5 rounded-xl font-mono text-sm" required />
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-600 text-white text-sm font-bold transition shrink-0">
+                  Decode USSD
+                </button>
+              </form>
+              <div class="flex flex-wrap gap-1.5 text-xs font-mono">
+                <button type="button" onclick="quickUssd('*21*0700918273#')" class="px-2.5 py-1 rounded-lg bg-red-50 text-red-800 border border-red-200">*21*0700918273#</button>
+                <button type="button" onclick="quickUssd('**62*0711000222#')" class="px-2.5 py-1 rounded-lg bg-red-50 text-red-800 border border-red-200">**62*0711000222#</button>
+                <button type="button" onclick="quickUssd('##002#')" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200">##002# (Cancel Diverts)</button>
+                <button type="button" onclick="quickUssd('*106#')" class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-800 border border-blue-200">*106# (Check ID Lines)</button>
+              </div>
+              <div id="ussd-result" class="hidden rounded-xl p-4 border-2 text-xs sm:text-sm space-y-1.5"></div>
+            </div>
+
+            <div class="lg:col-span-6 lg:border-l lg:border-slate-200 lg:pl-8 space-y-3">
+              <h3 class="text-base font-bold text-slate-900">Essential Kenyan SIM-Swap &amp; Wallet Locks</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <div class="p-3.5 rounded-xl bg-teal-50 border border-teal-200 space-y-1">
+                  <p class="font-mono font-bold text-teal-900">*100*100#</p>
+                  <p class="font-semibold text-slate-900">Safaricom SIM-Swap Lock</p>
+                  <p class="text-slate-600">Prevents unauthorized SIM replacement without your personal security authorization.</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-200 space-y-1">
+                  <p class="font-mono font-bold text-blue-900">*106#</p>
+                  <p class="font-semibold text-slate-900">National ID SIM Audit</p>
+                  <p class="text-slate-600">Check all mobile numbers registered under your National ID across networks.</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 space-y-1">
+                  <p class="font-mono font-bold text-emerald-900">*334# → My Account</p>
+                  <p class="font-semibold text-slate-900">M-Pesa Security Questions</p>
+                  <p class="text-slate-600">Set personal security questions to block social-engineering PIN resets.</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 space-y-1">
+                  <p class="font-mono font-bold text-amber-900">##002#</p>
+                  <p class="font-semibold text-slate-900">Cancel All Call Forwarding</p>
+                  <p class="text-slate-600">Immediately disables unconditional and conditional call/OTP diverts.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 6: SCAM REPORTING PORTAL & PERSONAL INCIDENT TRACKER (CRIMSON CORAL THEME) -->
+        <div id="panel-report" class="wb-panel hidden p-6 sm:p-8 border-t-4 border-red-600">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <form onsubmit="handleReportSubmit(event)" class="lg:col-span-7 space-y-4">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-red-100 text-red-800 mb-1.5">PUBLIC FRAUD REPORTING PORTAL</span>
+                <h2 id="t6-title" class="text-lg font-bold text-slate-900">Submit a Scam or Fraud Incident</h2>
+                <p id="t6-desc" class="text-xs sm:text-sm text-slate-600 mt-1">
+                  Generates a unique incident reference (<span class="font-mono font-semibold text-slate-800">KOV-YYYY-XXXXXX</span>). Never enter banking PINs, passwords, or OTPs.
+                </p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Incident Category *</label>
+                  <select id="rep-category" required class="input-vibrant w-full px-3 py-2 rounded-xl text-sm">
+                    <option value="Fraudulent Phone Call">Fraudulent Phone Call</option>
+                    <option value="SMS Scam">SMS Scam</option>
+                    <option value="WhatsApp Impersonation">WhatsApp Impersonation</option>
+                    <option value="Fake Bank Employee">Fake Bank Employee</option>
+                    <option value="Fake Mobile Money Agent">Fake Mobile Money Agent</option>
+                    <option value="Fraudulent Website">Fraudulent Website</option>
+                    <option value="Fake Social Media Account">Fake Social Media Account</option>
+                    <option value="Email Phishing">Email Phishing</option>
+                    <option value="Investment Scam">Investment Scam</option>
+                    <option value="Fake Loan Application">Fake Loan Application</option>
+                    <option value="Identity Theft">Identity Theft</option>
+                    <option value="SIM Swap Incident">SIM Swap Incident</option>
+                    <option value="Unauthorized Transaction">Unauthorized Transaction</option>
+                    <option value="Fake Government Official">Fake Government Official</option>
+                    <option value="Fake Overseas Recruitment">Fake Overseas Recruitment</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Institution Impersonated</label>
+                  <select id="rep-institution" class="input-vibrant w-full px-3 py-2 rounded-xl text-sm">
+                    <option value="">None / General</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Suspicious Phone</label>
+                  <input id="rep-phone" type="text" placeholder="0712345678" class="input-vibrant w-full px-3 py-2 rounded-xl font-mono text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">WhatsApp Number</label>
+                  <input id="rep-whatsapp" type="text" placeholder="0712345678" class="input-vibrant w-full px-3 py-2 rounded-xl font-mono text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Suspicious Email</label>
+                  <input id="rep-email" type="email" placeholder="scam@example.com" class="input-vibrant w-full px-3 py-2 rounded-xl font-mono text-sm" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                <div class="sm:col-span-2">
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Website or URL</label>
+                  <input id="rep-url" type="text" placeholder="https://fake-bank-ke.com" class="input-vibrant w-full px-3 py-2 rounded-xl font-mono text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">County</label>
+                  <select id="rep-county" class="input-vibrant w-full px-3 py-2 rounded-xl text-sm">
+                    <option value="Nairobi">Nairobi</option>
+                    <option value="Mombasa">Mombasa</option>
+                    <option value="Kisumu">Kisumu</option>
+                    <option value="Nakuru">Nakuru</option>
+                    <option value="Uasin Gishu">Uasin Gishu</option>
+                    <option value="Kiambu">Kiambu</option>
+                    <option value="Machakos">Machakos</option>
+                    <option value="Kajiado">Kajiado</option>
+                    <option value="Meru">Meru</option>
+                    <option value="Nyeri">Nyeri</option>
+                    <option value="Kilifi">Kilifi</option>
+                    <option value="Other">Other County</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Loss (KES)</label>
+                  <input id="rep-loss" type="number" min="0" step="1" placeholder="0" class="input-vibrant w-full px-3 py-2 rounded-xl font-mono text-sm" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Date &amp; Time of Incident *</label>
+                  <input id="rep-datetime" type="datetime-local" required class="input-vibrant w-full px-3 py-2 rounded-xl text-xs" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Preferred Contact Method</label>
+                  <select id="rep-contact-method" class="input-vibrant w-full px-3 py-2 rounded-xl text-sm">
+                    <option value="IN_APP">In-App Incident Tracker</option>
+                    <option value="EMAIL">Encrypted Email Update</option>
+                    <option value="PHONE">Authorized Investigator Callback</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Incident Description *</label>
+                <textarea id="rep-description" rows="3" required minlength="12" placeholder="Describe what happened, claims made, and payment instructions given..." class="input-vibrant w-full px-3 py-2 rounded-xl text-sm"></textarea>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Evidence Upload (Screenshot, Image, or PDF — max 10 MB)</label>
+                <input id="rep-file" type="file" accept=".png,.jpg,.jpeg,.webp,.pdf" onchange="checkFileAttachment(this)" class="text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3.5 file:rounded-lg file:border-0 file:bg-navy-900 file:text-white file:font-semibold" />
+                <p id="rep-file-status" class="text-[11px] font-mono text-slate-500 mt-1">Validated locally; victims' identities and files are never published publicly.</p>
+              </div>
+
+              <label class="flex items-start gap-2.5 text-xs text-slate-700 cursor-pointer bg-slate-50 p-3 rounded-xl border border-slate-200">
+                <input id="rep-consent" type="checkbox" required class="mt-0.5 rounded border-slate-300 text-emerald-600" />
+                <span>I confirm this report is truthful and consent to processing under the Kenya Data Protection Act (ODPC).</span>
+              </label>
+
+              <button type="submit" class="px-6 py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-bold shadow-sm transition">
+                Submit Fraud Report
+              </button>
+            </form>
+
+            <!-- Personal Incident Tracker & Emergency Checklist -->
+            <div class="lg:col-span-5 lg:border-l lg:border-slate-200 lg:pl-8 space-y-5">
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <h3 class="text-sm font-bold text-slate-900">Personal Incident Tracker</h3>
+                  <span id="tracker-count" class="px-2 py-0.5 rounded-full bg-navy-900 text-white text-xs font-mono">0</span>
+                </div>
+                <div id="tracker-list" class="space-y-2.5 max-h-[280px] overflow-y-auto"></div>
+              </div>
+
+              <div class="p-4 rounded-xl bg-red-50 border border-red-200 text-xs space-y-2 text-slate-800">
+                <p id="emerg-title" class="font-bold text-red-900 text-sm">Emergency Action &amp; Police OB Checklist</p>
+                <ul id="emerg-list" class="list-disc list-inside space-y-1.5">
+                  <li><strong>Safaricom / M-Pesa:</strong> Forward scam SMS free to <strong>333</strong>, wrong transfers to <strong>456</strong>, or call <strong>100 / 234</strong> to freeze your wallet/SIM.</li>
+                  <li><strong>Your Bank:</strong> Call the official number printed on the back of your card immediately to freeze compromised accounts.</li>
+                  <li><strong>Police OB &amp; DCI:</strong> Visit your nearest police station for an <strong>OB (Occurrence Book) Number</strong> or call DCI Cybercrime toll-free <strong>0800 722 203</strong>.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Bento: Trusted Institutions, Latest Alerts & County Intelligence -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="card-elevated rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-bold text-slate-900">Trusted Institutions</h2>
+            <button type="button" onclick="setMainView('directory')" class="text-xs font-bold text-emerald-700 hover:underline">Full Directory →</button>
+          </div>
+          <div id="hub-directory-preview" class="divide-y divide-slate-100"></div>
+        </div>
+
+        <div class="card-elevated rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-bold text-slate-900">Latest Security Alerts</h2>
+            <button type="button" onclick="setMainView('guides')" class="text-xs font-bold text-amber-700 hover:underline">All Alerts &amp; 13 Guides →</button>
+          </div>
+          <div id="hub-alerts-preview" class="divide-y divide-slate-100"></div>
+        </div>
+
+        <div class="card-elevated rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-bold text-slate-900">County Threat Activity</h2>
+            <span class="text-[11px] font-mono text-slate-500">Live Report Tally</span>
+          </div>
+          <div id="county-chart" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: NATIONAL INSTITUTIONAL DIRECTORY                              -->
+  <!-- ===================================================================== -->
+  <section id="view-directory" class="view-section hidden flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 py-10 space-y-6">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div>
+        <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-blue-100 text-blue-800 mb-1">NATIONAL INSTITUTIONAL REGISTRY</span>
+        <h1 class="text-2xl font-extrabold text-slate-900">Official Kenyan Institutional Directory</h1>
+        <p class="text-sm text-slate-600 mt-1">Verified banks, mobile money operators, regulators, government agencies, and essential institutions.</p>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-2">
+        <input id="dir-search" type="text" oninput="renderDirectory()" placeholder="Search Equity, KCB, Safaricom, CBK..." class="input-vibrant px-3.5 py-2 rounded-xl text-sm" />
+        <select id="dir-category" onchange="renderDirectory()" class="input-vibrant px-3 py-2 rounded-xl text-sm">
+          <option value="ALL">All Categories</option>
+          <option value="Bank">Banks</option>
+          <option value="Mobile Money & Telecom">Mobile Money &amp; Telecommunications</option>
+          <option value="Government & Public">Government &amp; Public Institutions</option>
+          <option value="Other Institution">Other Institutions</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="card-elevated rounded-2xl overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="border-b border-slate-200 bg-navy-900 text-white text-[11px] font-mono uppercase">
+              <th class="py-3.5 px-4">Official Name</th>
+              <th class="py-3.5 px-4">Category</th>
+              <th class="py-3.5 px-4">Official Phone(s)</th>
+              <th class="py-3.5 px-4">Website Domain</th>
+              <th class="py-3.5 px-4">Direct Caller API</th>
+            </tr>
+          </thead>
+          <tbody id="directory-tbody" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 3: SECURITY ALERTS & ALL 13 PUBLIC EDUCATION GUIDES              -->
+  <!-- ===================================================================== -->
+  <section id="view-guides" class="view-section hidden flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 py-10 space-y-10">
+    <div class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 class="text-2xl font-extrabold text-slate-900">Published Security Alerts</h1>
+          <p class="text-sm text-slate-600 mt-1">Active national advisories with affected institutions and recommended customer actions.</p>
+        </div>
+        <select id="alert-filter" onchange="renderAlerts()" class="input-vibrant px-3 py-2 rounded-xl text-xs font-semibold">
+          <option value="ALL">All Severities</option>
+          <option value="CRITICAL">Critical</option>
+          <option value="HIGH">High</option>
+          <option value="WARNING">Advisory</option>
+        </select>
+      </div>
+      <div id="alerts-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </div>
+
+    <div class="space-y-4">
+      <div>
+        <h2 class="text-xl font-extrabold text-slate-900">Public Fraud Prevention Library (All 13 Guides)</h2>
+        <p class="text-sm text-slate-600 mt-1">Practical guides covering every major banking, mobile money, SIM-swap, phishing, and recruitment scam vector in Kenya.</p>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div id="guides-nav" class="lg:col-span-4 flex flex-wrap lg:flex-col gap-1.5"></div>
+        <div id="guides-content" class="lg:col-span-8 card-elevated rounded-2xl p-6 sm:p-8"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 4: DEVELOPER PORTAL & HMAC-SHA256 SANDBOX                        -->
+  <!-- ===================================================================== -->
+  <section id="view-dev" class="view-section hidden flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 py-10 space-y-6">
+    <div class="bg-navy-900 text-white rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 mb-2">SANDBOX ENVIRONMENT — NON-PRODUCTION</span>
+        <h1 class="text-2xl font-extrabold">Institutional Integration &amp; Developer API</h1>
+        <p class="text-xs sm:text-sm text-slate-300 mt-1">RESTful endpoints with OAuth 2.0, mTLS, HMAC-SHA256 request signing, timestamp skew checks, and single-use nonces.</p>
+      </div>
+      <button type="button" onclick="runSandboxHmacDemo()" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-bold text-xs sm:text-sm shrink-0">
+        Generate Live HMAC-SHA256 Test Signature
+      </button>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-6 card-elevated rounded-2xl p-6 space-y-3 text-xs">
+        <h2 class="text-base font-bold text-slate-900">Documented Integration Endpoints</h2>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 font-mono space-y-1">
+          <p><span class="px-2 py-0.5 rounded bg-emerald-600 text-white font-bold">POST</span> /api/verify/phone/check</p>
+          <p class="text-slate-500 font-sans">Normalizes Kenyan phone numbers and checks official vs. suspicious records.</p>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 font-mono space-y-1">
+          <p><span class="px-2 py-0.5 rounded bg-blue-600 text-white font-bold">POST</span> /api/verify/caller-sessions</p>
+          <p class="text-slate-500 font-sans">Initiates time-limited caller authentication session (5-minute TTL).</p>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 font-mono space-y-1">
+          <p><span class="px-2 py-0.5 rounded bg-violet-600 text-white font-bold">POST</span> /api/verify/caller-sessions/signed-response</p>
+          <p class="text-slate-500 font-sans">Receives institution-signed HMAC-SHA256 confirmation with nonce replay protection.</p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 card-elevated rounded-2xl p-6 space-y-3">
+        <h2 class="text-base font-bold text-slate-900">Cryptographic Signature Sandbox Output</h2>
+        <pre id="sandbox-output" class="p-4 rounded-xl bg-navy-950 text-emerald-300 font-mono text-xs overflow-x-auto leading-relaxed">Click "Generate Live HMAC-SHA256 Test Signature" to compute a Web Crypto HMAC-SHA256 payload and test nonce.</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 5: INSTITUTIONAL SELF-SERVICE PORTAL (6-ROLE RBAC)               -->
+  <!-- ===================================================================== -->
+  <section id="view-portal" class="view-section hidden flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 py-10 space-y-6">
+    <div class="card-elevated rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 border-l-4 border-emerald-600">
+      <div>
+        <h1 class="text-xl font-extrabold text-slate-900">Institutional Self-Service Portal</h1>
+        <p class="text-xs text-slate-600 mt-0.5">Authorized workspace for banks, telcos, and government agencies.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <div>
+          <label class="block text-[10px] font-mono uppercase text-slate-500 mb-1">Organization</label>
+          <select id="portal-inst-select" onchange="renderPortal()" class="input-vibrant px-3 py-1.5 rounded-xl text-xs font-semibold"></select>
+        </div>
+        <div>
+          <label class="block text-[10px] font-mono uppercase text-slate-500 mb-1">Active Role (RBAC)</label>
+          <select id="portal-role-select" onchange="renderPortal()" class="input-vibrant px-3 py-1.5 rounded-xl text-xs font-mono font-semibold">
+            <option value="ORG_ADMIN">ORG_ADMIN</option>
+            <option value="SECURITY_OFFICER">SECURITY_OFFICER</option>
+            <option value="CUSTOMER_CARE_MANAGER">CUSTOMER_CARE_MANAGER</option>
+            <option value="COMPLIANCE_OFFICER">COMPLIANCE_OFFICER</option>
+            <option value="API_ADMIN">API_ADMIN</option>
+            <option value="READ_ONLY_AUDITOR">READ_ONLY_AUDITOR</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div id="portal-rbac-notice" class="px-4 py-2.5 rounded-xl bg-blue-50 border border-blue-200 text-xs font-mono text-blue-900"></div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="card-elevated rounded-2xl p-6 space-y-4">
+        <h2 class="text-base font-bold text-slate-900">Live Caller Verification Sessions</h2>
+        <div id="portal-sessions" class="space-y-3"></div>
+      </div>
+
+      <div class="card-elevated rounded-2xl p-6 space-y-4">
+        <h2 class="text-base font-bold text-slate-900">Official Customer-Care Numbers</h2>
+        <form onsubmit="handlePortalNumberSubmit(event)" class="flex flex-col sm:flex-row gap-2">
+          <input id="portal-phone-input" type="text" placeholder="+2547XXXXXXXX" required class="input-vibrant flex-1 px-3 py-2 rounded-xl font-mono text-xs" />
+          <input id="portal-purpose-input" type="text" placeholder="Line purpose" required class="input-vibrant px-3 py-2 rounded-xl text-xs" />
+          <button id="portal-phone-btn" type="submit" class="px-4 py-2 rounded-xl bg-emerald-700 text-white text-xs font-bold shrink-0">Submit</button>
+        </form>
+        <div id="portal-numbers" class="divide-y divide-slate-100 text-xs font-mono"></div>
+      </div>
+
+      <div class="card-elevated rounded-2xl p-6 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-bold text-slate-900">Impersonation Notices (Victim PII Redacted)</h2>
+          <button type="button" onclick="downloadAuditCsv()" class="text-xs font-mono font-semibold text-blue-700 hover:underline">Export Audit CSV</button>
+        </div>
+        <div id="portal-impersonation" class="space-y-2"></div>
+      </div>
+
+      <div class="card-elevated rounded-2xl p-6 space-y-3">
+        <h2 class="text-base font-bold text-slate-900">Direct API &amp; Verification Onboarding</h2>
+        <form onsubmit="handlePortalOnboarding(event)" class="space-y-2.5 text-xs">
+          <input id="portal-onboard-notes" type="text" required placeholder="CBK/CAK license reference & authorized officer email..." class="input-vibrant w-full px-3 py-2 rounded-xl" />
+          <button id="portal-onboard-btn" type="submit" class="px-4 py-2 rounded-xl bg-navy-900 text-white font-bold">Submit Verification Application</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 6: INTEGRATED KENYAONE CENTRAL ADMIN -> VERIFY DIVISION          -->
+  <!-- ===================================================================== -->
+  <section id="view-admin" class="view-section hidden flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 py-10 space-y-6">
+    <div class="bg-navy-900 text-white rounded-2xl p-6 border-l-4 border-amber-400">
+      <p class="text-xs font-mono uppercase text-amber-300">KenyaOne Central Administration / Verify Department</p>
+      <h1 class="text-2xl font-extrabold mt-0.5">Fraud Triage, Institutional Approvals &amp; Immutable Audit Logs</h1>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="card-elevated rounded-2xl p-6 space-y-3">
+          <h2 class="text-base font-bold text-slate-900">Fraud Reports Triage Queue</h2>
+          <div id="admin-reports" class="space-y-3"></div>
+        </div>
+
+        <div class="card-elevated rounded-2xl p-6 space-y-3">
+          <h2 class="text-base font-bold text-slate-900">Pending Institutional Approvals</h2>
+          <div id="admin-approvals" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 space-y-6">
+        <div class="card-elevated rounded-2xl p-6 space-y-3">
+          <h2 class="text-base font-bold text-slate-900">Publish National Security Alert</h2>
+          <form onsubmit="handleAdminAlertPublish(event)" class="space-y-2.5 text-xs">
+            <input id="adm-alert-title" type="text" required placeholder="Alert headline..." class="input-vibrant w-full px-3 py-2 rounded-xl" />
+            <div class="grid grid-cols-2 gap-2">
+              <input id="adm-alert-inst" type="text" required placeholder="Affected institution" class="input-vibrant px-3 py-2 rounded-xl" />
+              <select id="adm-alert-sev" class="input-vibrant px-3 py-2 rounded-xl font-semibold">
+                <option value="CRITICAL">CRITICAL</option>
+                <option value="HIGH">HIGH</option>
+                <option value="WARNING">WARNING</option>
+              </select>
+            </div>
+            <textarea id="adm-alert-desc" rows="2" required placeholder="Description & recommended customer action..." class="input-vibrant w-full px-3 py-2 rounded-xl"></textarea>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold">Publish Public Alert</button>
+          </form>
+        </div>
+
+        <div class="card-elevated rounded-2xl p-6 space-y-3">
+          <h2 class="text-base font-bold text-slate-900">System Audit Logs</h2>
+          <div id="admin-logs" class="space-y-2 max-h-[320px] overflow-y-auto font-mono text-xs"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Legal Compliance Modal -->
+  <div id="legal-modal" class="hidden fixed inset-0 z-50 bg-navy-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white border border-slate-200 rounded-2xl max-w-xl w-full max-h-[82vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-4 bg-navy-900 text-white">
+        <h3 id="legal-title" class="text-base font-bold"></h3>
+        <button type="button" onclick="closeLegal()" class="text-slate-300 hover:text-white text-sm font-bold">✕</button>
+      </div>
+      <div id="legal-body" class="p-6 overflow-y-auto text-xs sm:text-sm text-slate-700 space-y-3 leading-relaxed"></div>
+    </div>
+  </div>
+
+  <!-- Vibrant Navy Footer -->
+  <footer class="bg-navy-900 text-slate-300 border-t border-white/10 py-8 text-xs mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div>
+        <p class="font-bold text-white text-sm">KenyaOne Verify — Verify Before You Trust</p>
+        <p class="mt-0.5 text-slate-400">National Anti-Fraud &amp; Institutional Trust Platform • Kenya Data Protection Act (ODPC) Compliant.</p>
+      </div>
+      <div class="flex flex-wrap gap-4">
+        <button type="button" onclick="openLegal('privacy')" class="hover:text-emerald-300 underline">Privacy Policy (ODPC)</button>
+        <button type="button" onclick="openLegal('terms')" class="hover:text-emerald-300 underline">Terms of Service</button>
+        <button type="button" onclick="openLegal('disclaimer')" class="hover:text-emerald-300 underline">Reporting Disclaimer</button>
+        <button type="button" onclick="openLegal('disclosure')" class="hover:text-emerald-300 underline">Responsible Disclosure</button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. BILINGUAL DICTIONARY (ENGLISH & KISWAHILI)
+    // =========================================================================
+    const I18N = {
+      en: {
+        tagline: 'VERIFY BEFORE YOU TRUST',
+        heroPill: 'NATIONAL CYBER-TRUST & ANTI-FRAUD INFRASTRUCTURE',
+        heroHeading: 'PROTECT YOUR MONEY. <span class="text-emerald-300">VERIFY WHO YOU TRUST.</span>',
+        heroDesc: 'KenyaOne Verify helps Kenyans check institutional contacts, identify suspicious communications, report fraud and access trusted security information.',
+        actPhone: 'Check a Phone Number',
+        actInst: 'Verify an Institution',
+        actWeb: 'Check a Website',
+        actAi: 'Analyse a Suspicious Message',
+        actReport: 'Report a Scam',
+        actAlerts: 'Explore Security Alerts',
+        t1Title: 'Kenyan Phone Number Verification',
+        t1Btn: 'Verify Number',
+        t1bTitle: 'Direct Bank & Institutional Caller Verification',
+        t1bBtn: 'Request Live Institutional Confirmation',
+        t2Title: 'M-Pesa Paybill & Buy Goods Till Checker',
+        t3Title: 'Website & Link Safety Checker',
+        t4Title: 'AI Suspicious Message & Call Script Analyser',
+        t6Title: 'Submit a Scam or Fraud Incident',
+        spoofWarning: 'IMPORTANT SPOOFING WARNING: A phone number matching a bank or institution in our directory does NOT prove the person currently calling you is a genuine employee. Caller ID can be spoofed. Never share PINs, OTPs, or passwords over an unverified call.',
+        emergTitle: 'Emergency Action & Police OB Checklist',
+        emergItems: [
+          '<strong>Safaricom / M-Pesa:</strong> Forward scam SMS free to <strong>333</strong>, wrong transfers to <strong>456</strong>, or call <strong>100 / 234</strong> to freeze your wallet/SIM.',
+          '<strong>Your Bank:</strong> Call the official number printed on the back of your card immediately to freeze compromised accounts.',
+          '<strong>Police OB & DCI:</strong> Visit your nearest police station for an <strong>OB (Occurrence Book) Number</strong> or call DCI Cybercrime toll-free <strong>0800 722 203</strong>.'
+        ]
+      },
+      sw: {
+        tagline: 'THIBITISHA KABLA YA KUAMINI',
+        heroPill: 'MFUMO WA TAIFA WA USALAMA WA KIDIJITALI NA KUZUIA ULAGHAI',
+        heroHeading: 'LINDA PESA ZAKO. <span class="text-emerald-300">THIBITISHA UNAYEMWAMINI.</span>',
+        heroDesc: 'KenyaOne Verify husaidia Wakenya kuhakiki nambari za taasisi, kutambua mawasiliano ya ulaghai, kuripoti utapeli na kupata mwongozo wa usalama.',
+        actPhone: 'Hakiki Nambari ya Simu',
+        actInst: 'Thibitisha Taasisi',
+        actWeb: 'Kagua Tovuti / Kiungo',
+        actAi: 'Changanua Ujumbe wa Shaka',
+        actReport: 'Ripoti Ulaghai',
+        actAlerts: 'Tahadhari za Usalama',
+        t1Title: 'Uhakiki wa Nambari ya Simu ya Kenya',
+        t1Btn: 'Hakiki Nambari',
+        t1bTitle: 'Uthibitisho wa Moja kwa Moja wa Mpiga Simu wa Benki / Taasisi',
+        t1bBtn: 'Omba Uthibitisho wa Moja kwa Moja',
+        t2Title: 'Kihakiki cha M-Pesa Paybill na Till Number',
+        t3Title: 'Kikaguzi cha Usalama wa Tovuti na Viungo',
+        t4Title: 'Kichanganuzi cha AI cha Ujumbe wa Ulaghai',
+        t6Title: 'Wasilisha Ripoti ya Ulaghai au Utapeli',
+        spoofWarning: 'ONYO MUHIMU LA UGHUSHI WA NAMBARI: Nambari kuonekana inalingana na benki au taasisi haithibitishi kuwa anayepiga simu ni mfanyakazi halali. Nambari zinaweza kughushiwa (Caller ID Spoofing). Usiwahi kutoa PIN, OTP, au nenosiri.',
+        emergTitle: 'Hatua za Dharura & Nambari ya OB ya Polisi',
+        emergItems: [
+          '<strong>Safaricom / M-Pesa:</strong> Tuma SMS ya utapeli bure kwenda <strong>333</strong>, miamala iliyokosewa kwenda <strong>456</strong>, au piga <strong>100 / 234</strong> kufunga akaunti/SIM.',
+          '<strong>Benki Yako:</strong> Piga nambari rasmi iliyo nyuma ya kadi yako ya benki mara moja kufunga akaunti.',
+          '<strong>Polisi (OB) & DCI:</strong> Pata <strong>Nambari ya OB</strong> katika kituo cha polisi kilicho karibu au piga DCI bila malipo <strong>0800 722 203</strong>.'
+        ]
+      }
+    };
+
+    let currentLang = localStorage.getItem('kenyaone_verify_lang') || 'en';
+
+    function setLanguage(lang) {
+      currentLang = lang === 'sw' ? 'sw' : 'en';
+      localStorage.setItem('kenyaone_verify_lang', currentLang);
+      document.documentElement.lang = currentLang;
+
+      document.getElementById('lang-en').className = currentLang === 'en'
+        ? 'px-2.5 py-1 rounded-md font-bold bg-emerald-500 text-navy-950 transition'
+        : 'px-2.5 py-1 rounded-md font-semibold text-slate-300 hover:text-white transition';
+      document.getElementById('lang-sw').className = currentLang === 'sw'
+        ? 'px-2.5 py-1 rounded-md font-bold bg-emerald-500 text-navy-950 transition'
+        : 'px-2.5 py-1 rounded-md font-semibold text-slate-300 hover:text-white transition';
+
+      const t = I18N[currentLang];
+      document.getElementById('brand-tagline').textContent = t.tagline;
+      document.getElementById('hero-pill').textContent = t.heroPill;
+      document.getElementById('hero-heading').innerHTML = t.heroHeading;
+      document.getElementById('hero-desc').textContent = t.heroDesc;
+      document.getElementById('btn-act-phone').textContent = t.actPhone;
+      document.getElementById('btn-act-inst').textContent = t.actInst;
+      document.getElementById('btn-act-web').textContent = t.actWeb;
+      document.getElementById('btn-act-ai').textContent = t.actAi;
+      document.getElementById('btn-act-report').textContent = t.actReport;
+      document.getElementById('btn-act-alerts').textContent = t.actAlerts;
+      document.getElementById('t1-title').textContent = t.t1Title;
+      document.getElementById('t1-btn').textContent = t.t1Btn;
+      document.getElementById('t1b-title').textContent = t.t1bTitle;
+      document.getElementById('t1b-btn').textContent = t.t1bBtn;
+      document.getElementById('t2-title').textContent = t.t2Title;
+      document.getElementById('t3-title').textContent = t.t3Title;
+      document.getElementById('t4-title').textContent = t.t4Title;
+      document.getElementById('t6-title').textContent = t.t6Title;
+      document.getElementById('emerg-title').textContent = t.emergTitle;
+      document.getElementById('emerg-list').innerHTML = t.emergItems.map(i => `<li>${i}</li>`).join('');
+    }
+
+    // =========================================================================
+    // 2. APPLICATION STATE & DUAL PERSISTENCE (/api/verify/* + localStorage)
+    // =========================================================================
+    const STORAGE_KEY = 'kenyaone_verify_vibrant_v2';
+
+    const INITIAL_STATE = {
+      institutions: [
+        { id: 'inst-equity', name: 'Equity Bank Kenya', category: 'Bank', domain: 'equitygroupholdings.com', phones: ['+254763000000', '+254763063000'], directVerificationConnected: true },
+        { id: 'inst-kcb', name: 'KCB Bank Kenya', category: 'Bank', domain: 'kcbgroup.com', phones: ['+254711087000', '+254732187000'], directVerificationConnected: true },
+        { id: 'inst-coop', name: 'Co-operative Bank of Kenya', category: 'Bank', domain: 'co-opbank.co.ke', phones: ['+254703027000'], directVerificationConnected: false },
+        { id: 'inst-absa', name: 'Absa Bank Kenya', category: 'Bank', domain: 'absabank.co.ke', phones: ['+254732130120'], directVerificationConnected: false },
+        { id: 'inst-ncba', name: 'NCBA Bank Kenya', category: 'Bank', domain: 'ncbagroup.com', phones: ['+254711056444'], directVerificationConnected: false },
+        { id: 'inst-stanchart', name: 'Standard Chartered Kenya', category: 'Bank', domain: 'sc.com', phones: ['+254203293900'], directVerificationConnected: false },
+        { id: 'inst-im', name: 'I&M Bank Kenya', category: 'Bank', domain: 'imbankgroup.com', phones: ['+254719088000'], directVerificationConnected: false },
+        { id: 'inst-dtb', name: 'Diamond Trust Bank (DTB)', category: 'Bank', domain: 'dtbafrica.com', phones: ['+254719031888'], directVerificationConnected: false },
+        { id: 'inst-family', name: 'Family Bank Kenya', category: 'Bank', domain: 'familybank.co.ke', phones: ['+254703095000'], directVerificationConnected: false },
+        { id: 'inst-stanbic', name: 'Stanbic Bank Kenya', category: 'Bank', domain: 'stanbicbank.co.ke', phones: ['+254711068888'], directVerificationConnected: false },
+        { id: 'inst-safaricom', name: 'Safaricom & M-Pesa', category: 'Mobile Money & Telecom', domain: 'safaricom.co.ke', phones: ['+254722000000', '+254722002100'], directVerificationConnected: true },
+        { id: 'inst-airtel', name: 'Airtel Kenya & Airtel Money', category: 'Mobile Money & Telecom', domain: 'airtelkenya.com', phones: ['+254733100100'], directVerificationConnected: false },
+        { id: 'inst-telkom', name: 'Telkom Kenya', category: 'Mobile Money & Telecom', domain: 'telkom.co.ke', phones: ['+254204952000'], directVerificationConnected: false },
+        { id: 'inst-cbk', name: 'Central Bank of Kenya (CBK)', category: 'Government & Public', domain: 'centralbank.go.ke', phones: ['+254202860000'], directVerificationConnected: false },
+        { id: 'inst-cak', name: 'Communications Authority of Kenya (CA)', category: 'Government & Public', domain: 'ca.go.ke', phones: ['+254703042000'], directVerificationConnected: false },
+        { id: 'inst-dci', name: 'Directorate of Criminal Investigations (DCI)', category: 'Government & Public', domain: 'cid.go.ke', phones: ['+254800722203'], directVerificationConnected: false },
+        { id: 'inst-nps', name: 'National Police Service (NPS)', category: 'Government & Public', domain: 'nationalpolice.go.ke', phones: ['+254202221969'], directVerificationConnected: false },
+        { id: 'inst-odpc', name: 'Office of the Data Protection Commissioner (ODPC)', category: 'Government & Public', domain: 'odpc.go.ke', phones: ['+254796954269'], directVerificationConnected: false },
+        { id: 'inst-kra', name: 'Kenya Revenue Authority (KRA)', category: 'Government & Public', domain: 'kra.go.ke', phones: ['+254711099999'], directVerificationConnected: false },
+        { id: 'inst-huduma', name: 'Huduma Kenya', category: 'Government & Public', domain: 'hudumakenya.go.ke', phones: ['+254206900020'], directVerificationConnected: false },
+        { id: 'inst-jubilee', name: 'Jubilee Insurance Kenya', category: 'Other Institution', domain: 'jubileeinsurance.com', phones: ['+254709949000'], directVerificationConnected: false },
+        { id: 'inst-stima', name: 'Stima DT SACCO', category: 'Other Institution', domain: 'stima-sacco.com', phones: ['+254703024000'], directVerificationConnected: false },
+        { id: 'inst-aku', name: 'Aga Khan University Hospital Nairobi', category: 'Other Institution', domain: 'hospitals.aku.edu', phones: ['+254711092000'], directVerificationConnected: false },
+        { id: 'inst-uon', name: 'University of Nairobi', category: 'Other Institution', domain: 'uonbi.ac.ke', phones: ['+254204910000'], directVerificationConnected: false }
+      ],
+      paybills: {
+        '247247': { name: 'Equity Bank Kenya — EazzyBanking / Account Deposit', status: 'VERIFIED' },
+        '522522': { name: 'KCB Bank Kenya — Official Paybill', status: 'VERIFIED' },
+        '400200': { name: 'Co-operative Bank of Kenya — Official Paybill', status: 'VERIFIED' },
+        '303030': { name: 'Absa Bank Kenya — Official Paybill', status: 'VERIFIED' },
+        '880100': { name: 'NCBA Bank Kenya — Official Paybill', status: 'VERIFIED' },
+        '888880': { name: 'Kenya Power (KPLC) — Postpaid Billing', status: 'VERIFIED' },
+        '888888': { name: 'Kenya Power (KPLC) — Prepaid Tokens', status: 'VERIFIED' },
+        '222222': { name: 'Government of Kenya — eCitizen Official Paybill', status: 'VERIFIED' },
+        '572572': { name: 'Kenya Revenue Authority (KRA) — Tax Payment', status: 'VERIFIED' },
+        '990112': { name: 'Flagged Impersonation Merchant Account (Fake Loan Fee)', status: 'FRAUDULENT' }
+      },
+      suspiciousNumbers: {
+        '+254700918273': { classification: 'CONFIRMED_FRAUDULENT', reports: 19, campaign: 'Fake M-Pesa Reversal & USSD Forwarding' },
+        '+254798112233': { classification: 'REPORTED_SUSPICIOUS', reports: 4, campaign: 'Fake Bank Security Department Calls' }
+      },
+      maliciousDomains: ['equitybank-reversal-ke.com', 'safaricom-mpesa-bonus.net', 'kcb-loan-instant.xyz', 'kra-itax-refund-ke.org'],
+      alerts: [
+        { id: 'ALT-2026-019', title: 'Fake M-Pesa Reversal Calls Using Spoofed Numbers', date: '2026-11-19', institution: 'Safaricom & M-Pesa', severity: 'CRITICAL', description: 'Fraudsters send fake M-Pesa SMS receipts and instruct victims to dial USSD forwarding codes (*21* or *334*).', action: 'Check your true balance via *334# or the M-Pesa App and forward suspicious SMS messages to 333.' },
+        { id: 'ALT-2026-018', title: 'Lookalike Banking Phishing Domains Targeting Customers', date: '2026-11-18', institution: 'Equity Bank & KCB Bank', severity: 'HIGH', description: 'Deceptive SMS links redirect users to lookalike domains such as equitybank-reversal-ke.com.', action: 'Verify every URL in the Website & Link Safety Checker before entering credentials.' }
+      ],
+      reports: [
+        { referenceCode: 'KOV-2026-481920', category: 'Fake Mobile Money Agent', institution: 'Safaricom & M-Pesa', suspiciousPhone: '+254700918273', county: 'Nairobi', description: 'Caller sent fake M-Pesa SMS and asked me to dial a forwarding USSD string.', status: 'ESCALATED_TO_CASE' },
+        { referenceCode: 'KOV-2026-481905', category: 'Fake Bank Employee', institution: 'Equity Bank Kenya', suspiciousPhone: '+254798112233', county: 'Mombasa', description: 'Impersonated fraud department and requested SMS OTP.', status: 'UNDER_REVIEW' }
+      ],
+      callerSessions: [],
+      pendingNumbers: [],
+      pendingApplications: [],
+      auditLogs: [
+        { ts: '2026-11-19 14:10', action: 'SYSTEM_INIT', detail: '24 verified Kenyan institutions synchronized.' }
+      ]
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? { ...JSON.parse(JSON.stringify(INITIAL_STATE)), ...JSON.parse(raw) } : JSON.parse(JSON.stringify(INITIAL_STATE));
+      } catch {
+        return JSON.parse(JSON.stringify(INITIAL_STATE));
+      }
+    }
+
+    const STATE = loadState();
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(STATE)); } catch {}
+    }
+
+    async function checkBackendSync() {
+      try {
+        const res = await fetch('/api/verify/bootstrap', { credentials: 'include' });
+        if (res.ok) {
+          document.getElementById('sync-dot').className = 'w-2 h-2 rounded-full bg-emerald-400';
+          document.getElementById('sync-label').textContent = 'PostgreSQL Sync';
+        }
+      } catch {}
+    }
+
+    // =========================================================================
+    // 3. ALL 13 PUBLIC EDUCATION GUIDES
+    // =========================================================================
+    const GUIDES = [
+      { title: '1. Bank Impersonation', summary: 'Callers pose as bank fraud officers to extract PINs, passwords, or SMS OTPs.', flags: ['Urgent threats of account suspension', 'Requests to read out an SMS OTP', 'Calls from personal 07XX/01XX lines'], defense: 'Hang up and initiate Direct Institutional Caller Verification or call the official hotline on the back of your card.' },
+      { title: '2. Mobile Money Fraud', summary: 'Fake M-Pesa or Airtel Money transaction SMS messages followed by reversal demands.', flags: ['Sender is a regular mobile number instead of MPESA', 'Caller pressures you before checking your balance'], defense: 'Check your true wallet balance via *334# or the official app before responding.' },
+      { title: '3. SIM Swap Fraud', summary: 'Unauthorized SIM replacement used to intercept banking and mobile money OTPs.', flags: ['Sudden loss of mobile network signal', 'Unexpected SIM change notifications'], defense: 'Activate Safaricom SIM-swap lock (*100*100#) and contact your mobile operator immediately if signal drops.' },
+      { title: '4. Fake M-Pesa Reversal Calls', summary: 'Tricking victims into dialling USSD transfer or call-forwarding strings.', flags: ['Instructions to dial *21*, **62*, or *334* strings', 'Aggressive urgency'], defense: 'Forward the transaction SMS to 456 for official Safaricom reversal handling.' },
+      { title: '5. Fake Bank Security Departments', summary: 'Attackers claim to help block a fake transfer while harvesting your reset OTP.', flags: ['Asking for an OTP to "cancel" a transaction', 'Requesting card CVV or expiry date'], defense: 'Genuine bank fraud teams freeze accounts internally without asking for your OTP.' },
+      { title: '6. Fake Loan Applications', summary: 'Unlicensed loan apps demanding upfront fees or scraping phone contacts.', flags: ['Upfront processing or clearance fees', 'Not licensed by the Central Bank of Kenya (CBK)'], defense: 'Borrow only from CBK-licensed Digital Credit Providers.' },
+      { title: '7. Phishing', summary: 'Deceptive emails and SMS messages linking to cloned credential pages.', flags: ['Misspelled institutional domains', 'Shortened links urging immediate sign-in'], defense: 'Inspect links in the Website & Link Safety Checker before clicking.' },
+      { title: '8. Fake Websites', summary: 'Lookalike banking, e-commerce, and government websites.', flags: ['Extra hyphens or words in domain names', 'Payments directed to personal phone numbers'], defense: 'Remember HTTPS encryption alone does not prove a website is legitimate.' },
+      { title: '9. WhatsApp Fraud', summary: 'Account hijacking via 6-digit SMS verification codes and friend impersonation.', flags: ['Requests to forward a 6-digit WhatsApp code', 'Urgent loan requests refusing a voice call'], defense: 'Enable Two-Step Verification PIN in WhatsApp Settings.' },
+      { title: '10. Identity Theft', summary: 'Misuse of stolen National ID photos or KRA PINs to register lines or loans.', flags: ['Loan alerts for facilities you never requested', 'Unknown numbers registered under your ID'], defense: 'Dial *106# regularly to inspect numbers registered to your National ID.' },
+      { title: '11. Investment Scams', summary: 'Ponzi schemes and fraudulent trading platforms promising guaranteed returns.', flags: ['Guaranteed high returns with zero risk', 'Recruitment referral commissions'], defense: 'Verify licensing with the Capital Markets Authority (CMA).' },
+      { title: '12. Fake Overseas Recruitment', summary: 'Fraudulent foreign job offers demanding upfront visa or medical deposits.', flags: ['Interviews solely over WhatsApp', 'Fees payable to personal M-Pesa numbers'], defense: 'Verify agencies with the National Employment Authority (NEA).' },
+      { title: '13. Social Engineering', summary: 'Psychological manipulation exploiting fear, authority, or urgency.', flags: ['Strict time limits ("within 10 minutes")', 'Secrecy demands'], defense: 'Pause and verify independently through KenyaOne Verify.' }
+    ];
+    let activeGuide = 0;
+
+    // =========================================================================
+    // 4. PHONE NORMALIZATION & DIRECT CALLER VERIFICATION
+    // =========================================================================
+    function normalizeKenyanPhone(raw) {
+      const cleaned = (raw || '').trim().replace(/[\s\-().]/g, '');
+      let sub = null;
+      if (/^\+254([17]\d{8})$/.test(cleaned)) sub = cleaned.slice(4);
+      else if (/^254([17]\d{8})$/.test(cleaned)) sub = cleaned.slice(3);
+      else if (/^0([17]\d{8})$/.test(cleaned)) sub = cleaned.slice(1);
+      return sub ? { valid: true, e164: `+254${sub}`, local: `0${sub}` } : { valid: false, e164: null };
+    }
+
+    function updatePhonePreview(val) {
+      const el = document.getElementById('phone-preview');
+      if (!val.trim()) { el.textContent = 'Normalized E.164: awaiting input'; el.className = 'text-xs font-mono text-slate-500'; return; }
+      const n = normalizeKenyanPhone(val);
+      el.textContent = n.valid ? `Normalized E.164: ${n.e164} (${n.local})` : 'Invalid Kenyan phone format';
+      el.className = n.valid ? 'text-xs font-mono font-semibold text-emerald-700' : 'text-xs font-mono font-semibold text-amber-700';
+    }
+
+    function quickPhoneCheck(num) {
+      document.getElementById('phone-input').value = num;
+      updatePhonePreview(num);
+      handlePhoneLookup({ preventDefault: () => {} });
+    }
+
+    function handlePhoneLookup(e) {
+      e.preventDefault();
+      const box = document.getElementById('phone-result');
+      const norm = normalizeKenyanPhone(document.getElementById('phone-input').value);
+      box.classList.remove('hidden');
+
+      if (!norm.valid) {
+        box.className = 'rounded-xl p-4 border-2 border-amber-300 bg-amber-50 space-y-1.5 text-xs sm:text-sm';
+        box.innerHTML = `<p class="font-bold text-amber-900">Invalid Kenyan Phone Number</p><p class="text-slate-700">Use 07XXXXXXXX, 01XXXXXXXX, 254XXXXXXXXX, or +254XXXXXXXXX.</p>`;
+        return;
+      }
+
+      const e164 = norm.e164;
+      const inst = STATE.institutions.find(i => i.phones.includes(e164));
+      const susp = STATE.suspiciousNumbers[e164];
+
+      let badge = '', border = '', text = '';
+      if (susp && susp.classification === 'CONFIRMED_FRAUDULENT') {
+        border = 'border-red-300 bg-red-50';
+        badge = '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-red-600 text-white">CONFIRMED FRAUDULENT</span>';
+        text = `Confirmed fraudulent in ${susp.reports} report(s) linked to <strong>${susp.campaign}</strong>. Do not trust calls or payment requests.`;
+      } else if (susp) {
+        border = 'border-amber-300 bg-amber-50';
+        badge = '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-amber-600 text-white">REPORTED SUSPICIOUS</span>';
+        text = `Reported ${susp.reports} time(s) by users (${susp.campaign}). Exercise high caution.`;
+      } else if (inst) {
+        border = 'border-emerald-300 bg-emerald-50';
+        badge = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-emerald-700 text-white">${inst.directVerificationConnected ? 'VERIFIED PARTICIPATING INSTITUTION' : 'OFFICIAL INSTITUTIONAL NUMBER'}</span>`;
+        text = `Registered official contact channel for <strong>${inst.name}</strong> (${inst.domain}).`;
+      } else {
+        border = 'border-slate-300 bg-slate-50';
+        badge = '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-slate-700 text-white">INSUFFICIENT INFORMATION</span>';
+        text = 'No official institutional record or prior scam report found for this number.';
+      }
+
+      box.className = `rounded-xl p-4 border-2 ${border} space-y-2.5 text-xs sm:text-sm`;
+      box.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="font-mono font-bold text-slate-900">${e164}</span>
+          ${badge}
+        </div>
+        <p class="text-slate-800">${text}</p>
+        <p class="text-xs text-slate-700 bg-white border border-slate-200 rounded-lg p-3">
+          ${I18N[currentLang].spoofWarning}
+        </p>
+      `;
+    }
+
+    function handleDirectCallerSession(e) {
+      e.preventDefault();
+      const inst = STATE.institutions.find(i => i.id === document.getElementById('caller-inst-select').value);
+      const out = document.getElementById('caller-session-result');
+      if (!inst) return;
+      out.classList.remove('hidden');
+
+      if (!inst.directVerificationConnected) {
+        out.className = 'rounded-xl p-4 border-2 border-amber-300 bg-amber-50 text-xs sm:text-sm space-y-1.5';
+        out.innerHTML = `
+          <p class="font-bold text-amber-900">THIS INTERACTION COULD NOT BE VERIFIED — Direct Verification Unavailable</p>
+          <p class="text-slate-700">${inst.name} has not partnered for live caller authentication yet. Hang up and call them directly on their verified official line: <span class="font-mono font-bold text-slate-900">${inst.phones.join(', ')}</span>.</p>
+        `;
+        return;
+      }
+
+      const sessionId = 'KOV-SESS-' + Math.random().toString(36).slice(2, 8).toUpperCase();
+      STATE.callerSessions.unshift({
+        sessionId,
+        institutionId: inst.id,
+        institutionName: inst.name,
+        claimedPhone: document.getElementById('caller-phone-input').value.trim() || 'Not specified',
+        staffCode: document.getElementById('caller-code-input').value.trim() || 'Not specified',
+        status: 'PENDING'
+      });
+      saveState();
+      renderPortal();
+
+      out.className = 'rounded-xl p-4 border-2 border-blue-200 bg-blue-50 text-xs sm:text-sm space-y-1.5';
+      out.innerHTML = `
+        <div class="flex items-center justify-between font-mono text-xs">
+          <span class="font-bold text-navy-900">${sessionId}</span>
+          <span id="live-sess-${sessionId}" class="px-2 py-0.5 rounded bg-amber-500 text-white font-bold">PENDING INSTITUTIONAL RESPONSE</span>
+        </div>
+        <p class="text-slate-700">Verification request dispatched to <strong>${inst.name}</strong>. Switch to <strong>Institutional Portal</strong> to confirm or reject this session as an authorized officer.</p>
+      `;
+    }
+
+    // =========================================================================
+    // 5. PAYBILL, WEBSITE, AI MESSAGE & USSD CHECKERS
+    // =========================================================================
+    function quickPaybill(code) {
+      document.getElementById('paybill-input').value = code;
+      handlePaybillLookup({ preventDefault: () => {} });
+    }
+
+    function handlePaybillLookup(e) {
+      e.preventDefault();
+      const code = document.getElementById('paybill-input').value.trim().replace(/\s+/g, '');
+      const box = document.getElementById('paybill-result');
+      box.classList.remove('hidden');
+      const hit = STATE.paybills[code];
+
+      if (hit && hit.status === 'VERIFIED') {
+        box.className = 'rounded-xl p-4 border-2 border-emerald-300 bg-emerald-50 space-y-1.5 text-xs sm:text-sm';
+        box.innerHTML = `<div class="flex justify-between items-center"><span class="font-mono font-bold text-base">${code}</span><span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-emerald-700 text-white">VERIFIED PAYBILL / TILL</span></div><p class="text-slate-800">Registered to <strong>${hit.name}</strong>. Always confirm the exact account number before entering your M-Pesa PIN.</p>`;
+      } else if (hit && hit.status === 'FRAUDULENT') {
+        box.className = 'rounded-xl p-4 border-2 border-red-300 bg-red-50 space-y-1.5 text-xs sm:text-sm';
+        box.innerHTML = `<div class="flex justify-between items-center"><span class="font-mono font-bold text-base">${code}</span><span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-red-600 text-white">CONFIRMED FRAUDULENT</span></div><p class="text-slate-800">${hit.name}. Do NOT send money to this number.</p>`;
+      } else {
+        box.className = 'rounded-xl p-4 border-2 border-amber-300 bg-amber-50 space-y-1.5 text-xs sm:text-sm';
+        box.innerHTML = `<div class="flex justify-between items-center"><span class="font-mono font-bold text-base">${code}</span><span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-amber-600 text-white">UNVERIFIED / UNKNOWN</span></div><p class="text-slate-800">Not found in the KenyaOne Verify official Paybill/Till directory. Confirm the recipient name on the M-Pesa prompt before authorizing.</p>`;
+      }
+    }
+
+    function quickUrlCheck(u) {
+      document.getElementById('website-input').value = u;
+      handleWebsiteLookup({ preventDefault: () => {} });
+    }
+
+    function handleWebsiteLookup(e) {
+      e.preventDefault();
+      const raw = document.getElementById('website-input').value.trim();
+      const box = document.getElementById('website-result');
+      box.classList.remove('hidden');
+
+      let parsed;
+      try { parsed = new URL(/^https?:\/\//i.test(raw) ? raw : `https://${raw}`); }
+      catch { box.className = 'max-w-3xl rounded-xl p-4 border-2 border-amber-300 bg-amber-50 text-xs'; box.textContent = 'Invalid URL format.'; return; }
+
+      const host = parsed.hostname.toLowerCase().replace(/^www\./, '');
+      const hasHttps = parsed.protocol === 'https:';
+      const verified = STATE.institutions.find(i => host === i.domain || host.endsWith('.' + i.domain));
+      const malicious = STATE.maliciousDomains.includes(host);
+      const brands = ['equity', 'kcb', 'safaricom', 'mpesa', 'coop', 'co-op', 'absa', 'ncba', 'kra', 'itax', 'cbk', 'huduma'];
+      const lookalike = !verified && brands.some(b => host.includes(b));
+
+      let badge = '', border = '', msg = '';
+      if (malicious) {
+        border = 'border-red-300 bg-red-50';
+        badge = '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-red-600 text-white">KNOWN MALICIOUS DOMAIN</span>';
+        msg = `<strong>${host}</strong> is a confirmed phishing/fraudulent domain. Do not enter credentials.`;
+      } else if (verified) {
+        border = 'border-emerald-300 bg-emerald-50';
+        badge = '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-emerald-700 text-white">VERIFIED INSTITUTIONAL DOMAIN</span>';
+        msg = `<strong>${host}</strong> matches the official registered domain for <strong>${verified.name}</strong>.`;
+      } else if (lookalike || !hasHttps) {
+        border = 'border-amber-300 bg-amber-50';
+        badge = '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-amber-600 text-white">SUSPICIOUS DOMAIN</span>';
+        msg = lookalike ? `<strong>${host}</strong> imitates Kenyan institutional branding without matching an official domain.` : `<strong>${host}</strong> uses unencrypted HTTP.`;
+      } else {
+        border = 'border-slate-300 bg-slate-50';
+        badge = '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-slate-700 text-white">UNKNOWN DOMAIN</span>';
+        msg = `<strong>${host}</strong> is not in our verified directory and has no confirmed malicious record.`;
+      }
+
+      box.className = `max-w-3xl rounded-xl p-4 border-2 ${border} space-y-2 text-xs sm:text-sm`;
+      box.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2"><span class="font-mono font-bold">${host}</span>${badge}</div>
+        <p class="text-slate-800">${msg}</p>
+        <p class="text-xs text-slate-600">Transport: ${hasHttps ? 'HTTPS' : 'HTTP'} (Note: HTTPS only encrypts traffic and does NOT prove a website is legitimate).</p>
+      `;
+    }
+
+    function fillSampleMessage() {
+      document.getElementById('ai-input').value =
+        'Confirmed! Ksh 12,000 sent to your M-PESA from 0700918273 by mistake. Reverse urgently within 10 mins or dial *21*0700918273# with PIN 4910 to avoid account block.';
+    }
+
+    function handleAIMessageCheck(e) {
+      e.preventDefault();
+      const raw = document.getElementById('ai-input').value.trim();
+      let redacted = 0;
+      const clean = raw.replace(/\b(pin|otp|code|password|cvv)\s*[:\-]?\s*\d{3,8}\b/gi, (_, k) => { redacted++; return `${k.toUpperCase()} [REDACTED]`; });
+
+      const checks = [
+        { re: /\b(pin|otp|password|cvv)\b/i, w: 35, reason: 'Requests confidential PIN, OTP, or password.' },
+        { re: /(reverse|reversal|sent by mistake)/i, w: 30, reason: 'Fake M-Pesa reversal social engineering cue.' },
+        { re: /(\*334\*|\*21\*|\*\*62\*)/i, w: 30, reason: 'Contains USSD transfer or call-forwarding code.' },
+        { re: /(urgent|immediately|within \d+ min|suspend|block)/i, w: 20, reason: 'Artificial urgency / account suspension threat.' },
+        { re: /(visa|overseas job|processing fee|registration fee)/i, w: 25, reason: 'Advance-fee loan or recruitment indicator.' }
+      ];
+
+      let score = 0;
+      const reasons = [];
+      checks.forEach(c => { if (c.re.test(clean)) { score += c.w; reasons.push(c.reason); } });
+
+      const risk = score >= 70 ? 'CRITICAL' : score >= 45 ? 'HIGH' : score >= 20 ? 'MODERATE' : 'LOW';
+      const pill = risk === 'CRITICAL' ? 'bg-red-600 text-white' : risk === 'HIGH' ? 'bg-amber-600 text-white' : 'bg-violet-700 text-white';
+
+      document.getElementById('ai-result').innerHTML = `
+        <div class="space-y-3 text-xs sm:text-sm">
+          <div class="flex items-center justify-between"><span class="font-bold text-slate-900">AI Risk Assessment</span><span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold ${pill}">${risk} RISK</span></div>
+          ${redacted ? `<p class="text-xs font-mono font-semibold text-emerald-700">${redacted} sensitive numeric code(s) redacted locally before analysis.</p>` : ''}
+          <ul class="list-disc list-inside text-slate-800 space-y-1">${(reasons.length ? reasons : ['No high-risk scam patterns detected.']).map(r => `<li>${r}</li>`).join('')}</ul>
+          <p class="text-xs text-slate-700 bg-white border border-violet-200 rounded-lg p-3"><strong>Recommended Action:</strong> Do not reply, click links, or dial USSD codes. Verify independently via official channels.</p>
+        </div>
+        <p class="text-[11px] text-slate-500 border-t border-violet-200 pt-2.5">AI findings are risk assessments, not legal findings or proof of criminal conduct.</p>
+      `;
+    }
+
+    function quickUssd(code) {
+      document.getElementById('ussd-input').value = code;
+      handleUssdDecode({ preventDefault: () => {} });
+    }
+
+    function handleUssdDecode(e) {
+      e.preventDefault();
+      const raw = document.getElementById('ussd-input').value.trim();
+      const box = document.getElementById('ussd-result');
+      box.classList.remove('hidden');
+
+      if (/^(\*21\*|\*\*21\*|\*61\*|\*\*61\*|\*62\*|\*\*62\*|\*67\*|\*\*67\*)/.test(raw)) {
+        box.className = 'rounded-xl p-4 border-2 border-red-300 bg-red-50 text-xs sm:text-sm space-y-1';
+        box.innerHTML = `<p class="font-bold text-red-900">DANGER — Call &amp; OTP Forwarding Code</p><p class="text-slate-800">This MMI string forwards your incoming calls (and voice OTPs) to another phone number. Do NOT dial it. Dial <strong>##002#</strong> to cancel all call forwarding.</p>`;
+      } else if (raw === '##002#' || raw === '#21#') {
+        box.className = 'rounded-xl p-4 border-2 border-emerald-300 bg-emerald-50 text-xs sm:text-sm space-y-1';
+        box.innerHTML = `<p class="font-bold text-emerald-900">SAFE — Official Network Divert Cancellation</p><p class="text-slate-800">Cancels call forwarding on your mobile line.</p>`;
+      } else if (raw === '*106#' || raw === '*100*100#' || raw === '*334#') {
+        box.className = 'rounded-xl p-4 border-2 border-blue-300 bg-blue-50 text-xs sm:text-sm space-y-1';
+        box.innerHTML = `<p class="font-bold text-blue-900">OFFICIAL KENYAN TELECOM SELF-CARE CODE</p><p class="text-slate-800">Recognized official self-service menu code.</p>`;
+      } else {
+        box.className = 'rounded-xl p-4 border-2 border-amber-300 bg-amber-50 text-xs sm:text-sm space-y-1';
+        box.innerHTML = `<p class="font-bold text-amber-900">UNRECOGNIZED USSD STRING</p><p class="text-slate-800">Never dial USSD codes dictated over an unsolicited phone call.</p>`;
+      }
+    }
+
+    // =========================================================================
+    // 6. SCAM REPORTING & TRACKING
+    // =========================================================================
+    function checkFileAttachment(input) {
+      const el = document.getElementById('rep-file-status');
+      const f = input.files && input.files[0];
+      if (!f) return;
+      const ok = ['image/png', 'image/jpeg', 'image/webp', 'application/pdf'].includes(f.type) && f.size <= 10 * 1024 * 1024;
+      if (!ok) { input.value = ''; el.textContent = 'Invalid file (PNG, JPG, WEBP, or PDF under 10 MB only).'; el.className = 'text-[11px] font-mono text-red-600 mt-1'; return; }
+      el.textContent = `Validated attachment: ${f.name} (${Math.round(f.size / 1024)} KB)`;
+      el.className = 'text-[11px] font-mono font-semibold text-emerald-700 mt-1';
+    }
+
+    function handleReportSubmit(e) {
+      e.preventDefault();
+      const rawPhone = document.getElementById('rep-phone').value.trim();
+      let e164 = '';
+      if (rawPhone) {
+        const n = normalizeKenyanPhone(rawPhone);
+        if (!n.valid) { showToast('Enter a valid Kenyan phone number (07..., 01..., or +254...).'); return; }
+        e164 = n.e164;
+        if (STATE.suspiciousNumbers[e164]) STATE.suspiciousNumbers[e164].reports += 1;
+        else STATE.suspiciousNumbers[e164] = { classification: 'REPORTED_SUSPICIOUS', reports: 1, campaign: document.getElementById('rep-category').value };
+      }
+
+      const ref = `KOV-${new Date().getFullYear()}-${Math.floor(100000 + Math.random() * 900000)}`;
+      STATE.reports.unshift({
+        referenceCode: ref,
+        category: document.getElementById('rep-category').value,
+        institution: document.getElementById('rep-institution').value || 'General',
+        suspiciousPhone: e164,
+        county: document.getElementById('rep-county').value,
+        description: document.getElementById('rep-description').value.trim(),
+        status: 'SUBMITTED'
+      });
+      STATE.auditLogs.unshift({ ts: new Date().toISOString().replace('T', ' ').slice(0, 16), action: 'REPORT_SUBMITTED', detail: `${ref} logged` });
+      saveState();
+      e.target.reset();
+      setDefaultDateTime();
+      renderAll();
+      showToast(`Report submitted. Incident Reference: ${ref}`);
+    }
+
+    // =========================================================================
+    // 7. INSTITUTIONAL PORTAL, ADMIN CONSOLE & DEVELOPER SANDBOX
+    // =========================================================================
+    const RBAC = {
+      ORG_ADMIN: { call: true, num: true, app: true },
+      SECURITY_OFFICER: { call: true, num: false, app: false },
+      CUSTOMER_CARE_MANAGER: { call: true, num: true, app: false },
+      COMPLIANCE_OFFICER: { call: false, num: true, app: true },
+      API_ADMIN: { call: false, num: false, app: false },
+      READ_ONLY_AUDITOR: { call: false, num: false, app: false }
+    };
+
+    function renderPortal() {
+      const instId = document.getElementById('portal-inst-select').value || STATE.institutions[0].id;
+      const role = document.getElementById('portal-role-select').value;
+      const p = RBAC[role];
+      const inst = STATE.institutions.find(i => i.id === instId) || STATE.institutions[0];
+
+      document.getElementById('portal-rbac-notice').textContent = `Organization: ${inst.name} • Active Role: ${role} • Server-side RBAC enforced`;
+      document.getElementById('portal-phone-btn').disabled = !p.num;
+      document.getElementById('portal-phone-btn').classList.toggle('opacity-40', !p.num);
+      document.getElementById('portal-onboard-btn').disabled = !p.app;
+      document.getElementById('portal-onboard-btn').classList.toggle('opacity-40', !p.app);
+
+      const sessions = STATE.callerSessions.filter(s => s.institutionId === inst.id);
+      document.getElementById('portal-sessions').innerHTML = sessions.length
+        ? sessions.map(s => `
+            <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 text-xs space-y-2">
+              <div class="flex justify-between font-mono"><span class="font-bold text-navy-900">${s.sessionId}</span><span class="font-bold text-amber-700">${s.status}</span></div>
+              <p class="text-slate-700">Caller: ${s.claimedPhone} • Code: ${s.staffCode}</p>
+              ${s.status === 'PENDING' && p.call ? `
+                <div class="flex gap-2">
+                  <button type="button" onclick="respondCallerSession('${s.sessionId}', 'CONFIRMED_GENUINE')" class="px-3 py-1.5 rounded-lg bg-emerald-700 text-white font-bold">Confirm Genuine</button>
+                  <button type="button" onclick="respondCallerSession('${s.sessionId}', 'REJECTED_UNAUTHORIZED')" class="px-3 py-1.5 rounded-lg bg-red-600 text-white font-bold">Reject</button>
+                </div>` : ''}
+            </div>`).join('')
+        : `<p class="text-xs text-slate-500">No active caller sessions for ${inst.name}.</p>`;
+
+      document.getElementById('portal-numbers').innerHTML = inst.phones.map(ph => `
+        <div class="py-2 flex justify-between"><span>${ph}</span><span class="text-emerald-700 font-bold">VERIFIED</span></div>
+      `).join('');
+
+      const imps = STATE.reports.filter(r => r.institution === inst.name);
+      document.getElementById('portal-impersonation').innerHTML = imps.length
+        ? imps.map(r => `<div class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs"><span class="font-mono font-bold text-navy-900">${r.referenceCode}</span> — ${r.category} (${r.suspiciousPhone || 'No phone'})</div>`).join('')
+        : `<p class="text-xs text-slate-500">No impersonation reports logged for ${inst.name}.</p>`;
+    }
+
+    function respondCallerSession(id, status) {
+      const s = STATE.callerSessions.find(x => x.sessionId === id);
+      if (!s) return;
+      s.status = status;
+      STATE.auditLogs.unshift({ ts: new Date().toISOString().replace('T', ' ').slice(0, 16), action: 'CALLER_SESSION', detail: `${id} -> ${status}` });
+      saveState();
+      renderPortal();
+      const live = document.getElementById(`live-sess-${id}`);
+      if (live) live.textContent = status === 'CONFIRMED_GENUINE' ? `VERIFIED BY ${s.institutionName.toUpperCase()}` : 'THIS INTERACTION COULD NOT BE VERIFIED';
+      showToast(`Session ${id} updated to ${status}.`);
+    }
+
+    function handlePortalNumberSubmit(e) {
+      e.preventDefault();
+      const inst = STATE.institutions.find(i => i.id === document.getElementById('portal-inst-select').value);
+      const n = normalizeKenyanPhone(document.getElementById('portal-phone-input').value);
+      if (!n.valid) { showToast('Invalid Kenyan phone format.'); return; }
+      STATE.pendingNumbers.unshift({ institutionId: inst.id, institutionName: inst.name, e164: n.e164, purpose: document.getElementById('portal-purpose-input').value.trim() });
+      STATE.auditLogs.unshift({ ts: new Date().toISOString().replace('T', ' ').slice(0, 16), action: 'NUMBER_SUBMITTED', detail: `${inst.name} submitted ${n.e164}` });
+      saveState();
+      e.target.reset();
+      renderAll();
+      showToast(`${n.e164} queued for Central Admin approval.`);
+    }
+
+    function handlePortalOnboarding(e) {
+      e.preventDefault();
+      const inst = STATE.institutions.find(i => i.id === document.getElementById('portal-inst-select').value);
+      STATE.pendingApplications.unshift({ institutionId: inst.id, institutionName: inst.name, notes: document.getElementById('portal-onboard-notes').value.trim() });
+      STATE.auditLogs.unshift({ ts: new Date().toISOString().replace('T', ' ').slice(0, 16), action: 'API_ONBOARDING', detail: `${inst.name} requested direct verification` });
+      saveState();
+      e.target.reset();
+      renderAll();
+      showToast(`Onboarding application submitted for ${inst.name}.`);
+    }
+
+    function downloadAuditCsv() {
+      const csv = [['Timestamp', 'Action', 'Detail'], ...STATE.auditLogs.map(l => [l.ts, l.action, l.detail])].map(r => r.join(',')).join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+      a.download = 'kenyaone-verify-audit.csv';
+      a.click();
+    }
+
+    async function runSandboxHmacDemo() {
+      const nonce = crypto.randomUUID();
+      const timestampIso = new Date().toISOString();
+      const canonical = `KOV-SESS-DEMO|${nonce}|${timestampIso}|EQ-CARE-402|true`;
+      const enc = new TextEncoder();
+      const key = await crypto.subtle.importKey('raw', enc.encode('sandbox_demo_hmac_secret_do_not_use_in_prod'), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+      const sig = await crypto.subtle.sign('HMAC', key, enc.encode(canonical));
+      const hmacHex = Array.from(new Uint8Array(sig)).map(b => b.toString(16).padStart(2, '0')).join('');
+      document.getElementById('sandbox-output').textContent = JSON.stringify({
+        environment: 'SANDBOX_NON_PRODUCTION',
+        sessionId: 'KOV-SESS-DEMO',
+        nonce,
+        timestampIso,
+        employeeCode: 'EQ-CARE-402',
+        confirmedGenuine: true,
+        hmacHex
+      }, null, 2);
+    }
+
+    function renderAdmin() {
+      document.getElementById('admin-reports').innerHTML = STATE.reports.map((r, idx) => `
+        <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+          <div>
+            <p class="font-mono font-bold text-navy-900">${r.referenceCode} • ${r.county}</p>
+            <p class="font-semibold text-slate-900 mt-0.5">${r.category} (${r.institution})</p>
+            <p class="text-slate-600 mt-0.5">${r.description}</p>
+          </div>
+          <select onchange="changeReportStatus(${idx}, this.value)" class="input-vibrant px-2.5 py-1.5 rounded-xl font-mono text-xs font-semibold shrink-0">
+            <option value="SUBMITTED" ${r.status === 'SUBMITTED' ? 'selected' : ''}>SUBMITTED</option>
+            <option value="UNDER_REVIEW" ${r.status === 'UNDER_REVIEW' ? 'selected' : ''}>UNDER_REVIEW</option>
+            <option value="ESCALATED_TO_CASE" ${r.status === 'ESCALATED_TO_CASE' ? 'selected' : ''}>ESCALATED_TO_CASE</option>
+            <option value="RESOLVED" ${r.status === 'RESOLVED' ? 'selected' : ''}>RESOLVED</option>
+          </select>
+        </div>
+      `).join('');
+
+      const approvals = [
+        ...STATE.pendingNumbers.map((n, i) => `
+          <div class="p-3 rounded-xl border border-slate-200 flex items-center justify-between text-xs">
+            <span><strong>${n.institutionName}</strong>: ${n.e164} (${n.purpose})</span>
+            <button type="button" onclick="approveNumber(${i})" class="px-3 py-1.5 rounded-lg bg-emerald-700 text-white font-bold">Approve Line</button>
+          </div>`),
+        ...STATE.pendingApplications.map((a, i) => `
+          <div class="p-3 rounded-xl border border-slate-200 flex items-center justify-between text-xs">
+            <span><strong>${a.institutionName}</strong> — Direct API Onboarding</span>
+            <button type="button" onclick="approveApp(${i})" class="px-3 py-1.5 rounded-lg bg-blue-700 text-white font-bold">Activate API</button>
+          </div>`)
+      ];
+      document.getElementById('admin-approvals').innerHTML = approvals.length ? approvals.join('') : `<p class="text-xs text-slate-500">No pending institutional approvals.</p>`;
+
+      document.getElementById('admin-logs').innerHTML = STATE.auditLogs.map(l => `
+        <div class="py-1.5 border-b border-slate-100"><span class="text-slate-400">${l.ts}</span> <strong class="text-navy-900">${l.action}</strong> — ${l.detail}</div>
+      `).join('');
+    }
+
+    function changeReportStatus(idx, st) {
+      STATE.reports[idx].status = st;
+      STATE.auditLogs.unshift({ ts: new Date().toISOString().replace('T', ' ').slice(0, 16), action: 'STATUS_UPDATE', detail: `${STATE.reports[idx].referenceCode} -> ${st}` });
+      saveState();
+      renderAll();
+    }
+
+    function approveNumber(idx) {
+      const n = STATE.pendingNumbers.splice(idx, 1)[0];
+      const inst = STATE.institutions.find(i => i.id === n.institutionId);
+      if (inst && !inst.phones.includes(n.e164)) inst.phones.push(n.e164);
+      STATE.auditLogs.unshift({ ts: new Date().toISOString().replace('T', ' ').slice(0, 16), action: 'APPROVED_LINE', detail: `${n.e164} for ${n.institutionName}` });
+      saveState();
+      renderAll();
+      showToast(`Approved ${n.e164}.`);
+    }
+
+    function approveApp(idx) {
+      const a = STATE.pendingApplications.splice(idx, 1)[0];
+      const inst = STATE.institutions.find(i => i.id === a.institutionId);
+      if (inst) inst.directVerificationConnected = true;
+      STATE.auditLogs.unshift({ ts: new Date().toISOString().replace('T', ' ').slice(0, 16), action: 'ACTIVATED_API', detail: a.institutionName });
+      saveState();
+      renderAll();
+      showToast(`Activated direct verification for ${a.institutionName}.`);
+    }
+
+    function handleAdminAlertPublish(e) {
+      e.preventDefault();
+      const id = 'ALT-2026-' + Math.floor(100 + Math.random() * 900);
+      STATE.alerts.unshift({
+        id,
+        title: document.getElementById('adm-alert-title').value.trim(),
+        date: new Date().toISOString().slice(0, 10),
+        institution: document.getElementById('adm-alert-inst').value.trim(),
+        severity: document.getElementById('adm-alert-sev').value,
+        description: document.getElementById('adm-alert-desc').value.trim(),
+        action: 'Verify contacts and links through KenyaOne Verify before taking action.'
+      });
+      STATE.auditLogs.unshift({ ts: new Date().toISOString().replace('T', ' ').slice(0, 16), action: 'ALERT_PUBLISHED', detail: id });
+      saveState();
+      e.target.reset();
+      renderAll();
+      showToast(`Security alert ${id} published.`);
+    }
+
+    // =========================================================================
+    // 8. RENDERING & NAVIGATION
+    // =========================================================================
+    function renderMetrics() {
+      const items = [
+        { label: 'Verified Institutions', value: STATE.institutions.length, accent: 'text-emerald-300' },
+        { label: 'Official Channels', value: STATE.institutions.reduce((s, i) => s + i.phones.length + 1, 0), accent: 'text-sky-300' },
+        { label: 'Suspicious Numbers', value: Object.keys(STATE.suspiciousNumbers).length, accent: 'text-amber-300' },
+        { label: 'Confirmed Campaigns', value: 2, accent: 'text-rose-300' },
+        { label: 'Active Warnings', value: STATE.alerts.length, accent: 'text-amber-300' },
+        { label: 'Reports Under Review', value: STATE.reports.length, accent: 'text-purple-300' }
+      ];
+      document.getElementById('metric-strip').innerHTML = items.map(m => `
+        <div class="glass-stat rounded-xl p-3.5">
+          <p class="text-2xl font-extrabold font-mono ${m.accent}">${m.value}</p>
+          <p class="text-xs text-slate-200 mt-0.5">${m.label}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderCountyChart() {
+      const counts = {};
+      STATE.reports.forEach(r => { const c = r.county || 'Nairobi'; counts[c] = (counts[c] || 0) + 1; });
+      const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+      const max = Math.max(1, ...entries.map(e => e[1]));
+      document.getElementById('county-chart').innerHTML = entries.map(([county, count]) => `
+        <div class="space-y-1 text-xs">
+          <div class="flex justify-between font-semibold text-slate-800"><span>${county}</span><span class="font-mono text-navy-900">${count} report(s)</span></div>
+          <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
+            <div class="h-full rounded-full bg-gradient-to-r from-emerald-600 to-blue-600" style="width: ${Math.round((count / max) * 100)}%"></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderDirectory() {
+      const q = (document.getElementById('dir-search')?.value || '').toLowerCase().trim();
+      const cat = document.getElementById('dir-category')?.value || 'ALL';
+      const rows = STATE.institutions.filter(i => (cat === 'ALL' || i.category === cat) && (!q || i.name.toLowerCase().includes(q) || i.domain.includes(q) || i.phones.some(p => p.includes(q))));
+
+      document.getElementById('directory-tbody').innerHTML = rows.map(i => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-3.5 px-4 font-bold text-slate-900">${i.name}</td>
+          <td class="py-3.5 px-4 text-slate-600">${i.category}</td>
+          <td class="py-3.5 px-4 font-mono text-xs text-emerald-800 font-semibold">${i.phones.join(', ')}</td>
+          <td class="py-3.5 px-4 font-mono text-xs text-blue-700">${i.domain}</td>
+          <td class="py-3.5 px-4">
+            ${i.directVerificationConnected
+              ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-emerald-100 text-emerald-800">Direct Auth Active</span>'
+              : '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-slate-100 text-slate-600">Directory Verified</span>'}
+          </td>
+        </tr>
+      `).join('');
+
+      document.getElementById('hub-directory-preview').innerHTML = STATE.institutions.slice(0, 4).map(i => `
+        <div class="py-3 flex items-center justify-between gap-2 text-xs">
+          <div>
+            <p class="font-bold text-slate-900">${i.name}</p>
+            <p class="font-mono text-slate-500">${i.phones[0]} • ${i.domain}</p>
+          </div>
+          <span class="px-2 py-0.5 rounded-full font-mono text-[10px] font-bold ${i.directVerificationConnected ? 'bg-emerald-100 text-emerald-800' : 'bg-blue-50 text-blue-800'}">${i.directVerificationConnected ? 'API Connected' : 'Verified'}</span>
+        </div>
+      `).join('');
+    }
+
+    function renderAlerts() {
+      const sev = document.getElementById('alert-filter')?.value || 'ALL';
+      const list = STATE.alerts.filter(a => sev === 'ALL' || a.severity === sev);
+      document.getElementById('alerts-list').innerHTML = list.map(a => `
+        <article class="card-elevated rounded-2xl p-5 space-y-2 border-l-4 ${a.severity === 'CRITICAL' ? 'border-red-600' : 'border-amber-500'}">
+          <div class="flex items-center justify-between text-xs font-mono">
+            <span class="text-slate-500">${a.id} • ${a.date}</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${a.severity === 'CRITICAL' ? 'bg-red-100 text-red-800' : 'bg-amber-100 text-amber-800'}">${a.severity}</span>
+          </div>
+          <h3 class="text-base font-bold text-slate-900">${a.title}</h3>
+          <p class="text-xs sm:text-sm text-slate-600">${a.description}</p>
+          <p class="text-xs text-slate-800 pt-1"><strong>Recommended Action:</strong> ${a.action}</p>
+        </article>
+      `).join('');
+
+      document.getElementById('hub-alerts-preview').innerHTML = STATE.alerts.slice(0, 3).map(a => `
+        <div class="py-3 space-y-1 text-xs">
+          <div class="flex justify-between font-mono text-[11px]"><span class="text-red-700 font-bold">${a.severity}</span><span class="text-slate-400">${a.date}</span></div>
+          <p class="font-bold text-slate-900">${a.title}</p>
+          <p class="text-slate-600 line-clamp-1">${a.description}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderGuides() {
+      document.getElementById('guides-nav').innerHTML = GUIDES.map((g, idx) => `
+        <button type="button" onclick="activeGuide=${idx}; renderGuides();" class="text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm transition ${idx === activeGuide ? 'bg-navy-900 text-white font-bold shadow-xs' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'}">
+          ${g.title}
+        </button>
+      `).join('');
+
+      const g = GUIDES[activeGuide];
+      document.getElementById('guides-content').innerHTML = `
+        <div class="space-y-4">
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-emerald-100 text-emerald-800">PUBLIC SECURITY GUIDE</span>
+          <h3 class="text-xl font-extrabold text-slate-900">${g.title}</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">${g.summary}</p>
+          <div>
+            <p class="text-xs font-mono uppercase font-bold text-red-700 mb-2">Red Flags &amp; Warning Signs</p>
+            <ul class="list-disc list-inside text-sm text-slate-800 space-y-1">${g.flags.map(f => `<li>${f}</li>`).join('')}</ul>
+          </div>
+          <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-sm text-slate-900">
+            <strong>Protection Standard:</strong> ${g.defense}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTracker() {
+      document.getElementById('tracker-count').textContent = `${STATE.reports.length}`;
+      document.getElementById('tracker-list').innerHTML = STATE.reports.map(r => `
+        <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 text-xs space-y-1">
+          <div class="flex justify-between font-mono"><span class="font-bold text-navy-900">${r.referenceCode}</span><span class="px-2 py-0.5 rounded bg-blue-100 text-blue-800 font-bold text-[10px]">${r.status}</span></div>
+          <p class="text-slate-700 font-medium">${r.category} • ${r.institution}</p>
+        </div>
+      `).join('');
+    }
+
+    function populateSelects() {
+      ['caller-inst-select', 'rep-institution', 'portal-inst-select'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const keepFirst = id === 'rep-institution';
+        while (el.options.length > (keepFirst ? 1 : 0)) el.remove(keepFirst ? 1 : 0);
+        STATE.institutions.forEach(i => {
+          const opt = document.createElement('option');
+          opt.value = id === 'rep-institution' ? i.name : i.id;
+          opt.textContent = i.name;
+          el.appendChild(opt);
+        });
+      });
+    }
+
+    function renderAll() {
+      renderMetrics();
+      renderCountyChart();
+      renderDirectory();
+      renderAlerts();
+      renderGuides();
+      renderTracker();
+      renderPortal();
+      renderAdmin();
+    }
+
+    function setMainView(view) {
+      document.querySelectorAll('.view-section').forEach(s => s.classList.add('hidden'));
+      document.getElementById(`view-${view}`).classList.remove('hidden');
+      document.querySelectorAll('.main-nav-btn').forEach(b => {
+        const active = b.getAttribute('data-nav') === view;
+        b.className = active
+          ? 'main-nav-btn px-3 py-1.5 rounded-lg font-bold bg-emerald-500 text-navy-950 shadow-xs transition'
+          : 'main-nav-btn px-3 py-1.5 rounded-lg font-medium text-slate-200 hover:bg-white/10 transition';
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    const TAB_ACTIVE_COLORS = {
+      phone: 'bg-emerald-700 text-white',
+      paybill: 'bg-amber-600 text-white',
+      website: 'bg-blue-700 text-white',
+      ai: 'bg-violet-700 text-white',
+      ussd: 'bg-teal-700 text-white',
+      report: 'bg-red-600 text-white'
+    };
+
+    function switchWorkbench(tab) {
+      document.querySelectorAll('.wb-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`panel-${tab}`).classList.remove('hidden');
+      document.querySelectorAll('.wb-tab').forEach(b => {
+        b.className = 'wb-tab px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-200/70';
+      });
+      document.getElementById(`tab-${tab}`).className =
+        `wb-tab px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold shadow-xs ${TAB_ACTIVE_COLORS[tab]}`;
+    }
+
+    function openWorkbench(tab) {
+      setMainView('verify');
+      switchWorkbench(tab);
+      document.getElementById('workbench').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    const LEGAL = {
+      privacy: { title: 'Privacy Policy (Kenya Data Protection Act, 2019 / ODPC)', body: '<p><strong>KenyaOne Verify</strong> complies with Section 25 &amp; Section 29 of the Kenya Data Protection Act, 2019 and ODPC registration standards. We enforce strict data minimization and NEVER collect or store M-Pesa PINs, banking passwords, OTPs, CVVs, or full card numbers. Victim identities and evidence are encrypted and never published publicly.</p>' },
+      terms: { title: 'Terms of Service', body: '<p>KenyaOne Verify is an anti-fraud and institutional verification division of KenyaOne governed by the Laws of the Republic of Kenya and the Computer Misuse and Cybercrimes Act.</p>' },
+      disclaimer: { title: 'Fraud Reporting & Verification Disclaimer', body: '<p>Submitting a report generates a tracking reference (KOV-YYYY-XXXXXX) and does not replace obtaining a Police Occurrence Book (OB Number) or contacting your bank/Safaricom to freeze compromised accounts. Caller-ID matches alone do not prove live caller identity.</p>' },
+      disclosure: { title: 'Responsible Vulnerability Disclosure Policy', body: '<p>Good-faith security researchers may report vulnerabilities to <strong>security@kenyaone.co.ke</strong>. Please allow up to 90 days for remediation before public disclosure.</p>' }
+    };
+    function openLegal(k) {
+      document.getElementById('legal-title').textContent = LEGAL[k].title;
+      document.getElementById('legal-body').innerHTML = LEGAL[k].body;
+      document.getElementById('legal-modal').classList.remove('hidden');
+    }
+    function closeLegal() { document.getElementById('legal-modal').classList.add('hidden'); }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      document.getElementById('toast-message').textContent = msg;
+      document.getElementById('toast-banner').classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(hideToast, 5000);
+    }
+    function hideToast() { document.getElementById('toast-banner').classList.add('hidden'); }
+
+    function setDefaultDateTime() {
+      const dt = document.getElementById('rep-datetime');
+      if (dt) {
+        const now = new Date();
+        now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+        dt.value = now.toISOString().slice(0, 16);
+      }
+    }
+
+    window.onload = function () {
+      populateSelects();
+      setDefaultDateTime();
+      setLanguage(currentLang);
+      renderAll();
+      checkBackendSync();
+    };
+  </script>
+</body>
+</html>

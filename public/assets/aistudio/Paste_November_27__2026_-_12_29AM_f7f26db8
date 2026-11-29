@@ -1,0 +1,854 @@
+Home Page (index.html)HTML<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>KenyaOne Homes – Find Your Dream Property</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+    body { font-family: 'Inter', sans-serif; background: #0a1628; color: white; }
+    .glass { background: rgba(255,255,255,0.08); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.12); }
+    .gold { background: linear-gradient(90deg,#fde047,#facc15,#eab308); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="fixed top-0 w-full z-50 glass border-b border-white/10">
+  <div class="max-w-7xl mx-auto px-5 h-16 flex items-center justify-between">
+    <a href="index.html" class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-full bg-gradient-to-br from-black via-red-600 to-green-600 flex items-center justify-center font-black text-sm">KE</div>
+      <div>
+        <div class="font-bold text-lg">Kenya<span class="text-yellow-400">One</span> Homes</div>
+        <div class="text-[9px] text-yellow-200/70 tracking-widest">REAL ESTATE</div>
+      </div>
+    </a>
+    <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+      <a href="index.html" class="text-yellow-400">Home</a>
+      <a href="buy.html" class="hover:text-yellow-300">Buy</a>
+      <a href="buy.html" class="hover:text-yellow-300">Rent</a>
+      <a href="agents.html" class="hover:text-yellow-300">Agents</a>
+      <a href="#" class="hover:text-yellow-300">Sell</a>
+    </div>
+    <div class="flex items-center gap-3">
+      <a href="buy.html" class="hidden sm:block text-sm hover:text-yellow-300">Sign In</a>
+      <a href="buy.html" class="bg-gradient-to-r from-yellow-400 to-amber-500 text-black text-sm font-bold px-5 py-2 rounded-full">List Property</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="relative pt-28 pb-20 min-h-screen flex items-center" style="background: linear-gradient(rgba(10,22,40,0.85), rgba(10,22,40,0.7)), url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=2075') center/cover;">
+  <div class="max-w-7xl mx-auto px-5 w-full">
+    <div class="max-w-2xl">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-yellow-400/15 border border-yellow-400/30 text-yellow-300 text-sm mb-6">
+        <span class="w-2 h-2 rounded-full bg-yellow-400 animate-pulse"></span> Kenya’s Trusted Real Estate Platform
+      </div>
+      <h1 class="text-5xl md:text-6xl font-black leading-tight mb-5">
+        Find Your Perfect<br><span class="gold">Home in Kenya</span>
+      </h1>
+      <p class="text-lg text-gray-200 mb-8">Browse thousands of verified houses, apartments and land across all 47 counties.</p>
+      
+      <!-- Search -->
+      <div class="glass rounded-2xl p-5 flex flex-col md:flex-row gap-3 max-w-3xl">
+        <select class="flex-1 h-12 px-4 rounded-xl bg-white/10 border border-white/20 text-white">
+          <option>Location</option>
+          <option>Nairobi</option>
+          <option>Mombasa</option>
+          <option>Kisumu</option>
+          <option>Karen</option>
+          <option>Westlands</option>
+        </select>
+        <select class="flex-1 h-12 px-4 rounded-xl bg-white/10 border border-white/20 text-white">
+          <option>Type</option>
+          <option>House</option>
+          <option>Apartment</option>
+          <option>Land</option>
+        </select>
+        <a href="buy.html" class="h-12 px-8 bg-gradient-to-r from-yellow-400 to-amber-500 text-black font-bold rounded-xl flex items-center justify-center">Search</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Categories -->
+<section class="py-16">
+  <div class="max-w-7xl mx-auto px-5">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-5">
+      <a href="buy.html" class="glass rounded-2xl p-6 text-center hover:-translate-y-2 transition">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-500/20 flex items-center justify-center mb-4"><i class="fas fa-home text-2xl text-emerald-300"></i></div>
+        <div class="font-bold">Houses</div>
+        <div class="text-sm text-gray-400 mt-1">1,240+</div>
+      </a>
+      <a href="buy.html" class="glass rounded-2xl p-6 text-center hover:-translate-y-2 transition">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-sky-500/20 flex items-center justify-center mb-4"><i class="fas fa-building text-2xl text-sky-300"></i></div>
+        <div class="font-bold">Apartments</div>
+        <div class="text-sm text-gray-400 mt-1">2,180+</div>
+      </a>
+      <a href="buy.html" class="glass rounded-2xl p-6 text-center hover:-translate-y-2 transition">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-violet-500/20 flex items-center justify-center mb-4"><i class="fas fa-city text-2xl text-violet-300"></i></div>
+        <div class="font-bold">Townhouses</div>
+        <div class="text-sm text-gray-400 mt-1">640+</div>
+      </a>
+      <a href="buy.html" class="glass rounded-2xl p-6 text-center hover:-translate-y-2 transition">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-500/20 flex items-center justify-center mb-4"><i class="fas fa-map text-2xl text-amber-300"></i></div>
+        <div class="font-bold">Land</div>
+        <div class="text-sm text-gray-400 mt-1">890+</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Featured -->
+<section class="py-16 bg-[#0d1f38]">
+  <div class="max-w-7xl mx-auto px-5">
+    <div class="flex justify-between items-end mb-10">
+      <div>
+        <h2 class="text-3xl font-bold">Featured <span class="text-yellow-400">Properties</span></h2>
+        <p class="text-gray-400 mt-1">Premium homes hand-picked for you</p>
+      </div>
+      <a href="buy.html" class="text-yellow-400 hover:underline">View all →</a>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- Card 1 -->
+      <div class="rounded-2xl overflow-hidden bg-gradient-to-b from-emerald-900/50 to-emerald-950 border border-emerald-500/30 hover:-translate-y-2 transition">
+        <div class="h-44 bg-emerald-800/40 flex items-center justify-center relative">
+          <i class="fas fa-home text-5xl text-emerald-300/40"></i>
+          <span class="absolute top-3 left-3 bg-emerald-500 text-black text-xs font-bold px-3 py-1 rounded-full">For Sale</span>
+        </div>
+        <div class="p-5">
+          <h3 class="font-bold text-lg">Modern Villa</h3>
+          <p class="text-sm text-gray-400 mb-3">Karen • 4 Bed • 320 sqm</p>
+          <div class="text-yellow-400 font-bold text-xl">KSh 48.5M</div>
+        </div>
+      </div>
+      <!-- Card 2 -->
+      <div class="rounded-2xl overflow-hidden bg-gradient-to-b from-sky-900/50 to-sky-950 border border-sky-500/30 hover:-translate-y-2 transition">
+        <div class="h-44 bg-sky-800/40 flex items-center justify-center relative">
+          <i class="fas fa-building text-5xl text-sky-300/40"></i>
+          <span class="absolute top-3 left-3 bg-sky-500 text-black text-xs font-bold px-3 py-1 rounded-full">For Rent</span>
+        </div>
+        <div class="p-5">
+          <h3 class="font-bold text-lg">Luxury Apartment</h3>
+          <p class="text-sm text-gray-400 mb-3">Westlands • 3 Bed</p>
+          <div class="text-yellow-400 font-bold text-xl">KSh 180K/mo</div>
+        </div>
+      </div>
+      <!-- Card 3 -->
+      <div class="rounded-2xl overflow-hidden bg-gradient-to-b from-violet-900/50 to-violet-950 border border-violet-500/30 hover:-translate-y-2 transition">
+        <div class="h-44 bg-violet-800/40 flex items-center justify-center relative">
+          <i class="fas fa-city text-5xl text-violet-300/40"></i>
+          <span class="absolute top-3 left-3 bg-violet-500 text-white text-xs font-bold px-3 py-1 rounded-full">New</span>
+        </div>
+        <div class="p-5">
+          <h3 class="font-bold text-lg">City Penthouse</h3>
+          <p class="text-sm text-gray-400 mb-3">Kilimani • 5 Bed</p>
+          <div class="text-yellow-400 font-bold text-xl">KSh 95M</div>
+        </div>
+      </div>
+      <!-- Card 4 -->
+      <div class="rounded-2xl overflow-hidden bg-gradient-to-b from-amber-900/50 to-amber-950 border border-amber-500/30 hover:-translate-y-2 transition">
+        <div class="h-44 bg-amber-800/40 flex items-center justify-center relative">
+          <i class="fas fa-warehouse text-5xl text-amber-300/40"></i>
+          <span class="absolute top-3 left-3 bg-amber-500 text-black text-xs font-bold px-3 py-1 rounded-full">Investment</span>
+        </div>
+        <div class="p-5">
+          <h3 class="font-bold text-lg">Executive Townhouse</h3>
+          <p class="text-sm text-gray-400 mb-3">Runda • 4 Bed</p>
+          <div class="text-yellow-400 font-bold text-xl">KSh 62M</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="py-20 text-center">
+  <div class="max-w-3xl mx-auto px-5">
+    <h2 class="text-4xl font-bold mb-4">Ready to move?</h2>
+    <p class="text-gray-300 mb-8">Join thousands of Kenyans who found their home with us.</p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <a href="buy.html" class="bg-gradient-to-r from-yellow-400 to-amber-500 text-black font-bold px-10 py-4 rounded-full">Browse Properties</a>
+      <a href="agents.html" class="border-2 border-yellow-400 text-yellow-400 font-bold px-10 py-4 rounded-full hover:bg-yellow-400 hover:text-black transition">Talk to an Agent</a>
+    </div>
+  </div>
+</section>
+
+<footer class="py-8 border-t border-white/10 text-center text-sm text-gray-500">
+  © 2026 KenyaOne Homes • Real Estate Platform for Kenya
+</footer>
+</body>
+</html>2. Buy / Listings Page (buy.html)HTML<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Buy Properties – KenyaOne Homes</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body { font-family: 'Inter', sans-serif; background: #0a1628; color: white; }
+    .glass { background: rgba(255,255,255,0.08); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.12); }
+  </style>
+</head>
+<body>
+
+<nav class="fixed top-0 w-full z-50 glass border-b border-white/10">
+  <div class="max-w-7xl mx-auto px-5 h-16 flex items-center justify-between">
+    <a href="index.html" class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-full bg-gradient-to-br from-black via-red-600 to-green-600 flex items-center justify-center font-black text-sm">KE</div>
+      <div class="font-bold text-lg">Kenya<span class="text-yellow-400">One</span> Homes</div>
+    </a>
+    <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+      <a href="index.html" class="hover:text-yellow-300">Home</a>
+      <a href="buy.html" class="text-yellow-400">Buy</a>
+      <a href="buy.html" class="hover:text-yellow-300">Rent</a>
+      <a href="agents.html" class="hover:text-yellow-300">Agents</a>
+    </div>
+    <a href="#" class="bg-gradient-to-r from-yellow-400 to-amber-500 text-black text-sm font-bold px-5 py-2 rounded-full">List Property</a>
+  </div>
+</nav>
+
+<div class="pt-24 pb-16 max-w-7xl mx-auto px-5">
+  <div class="flex flex-col md:flex-row gap-8">
+    
+    <!-- Filters Sidebar -->
+    <div class="w-full md:w-72 shrink-0">
+      <div class="glass rounded-2xl p-6 sticky top-24">
+        <h3 class="font-bold text-lg mb-5">Filters</h3>
+        
+        <div class="space-y-5">
+          <div>
+            <label class="text-xs text-gray-400 mb-1.5 block">Location</label>
+            <select class="w-full h-11 px-3 rounded-xl bg-white/10 border border-white/20 text-sm">
+              <option>All Locations</option>
+              <option>Nairobi</option>
+              <option>Mombasa</option>
+              <option>Karen</option>
+              <option>Westlands</option>
+              <option>Kilimani</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-xs text-gray-400 mb-1.5 block">Property Type</label>
+            <select class="w-full h-11 px-3 rounded-xl bg-white/10 border border-white/20 text-sm">
+              <option>Any Type</option>
+              <option>House</option>
+              <option>Apartment</option>
+              <option>Townhouse</option>
+              <option>Land</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-xs text-gray-400 mb-1.5 block">Price Range</label>
+            <select class="w-full h-11 px-3 rounded-xl bg-white/10 border border-white/20 text-sm">
+              <option>Any Price</option>
+              <option>Under 20M</option>
+              <option>20M - 50M</option>
+              <option>50M - 100M</option>
+              <option>Above 100M</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-xs text-gray-400 mb-1.5 block">Bedrooms</label>
+            <div class="flex gap-2">
+              <button class="flex-1 h-10 rounded-lg bg-white/10 border border-white/20 text-sm">Any</button>
+              <button class="flex-1 h-10 rounded-lg bg-white/10 border border-white/20 text-sm">1+</button>
+              <button class="flex-1 h-10 rounded-lg bg-white/10 border border-white/20 text-sm">2+</button>
+              <button class="flex-1 h-10 rounded-lg bg-white/10 border border-white/20 text-sm">3+</button>
+            </div>
+          </div>
+          <button class="w-full h-11 bg-gradient-to-r from-yellow-400 to-amber-500 text-black font-bold rounded-xl mt-2">Apply Filters</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Listings -->
+    <div class="flex-1">
+      <div class="flex items-center justify-between mb-6">
+        <h1 class="text-2xl font-bold">Properties for Sale <span class="text-gray-400 text-base font-normal">(1,248 results)</span></h1>
+        <select class="h-10 px-3 rounded-lg bg-white/10 border border-white/20 text-sm">
+          <option>Newest First</option>
+          <option>Price: Low to High</option>
+          <option>Price: High to Low</option>
+        </select>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-6">
+        <!-- Repeat property cards -->
+        <div class="rounded-2xl overflow-hidden bg-[#0d1f38] border border-white/10 hover:border-yellow-400/40 transition">
+          <div class="h-48 bg-gradient-to-br from-emerald-700/40 to-emerald-900/60 flex items-center justify-center relative">
+            <i class="fas fa-home text-5xl text-emerald-300/40"></i>
+            <span class="absolute top-3 left-3 bg-emerald-500 text-black text-xs font-bold px-3 py-1 rounded-full">For Sale</span>
+          </div>
+          <div class="p-5">
+            <h3 class="font-bold text-lg">Modern Villa with Garden</h3>
+            <p class="text-sm text-gray-400 mb-2"><i class="fas fa-map-marker-alt text-yellow-400 mr-1"></i> Karen, Nairobi</p>
+            <p class="text-sm text-gray-400 mb-4">4 Bed • 3 Bath • 320 sqm</p>
+            <div class="flex items-center justify-between">
+              <div class="text-yellow-400 font-bold text-xl">KSh 48.5M</div>
+              <button class="text-sm text-yellow-400 hover:underline">View Details →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl overflow-hidden bg-[#0d1f38] border border-white/10 hover:border-yellow-400/40 transition">
+          <div class="h-48 bg-gradient-to-br from-sky-700/40 to-sky-900/60 flex items-center justify-center relative">
+            <i class="fas fa-building text-5xl text-sky-300/40"></i>
+            <span class="absolute top-3 left-3 bg-sky-500 text-black text-xs font-bold px-3 py-1 rounded-full">For Sale</span>
+          </div>
+          <div class="p-5">
+            <h3 class="font-bold text-lg">Luxury Apartment</h3>
+            <p class="text-sm text-gray-400 mb-2"><i class="fas fa-map-marker-alt text-yellow-400 mr-1"></i> Westlands</p>
+            <p class="text-sm text-gray-400 mb-4">3 Bed • 2 Bath • 185 sqm</p>
+            <div class="flex items-center justify-between">
+              <div class="text-yellow-400 font-bold text-xl">KSh 32M</div>
+              <button class="text-sm text-yellow-400 hover:underline">View Details →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl overflow-hidden bg-[#0d1f38] border border-white/10 hover:border-yellow-400/40 transition">
+          <div class="h-48 bg-gradient-to-br from-violet-700/40 to-violet-900/60 flex items-center justify-center relative">
+            <i class="fas fa-city text-5xl text-violet-300/40"></i>
+            <span class="absolute top-3 left-3 bg-violet-500 text-white text-xs font-bold px-3 py-1 rounded-full">New</span>
+          </div>
+          <div class="p-5">
+            <h3 class="font-bold text-lg">Penthouse with View</h3>
+            <p class="text-sm text-gray-400 mb-2"><i class="fas fa-map-marker-alt text-yellow-400 mr-1"></i> Kilimani</p>
+            <p class="text-sm text-gray-400 mb-4">5 Bed • 4 Bath • 410 sqm</p>
+            <div class="flex items-center justify-between">
+              <div class="text-yellow-400 font-bold text-xl">KSh 95M</div>
+              <button class="text-sm text-yellow-400 hover:underline">View Details →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl overflow-hidden bg-[#0d1f38] border border-white/10 hover:border-yellow-400/40 transition">
+          <div class="h-48 bg-gradient-to-br from-amber-700/40 to-amber-900/60 flex items-center justify-center relative">
+            <i class="fas fa-warehouse text-5xl text-amber-300/40"></i>
+            <span class="absolute top-3 left-3 bg-amber-500 text-black text-xs font-bold px-3 py-1 rounded-full">Investment</span>
+          </div>
+          <div class="p-5">
+            <h3 class="font-bold text-lg">Executive Townhouse</h3>
+            <p class="text-sm text-gray-400 mb-2"><i class="fas fa-map-marker-alt text-yellow-400 mr-1"></i> Runda</p>
+            <p class="text-sm text-gray-400 mb-4">4 Bed • 3 Bath • 280 sqm</p>
+            <div class="flex items-center justify-between">
+              <div class="text-yellow-400 font-bold text-xl">KSh 62M</div>
+              <button class="text-sm text-yellow-400 hover:underline">View Details →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="py-8 border-t border-white/10 text-center text-sm text-gray-500">
+  © 2026 KenyaOne Homes
+</footer>
+</body>
+</html>3. Agents Page (agents.html)HTML<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Our Agents – KenyaOne Homes</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body { font-family: 'Inter', sans-serif; background: #0a1628; color: white; }
+    .glass { background: rgba(255,255,255,0.08); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.12); }
+  </style>
+</head>
+<body>
+
+<nav class="fixed top-0 w-full z-50 glass border-b border-white/10">
+  <div class="max-w-7xl mx-auto px-5 h-16 flex items-center justify-between">
+    <a href="index.html" class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-full bg-gradient-to-br from-black via-red-600 to-green-600 flex items-center justify-center font-black text-sm">KE</div>
+      <div class="font-bold text-lg">Kenya<span class="text-yellow-400">One</span> Homes</div>
+    </a>
+    <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+      <a href="index.html" class="hover:text-yellow-300">Home</a>
+      <a href="buy.html" class="hover:text-yellow-300">Buy</a>
+      <a href="agents.html" class="text-yellow-400">Agents</a>
+    </div>
+    <a href="#" class="bg-gradient-to-r from-yellow-400 to-amber-500 text-black text-sm font-bold px-5 py-2 rounded-full">List Property</a>
+  </div>
+</nav>
+
+<section class="pt-28 pb-16">
+  <div class="max-w-7xl mx-auto px-5">
+    <div class="text-center mb-14">
+      <h1 class="text-4xl font-bold mb-3">Meet Our <span class="text-yellow-400">Expert Agents</span></h1>
+      <p class="text-gray-400 max-w-xl mx-auto">Trusted real estate professionals ready to help you buy, sell or rent across Kenya.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      <!-- Agent 1 -->
+      <div class="glass rounded-2xl p-6 text-center hover:-translate-y-2 transition">
+        <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-3xl font-bold mb-4">JW</div>
+        <h3 class="font-bold text-xl">James Wanjiku</h3>
+        <p class="text-yellow-400 text-sm mb-3">Senior Property Consultant</p>
+        <p class="text-sm text-gray-400 mb-4">Specializes in Karen, Runda & Muthaiga. 8+ years experience.</p>
+        <div class="flex justify-center gap-3 text-sm">
+          <span class="px-3 py-1 rounded-full bg-white/10">42 Sales</span>
+          <span class="px-3 py-1 rounded-full bg-white/10">4.9 ★</span>
+        </div>
+        <button class="mt-5 w-full h-11 rounded-xl bg-gradient-to-r from-yellow-400 to-amber-500 text-black font-bold">Contact James</button>
+      </div>
+
+      <!-- Agent 2 -->
+      <div class="glass rounded-2xl p-6 text-center hover:-translate-y-2 transition">
+        <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-br from-sky-500 to-blue-600 flex items-center justify-center text-3xl font-bold mb-4">AN</div>
+        <h3 class="font-bold text-xl">Amina Njeri</h3>
+        <p class="text-yellow-400 text-sm mb-3">Luxury Homes Specialist</p>
+        <p class="text-sm text-gray-400 mb-4">Expert in Westlands, Kilimani & Lavington apartments.</p>
+        <div class="flex justify-center gap-3 text-sm">
+          <span class="px-3 py-1 rounded-full bg-white/10">67 Sales</span>
+          <span class="px-3 py-1 rounded-full bg-white/10">5.0 ★</span>
+        </div>
+        <button class="mt-5 w-full h-11 rounded-xl bg-gradient-to-r from-yellow-400 to-amber-500 text-black font-bold">Contact Amina</button>
+      </div>
+
+      <!-- Agent 3 -->
+      <div class="glass rounded-2xl p-6 text-center hover:-translate-y-2 transition">
+        <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center text-3xl font-bold mb-4">DK</div>
+        <h3 class="font-bold text-xl">David Kamau</h3>
+        <p class="text-yellow-400 text-sm mb-3">Commercial & Investment</p>
+        <p class="text-sm text-gray-400 mb-4">Focuses on land and commercial properties nationwide.</p>
+        <div class="flex justify-center gap-3 text-sm">
+          <span class="px-3 py-1 rounded-full bg-white/10">31 Sales</span>
+          <span class="px-3 py-1 rounded-full bg-white/10">4.8 ★</span>
+        </div>
+        <button class="mt-5 w-full h-11 rounded-xl bg-gradient-to-r from-yellow-400 to-amber-500 text-black font-bold">Contact David</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="py-8 border-t border-white/10 text-center text-sm text-gray-500">
+  © 2026 KenyaOne Homes
+</footer>
+</body>
+</html>How to use:
+Save the three codes as:
+index.html
+buy.html
+agents.html
+
+Put them in the same folder
+Open index.html in your browser
+The pages are linked together so you can navigate between Home → Buy → Agents.Would you like me to also create a Property Detail page or a Contact / List Property page next?make even setting and dashboard areaHere’s the expanded version with a proper Dashboard and Settings area.I’ve created two new pages that fit the same colorful style:New Pages:
+Dashboard (dashboard.html) – For agents / property owners
+Settings (settings.html) – Account & preferences
+1. Dashboard Page (dashboard.html)HTML<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard – KenyaOne Homes</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body { font-family: 'Inter', sans-serif; background: #0a1628; color: white; }
+    .glass { background: rgba(255,255,255,0.08); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.12); }
+    .sidebar-link.active { background: rgba(250, 204, 21, 0.15); color: #facc15; }
+  </style>
+</head>
+<body class="flex min-h-screen">
+
+  <!-- Sidebar -->
+  <aside class="w-64 bg-[#0d1f38] border-r border-white/10 flex flex-col fixed h-full z-40">
+    <div class="p-5 border-b border-white/10">
+      <a href="index.html" class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-full bg-gradient-to-br from-black via-red-600 to-green-600 flex items-center justify-center font-black text-xs">KE</div>
+        <div class="font-bold">Kenya<span class="text-yellow-400">One</span></div>
+      </a>
+    </div>
+
+    <nav class="flex-1 p-4 space-y-1">
+      <a href="dashboard.html" class="sidebar-link active flex items-center gap-3 px-4 py-3 rounded-xl">
+        <i class="fas fa-th-large w-5"></i> Dashboard
+      </a>
+      <a href="buy.html" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition">
+        <i class="fas fa-home w-5"></i> My Properties
+      </a>
+      <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition">
+        <i class="fas fa-plus-circle w-5"></i> Add Property
+      </a>
+      <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition">
+        <i class="fas fa-comments w-5"></i> Messages
+        <span class="ml-auto bg-yellow-400 text-black text-xs font-bold px-2 py-0.5 rounded-full">3</span>
+      </a>
+      <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition">
+        <i class="fas fa-chart-line w-5"></i> Analytics
+      </a>
+      <a href="agents.html" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition">
+        <i class="fas fa-users w-5"></i> Agents
+      </a>
+      <a href="settings.html" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition">
+        <i class="fas fa-cog w-5"></i> Settings
+      </a>
+    </nav>
+
+    <div class="p-4 border-t border-white/10">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-yellow-400 to-amber-500 flex items-center justify-center font-bold text-black">JW</div>
+        <div>
+          <div class="font-medium text-sm">James Wanjiku</div>
+          <div class="text-xs text-gray-400">Agent</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="flex-1 ml-64">
+    <!-- Top bar -->
+    <header class="h-16 border-b border-white/10 flex items-center justify-between px-8 bg-[#0a1628]/80 backdrop-blur sticky top-0 z-30">
+      <h1 class="text-xl font-bold">Dashboard</h1>
+      <div class="flex items-center gap-4">
+        <button class="relative w-10 h-10 rounded-full hover:bg-white/10 flex items-center justify-center">
+          <i class="fas fa-bell"></i>
+          <span class="absolute top-2 right-2 w-2 h-2 bg-yellow-400 rounded-full"></span>
+        </button>
+        <a href="settings.html" class="w-10 h-10 rounded-full bg-gradient-to-br from-yellow-400 to-amber-500 flex items-center justify-center font-bold text-black text-sm">JW</a>
+      </div>
+    </header>
+
+    <div class="p-8">
+      <!-- Welcome -->
+      <div class="mb-8">
+        <h2 class="text-2xl font-bold">Welcome back, James 👋</h2>
+        <p class="text-gray-400">Here’s what’s happening with your properties today.</p>
+      </div>
+
+      <!-- Stats Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+        <div class="glass rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-sm text-gray-400">Active Listings</span>
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/20 flex items-center justify-center">
+              <i class="fas fa-home text-emerald-400"></i>
+            </div>
+          </div>
+          <div class="text-3xl font-bold">18</div>
+          <div class="text-xs text-emerald-400 mt-1">+3 this month</div>
+        </div>
+
+        <div class="glass rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-sm text-gray-400">Total Views</span>
+            <div class="w-10 h-10 rounded-xl bg-sky-500/20 flex items-center justify-center">
+              <i class="fas fa-eye text-sky-400"></i>
+            </div>
+          </div>
+          <div class="text-3xl font-bold">4,286</div>
+          <div class="text-xs text-sky-400 mt-1">+12% vs last week</div>
+        </div>
+
+        <div class="glass rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-sm text-gray-400">Inquiries</span>
+            <div class="w-10 h-10 rounded-xl bg-violet-500/20 flex items-center justify-center">
+              <i class="fas fa-envelope text-violet-400"></i>
+            </div>
+          </div>
+          <div class="text-3xl font-bold">47</div>
+          <div class="text-xs text-violet-400 mt-1">8 new today</div>
+        </div>
+
+        <div class="glass rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-sm text-gray-400">Revenue</span>
+            <div class="w-10 h-10 rounded-xl bg-amber-500/20 flex items-center justify-center">
+              <i class="fas fa-wallet text-amber-400"></i>
+            </div>
+          </div>
+          <div class="text-3xl font-bold">KSh 2.4M</div>
+          <div class="text-xs text-amber-400 mt-1">This quarter</div>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-6">
+        <!-- Recent Listings -->
+        <div class="lg:col-span-2 glass rounded-2xl p-6">
+          <div class="flex items-center justify-between mb-6">
+            <h3 class="font-bold text-lg">Recent Listings</h3>
+            <a href="#" class="text-sm text-yellow-400 hover:underline">View all</a>
+          </div>
+
+          <div class="space-y-4">
+            <div class="flex items-center gap-4 p-3 rounded-xl hover:bg-white/5 transition">
+              <div class="w-16 h-16 rounded-xl bg-emerald-800/50 flex items-center justify-center shrink-0">
+                <i class="fas fa-home text-emerald-300"></i>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="font-medium truncate">Modern Villa – Karen</div>
+                <div class="text-sm text-gray-400">4 Bed • Listed 2 days ago</div>
+              </div>
+              <div class="text-right">
+                <div class="font-bold text-yellow-400">KSh 48.5M</div>
+                <div class="text-xs text-emerald-400">Active</div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-4 p-3 rounded-xl hover:bg-white/5 transition">
+              <div class="w-16 h-16 rounded-xl bg-sky-800/50 flex items-center justify-center shrink-0">
+                <i class="fas fa-building text-sky-300"></i>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="font-medium truncate">Luxury Apartment – Westlands</div>
+                <div class="text-sm text-gray-400">3 Bed • Listed 5 days ago</div>
+              </div>
+              <div class="text-right">
+                <div class="font-bold text-yellow-400">KSh 32M</div>
+                <div class="text-xs text-emerald-400">Active</div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-4 p-3 rounded-xl hover:bg-white/5 transition">
+              <div class="w-16 h-16 rounded-xl bg-violet-800/50 flex items-center justify-center shrink-0">
+                <i class="fas fa-city text-violet-300"></i>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="font-medium truncate">Penthouse – Kilimani</div>
+                <div class="text-sm text-gray-400">5 Bed • Listed 1 week ago</div>
+              </div>
+              <div class="text-right">
+                <div class="font-bold text-yellow-400">KSh 95M</div>
+                <div class="text-xs text-yellow-400">Under Offer</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Actions + Recent Activity -->
+        <div class="space-y-6">
+          <div class="glass rounded-2xl p-6">
+            <h3 class="font-bold text-lg mb-4">Quick Actions</h3>
+            <div class="space-y-3">
+              <button class="w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-gradient-to-r from-yellow-400 to-amber-500 text-black font-bold">
+                <i class="fas fa-plus"></i> Add New Property
+              </button>
+              <button class="w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-white/10 hover:bg-white/15 transition">
+                <i class="fas fa-edit"></i> Edit Listings
+              </button>
+              <button class="w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-white/10 hover:bg-white/15 transition">
+                <i class="fas fa-download"></i> Download Report
+              </button>
+            </div>
+          </div>
+
+          <div class="glass rounded-2xl p-6">
+            <h3 class="font-bold text-lg mb-4">Recent Activity</h3>
+            <div class="space-y-4 text-sm">
+              <div class="flex gap-3">
+                <div class="w-2 h-2 mt-1.5 rounded-full bg-emerald-400 shrink-0"></div>
+                <div>
+                  <div>New inquiry on <span class="text-yellow-400">Karen Villa</span></div>
+                  <div class="text-xs text-gray-500">2 hours ago</div>
+                </div>
+              </div>
+              <div class="flex gap-3">
+                <div class="w-2 h-2 mt-1.5 rounded-full bg-sky-400 shrink-0"></div>
+                <div>
+                  <div>Property viewed 24 times</div>
+                  <div class="text-xs text-gray-500">5 hours ago</div>
+                </div>
+              </div>
+              <div class="flex gap-3">
+                <div class="w-2 h-2 mt-1.5 rounded-full bg-violet-400 shrink-0"></div>
+                <div>
+                  <div>Offer received on Penthouse</div>
+                  <div class="text-xs text-gray-500">Yesterday</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>2. Settings Page (settings.html)HTML<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Settings – KenyaOne Homes</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body { font-family: 'Inter', sans-serif; background: #0a1628; color: white; }
+    .glass { background: rgba(255,255,255,0.08); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.12); }
+    .sidebar-link.active { background: rgba(250, 204, 21, 0.15); color: #facc15; }
+  </style>
+</head>
+<body class="flex min-h-screen">
+
+  <!-- Sidebar (same as dashboard) -->
+  <aside class="w-64 bg-[#0d1f38] border-r border-white/10 flex flex-col fixed h-full z-40">
+    <div class="p-5 border-b border-white/10">
+      <a href="index.html" class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-full bg-gradient-to-br from-black via-red-600 to-green-600 flex items-center justify-center font-black text-xs">KE</div>
+        <div class="font-bold">Kenya<span class="text-yellow-400">One</span></div>
+      </a>
+    </div>
+
+    <nav class="flex-1 p-4 space-y-1">
+      <a href="dashboard.html" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition">
+        <i class="fas fa-th-large w-5"></i> Dashboard
+      </a>
+      <a href="buy.html" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition">
+        <i class="fas fa-home w-5"></i> My Properties
+      </a>
+      <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition">
+        <i class="fas fa-plus-circle w-5"></i> Add Property
+      </a>
+      <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition">
+        <i class="fas fa-comments w-5"></i> Messages
+      </a>
+      <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition">
+        <i class="fas fa-chart-line w-5"></i> Analytics
+      </a>
+      <a href="agents.html" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition">
+        <i class="fas fa-users w-5"></i> Agents
+      </a>
+      <a href="settings.html" class="sidebar-link active flex items-center gap-3 px-4 py-3 rounded-xl">
+        <i class="fas fa-cog w-5"></i> Settings
+      </a>
+    </nav>
+
+    <div class="p-4 border-t border-white/10">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-yellow-400 to-amber-500 flex items-center justify-center font-bold text-black">JW</div>
+        <div>
+          <div class="font-medium text-sm">James Wanjiku</div>
+          <div class="text-xs text-gray-400">Agent</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="flex-1 ml-64">
+    <header class="h-16 border-b border-white/10 flex items-center justify-between px-8 bg-[#0a1628]/80 backdrop-blur sticky top-0 z-30">
+      <h1 class="text-xl font-bold">Settings</h1>
+      <a href="dashboard.html" class="text-sm text-yellow-400 hover:underline">← Back to Dashboard</a>
+    </header>
+
+    <div class="p-8 max-w-4xl">
+
+      <!-- Profile Section -->
+      <div class="glass rounded-2xl p-6 mb-6">
+        <h2 class="text-lg font-bold mb-6">Profile Information</h2>
+        
+        <div class="flex items-center gap-6 mb-8">
+          <div class="w-20 h-20 rounded-full bg-gradient-to-br from-yellow-400 to-amber-500 flex items-center justify-center text-2xl font-bold text-black">JW</div>
+          <div>
+            <button class="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-sm font-medium transition">Change Photo</button>
+            <p class="text-xs text-gray-400 mt-2">JPG or PNG. Max 2MB</p>
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div>
+            <label class="text-sm text-gray-400 mb-1.5 block">Full Name</label>
+            <input type="text" value="James Wanjiku" class="w-full h-11 px-4 rounded-xl bg-white/10 border border-white/20 focus:outline-none focus:border-yellow-400">
+          </div>
+          <div>
+            <label class="text-sm text-gray-400 mb-1.5 block">Email</label>
+            <input type="email" value="james@kenyaone.co.ke" class="w-full h-11 px-4 rounded-xl bg-white/10 border border-white/20 focus:outline-none focus:border-yellow-400">
+          </div>
+          <div>
+            <label class="text-sm text-gray-400 mb-1.5 block">Phone</label>
+            <input type="text" value="+254 712 345 678" class="w-full h-11 px-4 rounded-xl bg-white/10 border border-white/20 focus:outline-none focus:border-yellow-400">
+          </div>
+          <div>
+            <label class="text-sm text-gray-400 mb-1.5 block">Location</label>
+            <input type="text" value="Nairobi, Kenya" class="w-full h-11 px-4 rounded-xl bg-white/10 border border-white/20 focus:outline-none focus:border-yellow-400">
+          </div>
+        </div>
+      </div>
+
+      <!-- Notification Settings -->
+      <div class="glass rounded-2xl p-6 mb-6">
+        <h2 class="text-lg font-bold mb-6">Notifications</h2>
+        
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="font-medium">Email Notifications</div>
+              <div class="text-sm text-gray-400">Receive updates about inquiries and offers</div>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" checked class="sr-only peer">
+              <div class="w-11 h-6 bg-white/20 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-yellow-400"></div>
+            </label>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="font-medium">SMS Alerts</div>
+              <div class="text-sm text-gray-400">Get text messages for new leads</div>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" class="sr-only peer">
+              <div class="w-11 h-6 bg-white/20 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-yellow-400"></div>
+            </label>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="font-medium">Weekly Report</div>
+              <div class="text-sm text-gray-400">Performance summary every Monday</div>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" checked class="sr-only peer">
+              <div class="w-11 h-6 bg-white/20 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-yellow-400"></div>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Security -->
+      <div class="glass rounded-2xl p-6 mb-6">
+        <h2 class="text-lg font-bold mb-6">Security</h2>
+        
+        <div class="space-y-4">
+          <div>
+            <label class="text-sm text-gray-400 mb-1.5 block">Current Password</label>
+            <input type="password" placeholder="••••••••" class="w-full h-11 px-4 rounded-xl bg-white/10 border border-white/20 focus:outline-none focus:border-yellow-400">
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="text-sm text-gray-400 mb-1.5 block">New Password</label>
+              <input type="password" placeholder="••••••••" class="w-full h-11 px-4 rounded-xl bg-white/10 border border-white/20 focus:outline-none focus:border-yellow-400">
+            </div>
+            <div>
+              <label class="text-sm text-gray-400 mb-1.5 block">Confirm Password</label>
+              <input type="password" placeholder="••••••••" class="w-full h-11 px-4 rounded-xl bg-white/10 border border-white/20 focus:outline-none focus:border-yellow-400">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Save Button -->
+      <div class="flex justify-end gap-3">
+        <button class="px-6 py-2.5 rounded-xl border border-white/20 hover:bg-white/10 transition">Cancel</button>
+        <button class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-yellow-400 to-amber-500 text-black font-bold">Save Changes</button>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

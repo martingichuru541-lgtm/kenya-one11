@@ -1,0 +1,1087 @@
+# KENYA CREATES — COMPLETE NATIONAL PLATFORM IMPLEMENTATION
+## CRITICAL MASTER COMMAND: RESTORE, EXPAND, INTEGRATE AND COMPLETE EVERY FEATURE
+
+**EXECUTE THIS ENTIRE COMMAND. DO NOT SKIP REQUIREMENTS. DO NOT STOP AT A PLAN, DESIGN, MOCKUP, SUMMARY OR PROTOTYPE. MAKE ACTUAL CODE CHANGES AND IMPLEMENT THE COMPLETE WORKING PLATFORM.**
+
+You are working on **Kenya Creates**, a national digital exhibition, creativity, innovation, talent and discovery platform within KenyaOne.
+
+Repository:
+https://github.com/martingichuru541-lgtm/kenya-creates.git
+
+The platform's identity:
+
+**KENYA CREATES**
+**WHAT DO YOU HAVE TO SHOW KENYA?**
+
+A national digital home for everything Kenyans create, invent, discover, build, design, achieve and contribute.
+
+This is not merely a startup directory, investor platform, social network, business listing website or ordinary portfolio website. It must represent the creativity, ingenuity, talent, innovation, culture and achievements of Kenya across all 47 counties and the Kenyan diaspora.
+
+---
+
+# 1. NON-NEGOTIABLE IMPLEMENTATION RULES
+
+1. Inspect the entire existing repository before making changes.
+2. Inspect every source file, component, route, service, API, database/storage implementation, authentication mechanism, dependency, test and Git history.
+3. Preserve the original working Kenya Creates platform and all its existing features.
+4. Preserve the restored Grok Liquid Glass and Gold visual identity.
+5. Do not replace the application with a new landing page.
+6. Do not remove working features to make the interface look cleaner.
+7. Do not create a second Kenya Creates website.
+8. Do not create a duplicate Shop or Marketplace.
+9. Do not break KenyaOne authentication, navigation, routing, permissions or existing modules.
+10. Do not use fake statistics, fake profiles, fake opportunities, static demonstration data or decorative buttons presented as working functionality.
+11. All buttons, menus, forms, links, filters, dashboards, uploads and workflows must perform real actions.
+12. Connect all functionality to the actual application state, backend, APIs and persistent storage.
+13. Where a backend service is missing, implement the required service rather than pretending it exists.
+14. Preserve existing data structures and migrate data safely when necessary.
+15. Do not declare completion until the application has been run and the actual user workflows tested.
+
+**IMPLEMENT FIRST. VERIFY SECOND. REPORT LAST.**
+
+# 2. KENYAONE INTEGRATION AND SECONDARY HEADER — MANDATORY
+
+Kenya Creates must have its own properly organised secondary navigation header.
+
+Do not confuse this with the primary KenyaOne global header.
+
+### Primary header
+Preserve the existing KenyaOne primary header, branding, account controls, authentication and global navigation.
+
+### Kenya Creates secondary header
+Immediately below the primary KenyaOne header, implement a dedicated Kenya Creates secondary header.
+
+The secondary header must:
+
+- Display the Kenya Creates identity and logo.
+- Display a short tagline: "What do you have to show Kenya?"
+- Provide navigation to the main Kenya Creates sections.
+- Support desktop, tablet and mobile layouts.
+- Include a functional mobile navigation menu.
+- Highlight the currently active section.
+- Support dropdowns where necessary.
+- Use the same Liquid Glass visual language.
+- Remain consistent across every Kenya Creates route.
+- Never replace or interfere with the primary KenyaOne header.
+
+### Required secondary navigation
+
+Organise it into these sections:
+
+1. Discover
+2. Counties
+3. Categories
+4. Innovations
+5. Arts & Culture
+6. Projects
+7. Collaborate
+8. Opportunities
+9. Exhibitions
+10. Awards & Challenges
+11. Kenya Creates AI
+12. My Creative Space
+
+Provide appropriate dropdowns for sections with multiple subsections.
+
+Add a prominent **Submit Your Creation** action.
+
+When authenticated, provide access to the user's personal creative dashboard.
+
+Administrator access must remain protected and must never be exposed as a public navigation option.
+
+All secondary navigation items must lead to real, functional pages or sections. No empty routes.
+
+# 3. COMPLETE NATIONAL DISCOVERY PLATFORM
+
+Build the central discovery experience around Kenya's 47 counties and Kenyan creators around the world.
+
+### National homepage
+
+The homepage must include:
+
+- A powerful national introduction.
+- A visually impressive hero section.
+- The question "What do you have to show Kenya?"
+- Search across projects, innovations, creators, talents, businesses, artworks and achievements.
+- Featured creations.
+- Newly submitted creations.
+- Trending innovations.
+- Featured creators.
+- County highlights.
+- Featured exhibitions.
+- Upcoming competitions and challenges.
+- Collaboration opportunities.
+- National innovation statistics.
+- Featured diaspora creations.
+- Clear submission and discovery calls to action.
+
+### Live national statistics
+
+Connect statistics to actual stored platform data:
+
+- Projects published.
+- Ideas submitted.
+- Registered creators.
+- Counties represented.
+- Innovations documented.
+- Collaborations formed.
+- Opportunities published.
+- Exhibitions available.
+- Awards and challenges.
+- Diaspora creators represented.
+
+Statistics must update from real data. Do not hardcode impressive numbers.
+
+### Interactive 47-county explorer
+
+Implement all 47 counties:
+
+1. Mombasa
+2. Kwale
+3. Kilifi
+4. Tana River
+5. Lamu
+6. Taita Taveta
+7. Garissa
+8. Wajir
+9. Mandera
+10. Marsabit
+11. Isiolo
+12. Meru
+13. Tharaka Nithi
+14. Embu
+15. Kitui
+16. Machakos
+17. Makueni
+18. Nyandarua
+19. Nyeri
+20. Kirinyaga
+21. Murang'a
+22. Kiambu
+23. Turkana
+24. West Pokot
+25. Samburu
+26. Trans Nzoia
+27. Uasin Gishu
+28. Elgeyo Marakwet
+29. Nandi
+30. Baringo
+31. Laikipia
+32. Nakuru
+33. Narok
+34. Kajiado
+35. Kericho
+36. Bomet
+37. Kakamega
+38. Vihiga
+39. Bungoma
+40. Busia
+41. Siaya
+42. Kisumu
+43. Homa Bay
+44. Migori
+45. Kisii
+46. Nyamira
+47. Nairobi
+
+Create an interactive Kenya map with selectable county regions.
+
+Each county must have its own dedicated profile and discovery page showing:
+
+- Projects.
+- Innovations.
+- Inventors.
+- Artists.
+- Businesses and startups.
+- Student innovations.
+- Agricultural innovations.
+- Community initiatives.
+- Cultural achievements.
+- Featured talent.
+- Opportunities.
+- County exhibitions.
+- Local challenges and competitions.
+
+Include county filtering, search, featured county collections and actual county-based records.
+
+Do not show only 12 counties with a "+36 more" decorative button. All 47 must be accessible.
+
+# 4. COMPLETE CREATION AND PROJECT SUBMISSION SYSTEM
+
+Implement the complete six-step submission workflow.
+
+### Step 1 — Project identity
+
+Capture:
+
+- Project or creation title.
+- Tagline.
+- Detailed description.
+- Category and sector.
+- County.
+- Sub-county.
+- Locality.
+- Year created.
+- Language.
+- Website.
+- Social media links.
+- Creator or organisation.
+
+### Step 2 — Development stage
+
+Support:
+
+- Idea.
+- Concept.
+- Research.
+- Prototype in development.
+- Prototype completed.
+- Testing.
+- Pilot.
+- Operational.
+- Commercialised.
+- Completed achievement.
+
+### Step 3 — Media and supporting materials
+
+Allow uploads of:
+
+- Cover images.
+- Multiple gallery images.
+- Videos.
+- Demonstrations.
+- Audio.
+- Research papers.
+- Documents.
+- CAD files.
+- Technical drawings.
+- Presentations.
+- Supporting evidence.
+
+Implement actual file storage, upload validation, file previews, upload progress and removal.
+
+### Step 4 — Support and collaboration needs
+
+Allow creators to request:
+
+- Funding.
+- Investors.
+- Developers.
+- Engineers.
+- Mechanical engineers.
+- Manufacturers.
+- Research partners.
+- Mentors.
+- Volunteers.
+- Marketing partners.
+- Distribution.
+- Equipment.
+- Technical assistance.
+- Institutional partnerships.
+
+### Step 5 — Intellectual property and visibility
+
+Implement:
+
+- Creator ownership declarations.
+- Intellectual property information.
+- Publication permissions.
+- Visibility settings: Public, Limited and Draft.
+- Privacy controls.
+- Consent and terms.
+- Supporting documentation.
+
+**Creators retain ownership of their intellectual property. Do not automatically transfer ownership to KenyaOne, Kenya Creates or another party.**
+
+### Step 6 — Preview and submission
+
+Provide:
+
+- Complete preview.
+- Edit previous steps.
+- Save draft.
+- Submit for moderation.
+- Submission confirmation.
+- Tracking reference.
+- Submission status.
+- Notifications.
+
+Implement actual validation and persistent saving at every stage.
+
+# 5. ALL 21 SECTOR CATEGORIES
+
+Implement all 21 sector categories with functional category pages, filters and content discovery.
+
+1. Agriculture & Agritech.
+2. Technology & Software.
+3. Artificial Intelligence & Robotics.
+4. Science & Research.
+5. Engineering & Manufacturing.
+6. Climate, Environment & Clean Energy.
+7. Health & Medical Innovation.
+8. Education & Edtech.
+9. Business & Entrepreneurship.
+10. Architecture & Construction.
+11. Transport & Mobility.
+12. Finance & Fintech.
+13. Music & Entertainment.
+14. Film & Photography.
+15. Arts, Design & Fashion.
+16. Literature & Publishing.
+17. Culture & Heritage.
+18. Sports & Athletics.
+19. Student & Youth Innovation.
+20. Community & Social Impact.
+21. Tourism & Hospitality.
+
+Each category must have its own discovery page, featured work, creators, filters and submission options.
+
+# 6. NATIONAL INVENTION AND INNOVATION REGISTRY
+
+Build a dedicated innovation registry.
+
+Include:
+
+- Kenyan inventions.
+- Patents and patent-related submissions.
+- Prototypes.
+- Scientific discoveries.
+- Engineering projects.
+- Student inventions.
+- University research.
+- Agricultural inventions.
+- Indigenous technologies.
+- Industrial innovations.
+- Robotics.
+- Artificial intelligence projects.
+- Medical innovations.
+- Renewable energy solutions.
+- Environmental solutions.
+- Manufacturing innovations.
+
+Each innovation must have a detailed profile showing its creator, development stage, description, media, technical details, supporting evidence, county, collaboration needs and milestones.
+
+Provide appropriate verification labels:
+
+- Community Submitted.
+- Profile Reviewed.
+- Organisation Verified.
+- Evidence Reviewed.
+- Featured.
+
+Never imply that a patent, certification or official verification exists unless evidence has actually been checked.
+
+# 7. ARTS, CULTURE, TALENT AND ACHIEVEMENTS
+
+Kenya Creates must showcase much more than technology and startups.
+
+Build dedicated discovery experiences for:
+
+### Music and entertainment
+- Musicians.
+- Singers.
+- Producers.
+- Composers.
+- DJs.
+- Bands.
+- Performing artists.
+- Music projects.
+
+### Film and media
+- Filmmakers.
+- Actors.
+- Directors.
+- Screenwriters.
+- Cinematographers.
+- Photographers.
+- Documentarians.
+- Animators.
+- Digital storytellers.
+
+### Art and design
+- Painters.
+- Sculptors.
+- Illustrators.
+- Graphic designers.
+- Fashion designers.
+- Interior designers.
+- Architects.
+- Craft creators.
+
+### Literature
+- Authors.
+- Poets.
+- Writers.
+- Publishers.
+- Researchers.
+- Storytellers.
+
+### Culture and heritage
+- Indigenous knowledge.
+- Traditional crafts.
+- Cultural practices.
+- Heritage projects.
+- Languages.
+- Traditional technologies.
+- Community history.
+
+### Talent and achievements
+- Athletes.
+- Students.
+- Young innovators.
+- Researchers.
+- Professionals.
+- Exceptional Kenyan achievements.
+- Community leaders and contributors.
+
+Provide creator profiles, multimedia galleries, portfolios, featured collections and exhibition pages.
+
+Do not create a generic social-media feed as a replacement for this national exhibition experience.
+
+# 8. CREATOR PROFILES AND PERSONAL CREATIVE DASHBOARD
+
+Every registered creator must have a profile and a private creative workspace.
+
+### Public creator profile
+
+Include:
+
+- Profile image.
+- Name or creator identity.
+- County.
+- Biography.
+- Skills.
+- Areas of expertise.
+- Categories.
+- Projects.
+- Innovations.
+- Portfolio.
+- Achievements.
+- Milestones.
+- Awards.
+- Collaborations.
+- Verification status.
+- Public contact mechanisms.
+- Follow functionality.
+- Share functionality.
+
+Respect privacy settings. Never expose private phone numbers or residential addresses publicly.
+
+### My Creative Space
+
+Build a fully functional private dashboard with the following sections:
+
+**Overview**
+- Dashboard summary.
+- Performance.
+- Recent activity.
+- Notifications.
+
+**My Creations**
+- My projects.
+- My innovations.
+- My portfolio.
+- My exhibitions.
+- My achievements.
+- My saved drafts.
+- My published work.
+
+**Submission Management**
+- Submit a creation.
+- Drafts.
+- Pending moderation.
+- Published.
+- Changes requested.
+- Rejected submissions.
+- Archived creations.
+
+**Collaboration**
+- Incoming requests.
+- Outgoing requests.
+- Applications.
+- Active collaborations.
+- Messages.
+- Partners.
+
+**Opportunities**
+- Saved opportunities.
+- Applications.
+- Competitions.
+- Grants.
+- Awards.
+
+**Audience**
+- Followers.
+- Profile views.
+- Creation views.
+- Engagement analytics.
+
+**Account**
+- Profile.
+- Verification.
+- Privacy.
+- Documents.
+- Security.
+- Settings.
+
+All dashboard links must work and open their actual pages.
+
+# 9. COLLABORATION CENTRE AND CREATIVE MARKETPLACE
+
+Build a genuine collaboration system connecting creators with people and organisations that can help them develop their work.
+
+Allow users to:
+
+- Find collaborators.
+- Request collaboration.
+- Offer expertise.
+- Apply to projects.
+- Find technical partners.
+- Find engineers.
+- Find researchers.
+- Find manufacturers.
+- Find designers.
+- Find marketing partners.
+- Find mentors.
+- Find investors.
+- Find universities.
+- Find institutions.
+- Find volunteers.
+
+Implement:
+
+- Collaboration listings.
+- Skills matching.
+- Search and filtering.
+- Project-specific collaboration requests.
+- Applications.
+- Proposal submission.
+- Accept and decline actions.
+- Messaging.
+- Notifications.
+- Collaboration status tracking.
+- Collaboration history.
+
+Do not claim to provide funding or investment simply because a creator requests it. Provide real connection and application workflows.
+
+# 10. VERIFIED OPPORTUNITIES DIRECTORY
+
+Build an opportunities directory for:
+
+- Grants.
+- Innovation funds.
+- Accelerators.
+- Incubators.
+- Fellowships.
+- Scholarships.
+- Research programmes.
+- Competitions.
+- Awards.
+- Government programmes.
+- Corporate innovation programmes.
+- Arts and culture opportunities.
+- International opportunities.
+- Diaspora programmes.
+
+Include relevant programmes such as:
+
+- KeNIA National Innovation Awards.
+- KCIC Climate Fund.
+- Safaricom Spark Accelerator.
+- East African Arts Fellowships.
+
+Only publish real opportunities with verifiable source links.
+
+Each opportunity must include:
+
+- Title.
+- Organisation.
+- Description.
+- Eligibility.
+- Sector.
+- County or geographic eligibility.
+- Funding or award details where confirmed.
+- Opening date.
+- Deadline.
+- Application link.
+- Official source.
+- Verification status.
+
+Provide saved opportunities, deadline alerts and application tracking.
+
+Administrators must be able to add, edit, verify, expire and remove opportunities.
+
+# 11. KENYA CREATES AI — FUNCTIONAL AI ASSISTANT
+
+Build a dedicated Kenya Creates AI assistant.
+
+It must be accessible from the secondary header and relevant submission, discovery and creator pages.
+
+Use the existing server-side AI endpoint where present:
+
+`/api/ai/assist`
+
+Preserve and repair the existing Gemini integration. Do not expose API keys in frontend code.
+
+The assistant must help users:
+
+- Develop project ideas.
+- Improve project descriptions.
+- Generate executive summaries.
+- Structure problem statements.
+- Create project roadmaps.
+- Generate six-month implementation plans.
+- Translate between English and Swahili.
+- Categorise creations.
+- Recommend relevant sectors.
+- Match creators with collaborators.
+- Discover grants and opportunities.
+- Improve project presentation.
+- Prepare competition applications.
+- Explain submission requirements.
+- Improve accessibility.
+- Generate project milestones.
+- Help students and young innovators present their work.
+
+The assistant must understand Kenyan counties, sectors, local innovation and the Kenyan diaspora.
+
+Build a useful conversational interface with history, loading states, error handling and copy actions.
+
+AI-generated content must be presented for user review. Never automatically publish it without the creator's approval.
+
+# 12. EXHIBITIONS AND IMMERSIVE DIGITAL MUSEUM
+
+Create a national virtual exhibition experience.
+
+This should feel like a modern digital museum showcasing Kenya's creativity and achievements.
+
+Implement:
+
+- National exhibitions.
+- County exhibitions.
+- Sector exhibitions.
+- Innovation exhibitions.
+- Student exhibitions.
+- Arts and culture exhibitions.
+- Featured creator exhibitions.
+- Historical and heritage exhibitions.
+- Special themed exhibitions.
+
+Include curated collections and featured stories.
+
+### 3D WebXR Spatial Dome
+
+Preserve and implement the existing immersive exhibition concept using the existing XR Blocks and Three.js architecture where available.
+
+The experience must include:
+
+- A central holographic Kenya representation.
+- 47 orbiting county nodes.
+- Selectable county nodes.
+- Interactive innovation exhibits.
+- Prototype demonstrations.
+- Spatial information cards.
+- Interactive buttons.
+- Light and display controls.
+- Navigation between exhibits.
+- Fullscreen mode.
+- A clear exit back to the normal platform.
+
+Preserve the existing prototype demonstrations:
+
+- Soil valve.
+- Spectral drone.
+- Desalination tank.
+- Myoelectric robotic hand.
+
+Support devices without WebXR through a graceful fallback experience.
+
+Provide a visible toggle between:
+
+**Full Web Platform** and **Immersive 3D Spatial Dome**.
+
+The normal website must remain fully usable without 3D or VR support.
+
+# 13. AWARDS, COMPETITIONS AND NATIONAL CHALLENGES
+
+Build a national recognition and competition system.
+
+Include:
+
+- Innovation awards.
+- County innovation challenges.
+- Student competitions.
+- Youth challenges.
+- Arts and culture awards.
+- Technology competitions.
+- Environmental challenges.
+- Community impact awards.
+- Public exhibitions.
+- Creator recognition.
+
+Implement competition pages, eligibility, submissions, deadlines, judging criteria, entries, judging workflows, winner announcements and archive pages.
+
+Where public voting is enabled, implement secure voting rules and abuse prevention.
+
+Do not fabricate award winners, judging results or public votes.
+
+# 14. DISCOVERY, SEARCH AND RECOMMENDATIONS
+
+Create a platform-wide search engine that searches:
+
+- Projects.
+- Innovations.
+- Creators.
+- Organisations.
+- Categories.
+- Counties.
+- Exhibitions.
+- Opportunities.
+- Competitions.
+- Skills.
+- Collaborations.
+- Achievements.
+
+Add advanced filters:
+
+- County.
+- Sector.
+- Development stage.
+- Creation type.
+- Year.
+- Creator.
+- Verification status.
+- Skills.
+- Opportunity type.
+
+Add sorting:
+
+- Latest.
+- Most viewed.
+- Featured.
+- Trending.
+- Most relevant.
+
+Provide recommendations based on selected interests and skills, using real available platform data.
+
+# 15. FOLLOWING, SAVING, SHARING AND NOTIFICATIONS
+
+Implement real user functionality:
+
+- Follow creators.
+- Save creations.
+- Save opportunities.
+- Share public profiles.
+- Share projects.
+- Share exhibitions.
+- Report inappropriate content.
+- Receive submission updates.
+- Receive collaboration requests.
+- Receive application updates.
+- Receive opportunity reminders.
+- Receive moderation notifications.
+
+Provide an in-app notification centre with read/unread status.
+
+# 16. ADMINISTRATION AND MODERATION CENTRE
+
+Build a secure administrator dashboard.
+
+It must not be visible to unauthorised users.
+
+### Administration sections
+
+**Overview**
+- Platform statistics.
+- Submissions.
+- Users.
+- Counties.
+- Categories.
+- Moderation queue.
+- Activity.
+
+**Content moderation**
+- Pending submissions.
+- Review submission.
+- Approve.
+- Request changes.
+- Reject.
+- Archive.
+- Feature content.
+
+**Verification**
+- Creator verification.
+- Organisation verification.
+- Evidence review.
+- Verification badges.
+
+**Users**
+- User management.
+- Roles and permissions.
+- Account status.
+- Reports.
+
+**Opportunities**
+- Create.
+- Edit.
+- Verify.
+- Publish.
+- Expire.
+- Remove.
+
+**Exhibitions**
+- Create exhibitions.
+- Curate collections.
+- Feature creations.
+- Manage county exhibitions.
+
+**Awards and competitions**
+- Create competitions.
+- Manage entries.
+- Assign judges.
+- Publish results.
+
+**Reports**
+- User reports.
+- Fraud reports.
+- Abuse reports.
+- Copyright complaints.
+- Content complaints.
+
+**Platform management**
+- Categories.
+- Counties.
+- Homepage content.
+- Platform configuration.
+- Audit logs.
+
+Implement role-based permissions and record administrative actions in an audit log.
+
+Retain existing moderation statuses and verification labels.
+
+# 17. PRIVACY, INTELLECTUAL PROPERTY AND DATA PROTECTION
+
+Implement privacy controls aligned with the Kenya Data Protection Act.
+
+Include:
+
+- Privacy settings.
+- Profile visibility.
+- Project visibility.
+- Consent management.
+- Data export in JSON format.
+- Account data management.
+- Secure contact mechanisms.
+- Reporting and complaints.
+- Safe document handling.
+- Access controls.
+
+Do not expose private personal data publicly.
+
+Respect creator ownership of submitted work.
+
+Implement clear publication permissions and intellectual property declarations.
+
+# 18. DESIGN SYSTEM — PRESERVE THE GROK LIQUID GLASS AND GOLD IDENTITY
+
+The design must remain visually impressive, premium, futuristic, professional and marketable.
+
+Preserve the existing Grok-inspired visual design.
+
+Reference palette:
+
+- Main navy: `#0b1a2e`
+- Secondary navy: `#0f243d`
+- Mobile panel: `#0d1f38`
+- Gold: `#fde047`
+- Gold: `#facc15`
+- Gold: `#eab308`
+
+Use:
+
+- Inter typography.
+- Midnight navy backgrounds.
+- Premium gold gradients.
+- Frosted glass panels.
+- Subtle borders.
+- Backdrop blur.
+- Sophisticated shadows.
+- Carefully controlled glow.
+- Smooth transitions.
+- Responsive layouts.
+- Beautiful editorial typography.
+- Premium bento layouts.
+- Large, immersive exhibition sections.
+- Rich but readable content cards.
+
+Do not turn the platform into a white dashboard.
+
+Do not use unreadable white-on-white surfaces.
+
+Do not overuse 3D effects. The 3D exhibition should be a dedicated experience, not a visual effect forced onto every page.
+
+### Hero design reference
+
+Preserve the original Grok hero concept.
+
+Also use the previously supplied Vante scroll-driven 3D video-ribbon portfolio hero as a visual and technical reference where appropriate. Maintain the immersive scroll experience without sacrificing accessibility, performance or mobile usability.
+
+Use actual Kenya Creates content in the hero and exhibition sections.
+
+# 19. TECHNICAL ARCHITECTURE AND PERSISTENCE
+
+Preserve and inspect the existing architecture.
+
+The documented project includes:
+
+- TypeScript.
+- Vite.
+- Tailwind.
+- XR Blocks.
+- Three.js.
+- Node.js server middleware.
+- Gemini server-side integration.
+- StorageService.
+- Reactive application state.
+- Local storage persistence.
+- Audit logging.
+
+Existing AI endpoint:
+
+`/api/ai/assist`
+
+Existing storage and testing references include:
+
+- `src/services/storageService.test.ts`
+- `npm run dev`
+- `npm run lint`
+- `npm run build`
+- `npx --yes tsx --test src/services/storageService.test.ts`
+
+Do not blindly replace these systems.
+
+Inspect the actual implementation and preserve working functionality.
+
+Ensure:
+
+- User data persists.
+- Submissions persist.
+- Drafts persist.
+- Media uploads persist.
+- Profiles persist.
+- Collaboration requests persist.
+- Notifications persist.
+- Moderation decisions persist.
+- Audit logs persist.
+- Data remains available after refresh and authentication changes.
+
+Use secure server-side APIs for privileged actions.
+
+Implement loading, empty, success and error states throughout the platform.
+
+# 20. PERFORMANCE, ACCESSIBILITY AND RESPONSIVENESS
+
+Ensure:
+
+- Desktop support.
+- Tablet support.
+- Mobile support.
+- Responsive navigation.
+- Optimised images.
+- Lazy loading.
+- Efficient 3D loading.
+- Keyboard navigation.
+- Accessible forms.
+- Screen-reader-friendly labels.
+- Good colour contrast.
+- Proper error messages.
+- Stable loading states.
+- Graceful fallbacks for unsupported devices.
+
+Do not let the WebXR experience prevent the normal website from loading.
+
+# 21. COMPLETE KENYA CREATES SECONDARY HEADER AND ROUTE AUDIT
+
+After implementation, inspect every secondary header item.
+
+Create a route and functionality audit covering:
+
+- Discover.
+- Counties.
+- Categories.
+- Innovations.
+- Arts & Culture.
+- Projects.
+- Collaborate.
+- Opportunities.
+- Exhibitions.
+- Awards & Challenges.
+- Kenya Creates AI.
+- My Creative Space.
+- Submit Your Creation.
+
+Confirm that each item opens the correct page and that browser refresh, direct URL access and back navigation work correctly.
+
+Ensure the secondary header appears consistently throughout the Kenya Creates experience and does not appear on unrelated KenyaOne modules.
+
+# 22. FINAL IMPLEMENTATION AND TESTING
+
+You must now execute the work.
+
+Do not merely describe what you would build.
+
+Do not return a list of proposed features.
+
+Do not claim restoration because the code contains component names.
+
+Perform the following:
+
+1. Inspect the full existing repository.
+2. Identify existing features and missing functionality.
+3. Implement all missing features.
+4. Restore any functionality damaged by previous visual redesigns.
+5. Implement the dedicated Kenya Creates secondary header.
+6. Integrate all routes and navigation.
+7. Connect the actual data services and backend.
+8. Connect the Gemini assistant.
+9. Implement real form submissions and file uploads.
+10. Implement the private creator dashboard.
+11. Implement administrator moderation.
+12. Test all 47 counties and 21 categories.
+13. Test the six-step submission from beginning to end.
+14. Test collaboration applications and notifications.
+15. Test opportunities and their source links.
+16. Test the immersive exhibition and fallback mode.
+17. Test privacy and permissions.
+18. Refresh the application and confirm persistence.
+19. Run all existing tests.
+20. Run lint, type checks and production build.
+21. Fix every error discovered.
+22. Open the actual running application and inspect the rendered pages.
+
+### REQUIRED FINAL REPORT
+
+Provide a clear report showing:
+
+- Every feature implemented.
+- Every feature restored.
+- Every feature that was already working and preserved.
+- All secondary header items and their working routes.
+- Exact source files created or modified.
+- Backend services and APIs connected.
+- Database/storage changes.
+- Tests executed and their actual results.
+- Screenshots or other direct evidence of the live implementation.
+- Any remaining limitations.
+
+If a feature cannot be completed because a real external integration, credential or service is unavailable, identify the exact blocker. Do not simulate a successful integration.
+
+**FINAL DIRECTIVE**
+
+KENYA CREATES MUST BECOME A COMPLETE NATIONAL DIGITAL EXHIBITION OF KENYAN CREATIVITY, INNOVATION, TALENT, CULTURE AND ACHIEVEMENTS.
+
+It must serve ordinary Kenyans, students, inventors, artists, researchers, entrepreneurs, organisations, universities, institutions, collaborators and the Kenyan diaspora.
+
+Keep the Grok Liquid Glass and Gold design. Preserve the original platform. Add the dedicated secondary header. Implement every function. Connect everything. Test everything.
+
+**DO NOT GIVE ME ANOTHER BEAUTIFUL EMPTY WEBSITE. BUILD THE ACTUAL KENYA CREATES PLATFORM.**
